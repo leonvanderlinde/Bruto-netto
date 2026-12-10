@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bereken en bekijk de onderdelen van je bruto-nettosalaris.">
+    <title>Bruto-netto berekening</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">Bruto<span>netto</span></a>
+      <p>Salaris inzichtelijk, stap voor stap</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Salarisberekening</p>
+        <h1>Van bruto naar netto</h1>
+        <p>Vul je gegevens in en bekijk de onderdelen van je salarisberekening.</p>
+      </section>
+
+      <form id="salary-form">
+        <section class="card" aria-labelledby="details-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Stap 1</p>
+              <h2 id="details-title">Jouw gegevens</h2>
+            </div>
+            <span class="section-number">01</span>
+          </div>
+          <div class="form-grid">
+            <label>
+              Cao
+              <input id="cao" name="cao" type="text" autocomplete="organization">
+            </label>
+            <label>
+              Arbeidsvoorwaardengroep
+              <input id="functiecategorie" name="functiecategorie" type="text">
+            </label>
+            <label>
+              Salarisschaal
+              <input id="schaal" name="schaal" type="text">
+            </label>
+            <label>
+              Trede
+              <input id="trede" name="trede" type="text" inputmode="numeric">
+            </label>
+            <label>
+              Deeltijdfactor
+              <input id="deeltijdfactor" name="deeltijdfactor" type="number" min="0" step="0.01" value="1">
+              <span class="field-help">Bijvoorbeeld 0,8 voor 80%.</span>
+            </label>
+            <label>
+              Peildatum
+              <input id="peildatum" name="peildatum" type="date">
+            </label>
+            <label>
+              Geboortedatum
+              <input id="geboortedatum" name="geboortedatum" type="date" value="2001-01-01">
+            </label>
+          </div>
+        </section>
+
+        <section class="card results-card" aria-labelledby="results-title" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Stap 2</p>
+              <h2 id="results-title">Bruto-netto overzicht</h2>
+            </div>
+            <span class="section-number">02</span>
+          </div>
+          <p class="notice">Vul bedragen in de onderdelen hieronder in. De specifieke rekenregels voor verlof, pensioen, loonheffing en vergoedingen volgen nog.</p>
+          <div class="result-grid">
+            <div class="result-item result-primary">
+              <span>Bruto salaris per maand</span>
+              <strong id="result-bruto">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Seniorenverlof</span>
+              <strong id="result-seniorenverlof">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Ouderschapsverlof</span>
+              <strong id="result-ouderschapsverlof">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Onbetaald verlof</span>
+              <strong id="result-onbetaald-verlof">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Pensioenpremie</span>
+              <strong id="result-pensioenpremie">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Loonheffing</span>
+              <strong id="result-loonheffing">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Netto salaris per maand</span>
+              <strong id="result-netto">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Reiskosten</span>
+              <strong id="result-reiskosten">—</strong>
+            </div>
+            <div class="result-item">
+              <span>Overige toelagen</span>
+              <strong id="result-overige-toelagen">—</strong>
+            </div>
+            <div class="result-item result-total">
+              <span>Uit te betalen per maand</span>
+              <strong id="result-uit-te-betalen">—</strong>
+            </div>
+          </div>
+          <p class="field-help">Netto salaris en uitbetaling worden pas getoond als alle relevante bedragen handmatig zijn ingevuld, inclusief eventuele nullen.</p>
+          <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
+        </section>
+
+        <section class="card breakdown-card" aria-labelledby="breakdown-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Stap 3</p>
+              <h2 id="breakdown-title">Onderdelen aanpassen</h2>
+            </div>
+            <span class="section-number">03</span>
+          </div>
+          <details>
+            <summary>Werktijdfactor</summary>
+            <div class="detail-content">
+              <p>Het voltijdssalaris wordt opgezocht in de salaristabel. Pas het bedrag eventueel handmatig aan.</p>
+              <label>Voltijds bruto maandsalaris (€)
+                <input id="voltijdssalaris" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch uit salaristabel">
+              </label>
+            </div>
+          </details>
+          <details>
+            <summary>Seniorenverlof</summary>
+            <div class="detail-content">
+              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
+              <label>Inhouding per maand (€) <input id="seniorenverlof" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+          <details>
+            <summary>Ouderschapsverlof</summary>
+            <div class="detail-content">
+              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
+              <label>Inhouding per maand (€) <input id="ouderschapsverlof" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+          <details>
+            <summary>Onbetaald verlof</summary>
+            <div class="detail-content">
+              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
+              <label>Inhouding per maand (€) <input id="onbetaald-verlof" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+          <details>
+            <summary>Pensioenpremie</summary>
+            <div class="detail-content">
+              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
+              <label>Inhouding per maand (€) <input id="pensioenpremie" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+          <details>
+            <summary>Loonheffing</summary>
+            <div class="detail-content">
+              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
+              <label>Inhouding per maand (€) <input id="loonheffing" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+          <details>
+            <summary>Reiskosten</summary>
+            <div class="detail-content">
+              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse vergoeding invullen.</p>
+              <label>Vergoeding per maand (€) <input id="reiskosten" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+          <details>
+            <summary>Overige toelagen</summary>
+            <div class="detail-content">
+              <p>Voeg eventuele overige maandelijkse toelagen toe.</p>
+              <label>Toelage per maand (€) <input id="overige-toelagen" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </details>
+        </section>
+      </form>
+    </main>
+
+    <footer>
+      <p>Dit overzicht is informatief en vervangt geen officiële salarisberekening.</p>
+    </footer>
+  </body>
+</html>

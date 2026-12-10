@@ -103,7 +103,12 @@ function setDefaultReferenceDate() {
 }
 
 $("voltijdssalaris").addEventListener("input", (event) => {
-  event.currentTarget.dataset.edited = "true";
+  if (event.currentTarget.value === "") {
+    delete event.currentTarget.dataset.edited;
+    delete event.currentTarget.dataset.effectiveDate;
+  } else {
+    event.currentTarget.dataset.edited = "true";
+  }
   update();
 });
 $("salary-form").addEventListener("input", update);

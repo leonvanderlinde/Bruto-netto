@@ -33,19 +33,33 @@
           <div class="form-grid">
             <label>
               Cao
-              <input id="cao" name="cao" type="text" autocomplete="organization">
+              <select id="cao" name="cao">
+                <option value="">Kies een cao</option>
+                <option>Kinderopvang</option>
+                <option>Primair Onderwijs</option>
+                <option>Voortgezet Onderwijs</option>
+                <option>Middelbaar Beroepsonderwijs</option>
+                <option>Hoger Beroepsonderwijs</option>
+              </select>
             </label>
             <label>
               Arbeidsvoorwaardengroep
-              <input id="functiecategorie" name="functiecategorie" type="text">
+              <select id="functiecategorie" name="functiecategorie" disabled>
+                <option value="">Kies eerst een cao</option>
+              </select>
             </label>
             <label>
               Salarisschaal
-              <input id="schaal" name="schaal" type="text">
+              <select id="schaal" name="schaal" disabled>
+                <option value="">Kies eerst een groep</option>
+              </select>
             </label>
             <label>
               Trede
-              <input id="trede" name="trede" type="text" inputmode="numeric">
+              <select id="trede" name="trede" disabled>
+                <option value="">Kies eerst een schaal</option>
+              </select>
+              <span class="field-help">Bedragen zijn voltijds bruto per maand en gelden op de peildatum.</span>
             </label>
             <label>
               Deeltijdfactor

@@ -125,7 +125,8 @@ label {
   font-weight: 600;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -137,7 +138,8 @@ input {
   border-radius: 7px;
 }
 
-input:focus {
+input:focus,
+select:focus {
   border-color: var(--teal);
   outline: 3px solid rgb(8 126 120 / 15%);
 }

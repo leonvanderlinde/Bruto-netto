@@ -43,6 +43,30 @@ test("findSalary selects the latest effective amount on or before the reference 
   }), null);
 });
 
+test("findSalary reads Dutch salary amounts and skips empty future amounts", () => {
+  const rows = parseCsv([
+    "cao;functiecategorie;schaal;trede;bedrag_2027-01-01;bedrag_2028-01-01",
+    "Primair Onderwijs;Adjunct directie;A11;1;3.688,50;",
+  ].join("\n"));
+  const selection = {
+    cao: "Primair Onderwijs", functiecategorie: "Adjunct directie", schaal: "A11", trede: "1",
+    peildatum: "2028-01-01",
+  };
+  assert.deepEqual(findSalary(rows, selection), { amount: 3688.5, effectiveDate: "2027-01-01" });
+  rows[0]["bedrag_2027-01-01"] = "3.688";
+  assert.equal(findSalary(rows, selection).amount, 3688);
+  rows[0]["bedrag_2027-01-01"] = "ongeldig";
+  assert.equal(findSalary(rows, selection), null);
+});
+
+test("findSalary reads the supplied teacher-in-training salary", () => {
+  const rows = parseCsv(readFileSync(new URL("../data/salarissen.csv", import.meta.url), "utf8"));
+  assert.deepEqual(findSalary(rows, {
+    cao: "Primair Onderwijs", functiecategorie: "Leraar in opleiding", schaal: "LIO", trede: "LIO",
+    peildatum: "2027-01-01",
+  }), { amount: 1833, effectiveDate: "2027-01-01" });
+});
+
 test("gross salary applies the part-time factor and rounds to cents", () => {
   assert.equal(calculateGrossSalary(3123.45, 0.8), 2498.76);
   assert.equal(calculateGrossSalary(-1, 0.8), null);

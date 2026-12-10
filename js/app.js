@@ -18,8 +18,16 @@ const amountInputs = {
   reiskosten: calculateReiskosten,
   "overige-toelagen": calculateOverigeToelagen,
 };
+const functionGroups = {
+  Kinderopvang: ["alle"],
+  "Primair Onderwijs": ["Leraren", "Ondersteunend Personeel", "Directie", "Adjunct directie", "Leraar in opleiding"],
+  "Voortgezet Onderwijs": ["Docenten", "Directie & OOP", "Leraar in opleiding", "ID-Baan"],
+  "Middelbaar Beroepsonderwijs": ["alle"],
+  "Hoger Beroepsonderwijs": ["alle"],
+};
 let salaryRows = [];
 let salaryLoaded = false;
+let salaryLoadError = false;
 let taxRows = [];
 let taxLoaded = false;
 let taxLoadError = false;
@@ -33,6 +41,42 @@ function formatEuro(amount) {
 
 function displayResult(id, amount) {
   $(id).textContent = amount === null ? "—" : formatEuro(amount);
+}
+
+function setOptions(id, placeholder, options) {
+  const select = $(id);
+  const previous = select.value;
+  select.replaceChildren(new Option(placeholder, ""));
+  for (const { value, label } of options) {
+    select.add(new Option(label, value));
+  }
+  select.value = options.some((option) => option.value === previous) ? previous : "";
+  select.disabled = options.length === 0;
+}
+
+function updateSalaryOptions() {
+  const cao = $("cao").value;
+  const groups = functionGroups[cao] ?? [];
+  setOptions("functiecategorie", cao ? "Kies een groep" : "Kies eerst een cao",
+    groups.map((group) => ({ value: group, label: group === "alle" ? "Alle" : group })));
+
+  const functiecategorie = $("functiecategorie").value;
+  const matchingRows = salaryRows.filter((row) =>
+    row.cao === cao && row.functiecategorie === functiecategorie,
+  );
+  const sortValues = (a, b) => a.localeCompare(b, "nl", { numeric: true });
+  const scales = [...new Set(matchingRows.map((row) => row.schaal).filter(Boolean))].sort(sortValues);
+  setOptions("schaal", functiecategorie ? "Kies een schaal" : "Kies eerst een groep",
+    scales.map((scale) => ({ value: scale, label: scale })));
+
+  const schaal = $("schaal").value;
+  const steps = [...new Set(matchingRows.filter((row) => row.schaal === schaal)
+    .map((row) => row.trede).filter(Boolean))].sort(sortValues);
+  setOptions("trede", schaal ? "Kies een trede" : "Kies eerst een schaal",
+    steps.map((trede) => {
+      const salary = findSalary(matchingRows, { cao, functiecategorie, schaal, trede, peildatum: $("peildatum").value });
+      return { value: trede, label: salary ? `${trede} — ${formatEuro(salary.amount)}` : `${trede} — geen bedrag op peildatum` };
+    }));
 }
 
 function getSalaryData() {
@@ -102,16 +146,20 @@ function update() {
   }
 
   const status = $("salary-status");
-  if (!salaryLoaded) {
+  if (salaryLoadError) {
+    status.textContent = "De salaristabel kon niet worden geladen. Start de tool via een lokale webserver.";
+  } else if (!salaryLoaded) {
     status.textContent = "Salaristabel wordt geladen…";
   } else if (selectedSalary && !$("voltijdssalaris").dataset.edited) {
     status.textContent = `Salarisbedrag geldig vanaf ${new Intl.DateTimeFormat("nl-NL").format(new Date(`${selectedSalary.effectiveDate}T00:00:00`))}.`;
   } else if ($("voltijdssalaris").dataset.edited) {
     status.textContent = "Voltijds salaris handmatig ingesteld.";
+  } else if ($("functiecategorie").value && $("schaal").options.length === 1) {
+    status.textContent = "Geen salarisschalen gevonden voor deze cao en groep in de salaristabel.";
   } else if ([$("cao").value, $("functiecategorie").value, $("schaal").value, $("trede").value].every(Boolean)) {
-    status.textContent = "Geen overeenkomend salaris gevonden. Controleer de invoer en de salaristabel.";
+    status.textContent = "Geen salarisbedrag beschikbaar voor deze trede op de peildatum.";
   } else {
-    status.textContent = "Vul je cao, groep, schaal en trede in om het salaris op te zoeken.";
+    status.textContent = "Kies je cao, groep, schaal en trede om het salaris op te zoeken.";
   }
 }
 
@@ -130,7 +178,12 @@ $("voltijdssalaris").addEventListener("input", (event) => {
   }
   update();
 });
-$("salary-form").addEventListener("input", update);
+$("salary-form").addEventListener("input", (event) => {
+  if (["cao", "functiecategorie", "schaal", "peildatum"].includes(event.target.id)) {
+    updateSalaryOptions();
+  }
+  update();
+});
 setDefaultReferenceDate();
 update();
 
@@ -142,11 +195,13 @@ fetch("./data/salarissen.csv")
   .then((csv) => {
     salaryRows = parseCsv(csv);
     salaryLoaded = true;
+    updateSalaryOptions();
     update();
   })
   .catch(() => {
     salaryLoaded = true;
-    $("salary-status").textContent = "De salaristabel kon niet worden geladen. Start de tool via een lokale webserver.";
+    salaryLoadError = true;
+    update();
   });
 
 fetch("./data/loonheffing.csv")

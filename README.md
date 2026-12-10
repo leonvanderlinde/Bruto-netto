@@ -10,11 +10,11 @@ Open daarna <http://localhost:8000>. De tool gebruikt geen externe JavaScript-pa
 
 ## Salarisgegevens bijhouden
 
-Vul `data/salarissen.csv` aan met één rij per cao, arbeidsvoorwaardengroep, schaal en trede. Bedragkolommen krijgen de naam `bedrag_JJJJ-MM-DD`; de datum geeft aan vanaf wanneer het voltijdssalaris geldt. Voeg een nieuwe bedragkolom toe wanneer salarissen wijzigen. De tool kiest de nieuwste ingangsdatum op of vóór de peildatum. CSV-bestanden met komma's of puntkomma's als scheidingsteken worden ondersteund.
+Vul `data/salarissen.csv` aan met één rij per cao, arbeidsvoorwaardengroep, schaal en trede. Gebruik `alle` als groep voor Kinderopvang, Middelbaar Beroepsonderwijs en Hoger Beroepsonderwijs. Bedragkolommen krijgen de naam `bedrag_JJJJ-MM-DD`; de datum geeft aan vanaf wanneer het voltijdssalaris geldt. Voeg een nieuwe bedragkolom toe wanneer salarissen wijzigen. De tool kiest het nieuwste ingevulde bedrag op of vóór de peildatum en toont dit bij de trede. Bedragen mogen Nederlandse duizendtalseparatoren en decimale komma's bevatten, bijvoorbeeld `3.688` of `3.688,50`. CSV-bestanden met komma's of puntkomma's als scheidingsteken worden ondersteund.
 
 `data/loonheffing.csv` bevat de Nederlandse box 1-tarieven voor 2026. De kolommen zijn `belastingjaar`, `schijf_vanaf`, `schijf_tot` en `tarief`. De tool schat de maandelijkse loonheffing met deze tarieven, de algemene heffingskorting en arbeidskorting voor werknemers onder de AOW-leeftijd. Een ingevuld bedrag bij loonheffing overschrijft de schatting.
 
-De salaristabel is leeg omdat er geen cao-salarissen zijn aangeleverd; vul daarom zelf een voltijds maandsalaris in of voeg cao-gegevens toe. De schatting gaat uit van 12 gelijke maandsalarissen en houdt geen rekening met vakantiegeld, bonussen, persoonlijke aftrekposten, AOW-tarieven of een pensioenpremie vóór belasting. Lege bedragen voor verlof, pensioen en vergoedingen tellen als € 0. Dit is een indicatie en geen officiële salarisberekening.
+De huidige salaristabel bevat alleen bedragen vanaf 1 januari 2027. Voor een eerdere peildatum is geen tabelbedrag beschikbaar; vul dan zelf een voltijds maandsalaris in of voeg oudere gegevens toe. De schatting gaat uit van 12 gelijke maandsalarissen en houdt geen rekening met vakantiegeld, bonussen, persoonlijke aftrekposten, AOW-tarieven of een pensioenpremie vóór belasting. Lege bedragen voor verlof, pensioen en vergoedingen tellen als € 0. Dit is een indicatie en geen officiële salarisberekening.
 
 De gebruikte tarieven en heffingskortingen zijn gebaseerd op de Belastingdienst-tabellen voor 2026:
 

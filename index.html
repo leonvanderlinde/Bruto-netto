@@ -56,10 +56,6 @@
               Peildatum
               <input id="peildatum" name="peildatum" type="date">
             </label>
-            <label>
-              Geboortedatum
-              <input id="geboortedatum" name="geboortedatum" type="date" value="2001-01-01">
-            </label>
           </div>
         </section>
 
@@ -71,7 +67,7 @@
             </div>
             <span class="section-number">02</span>
           </div>
-          <p class="notice">Vul bedragen in de onderdelen hieronder in. De specifieke rekenregels voor verlof, pensioen, loonheffing en vergoedingen volgen nog.</p>
+          <p class="notice">De loonheffing is een indicatieve schatting voor 2026. Lege velden voor verlof, pensioen en vergoedingen tellen als € 0.</p>
           <div class="result-grid">
             <div class="result-item result-primary">
               <span>Bruto salaris per maand</span>
@@ -114,8 +110,9 @@
               <strong id="result-uit-te-betalen">—</strong>
             </div>
           </div>
-          <p class="field-help">Netto salaris en uitbetaling worden pas getoond als alle relevante bedragen handmatig zijn ingevuld, inclusief eventuele nullen.</p>
+          <p class="field-help">De schatting gaat uit van 12 gelijke maandsalarissen en houdt geen rekening met vakantiegeld, pensioenpremie of andere persoonlijke aftrekposten.</p>
           <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
+          <p id="tax-status" class="status-message" role="status">Loonheffingstabel wordt geladen…</p>
         </section>
 
         <section class="card breakdown-card" aria-labelledby="breakdown-title">
@@ -166,8 +163,8 @@
           <details>
             <summary>Loonheffing</summary>
             <div class="detail-content">
-              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
-              <label>Inhouding per maand (€) <input id="loonheffing" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <p>De tool schat de loonheffing met de belastingtarieven en heffingskortingen voor 2026 voor iemand onder de AOW-leeftijd. Vul alleen een bedrag in als je de automatische schatting wilt overschrijven.</p>
+              <label>Handmatige inhouding per maand (€) <input id="loonheffing" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch geschat"></label>
             </div>
           </details>
           <details>

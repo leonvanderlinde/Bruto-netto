@@ -91,7 +91,7 @@
             </div>
             <span class="section-number">02</span>
           </div>
-          <p class="notice">De loonheffing is een indicatieve schatting voor 2026. Lege velden voor verlof en vergoedingen tellen als € 0; de pensioenpremie wordt berekend op basis van je cao en pensioenkeuze.</p>
+          <p class="notice">De loonheffing is een indicatieve schatting voor het jaar van de peildatum. Lege velden voor verlof en vergoedingen tellen als € 0; de pensioenpremie wordt berekend op basis van je cao en pensioenkeuze.</p>
           <div class="result-grid">
             <div class="result-item result-primary">
               <span>Bruto salaris per maand</span>
@@ -134,7 +134,7 @@
               <strong id="result-uit-te-betalen">—</strong>
             </div>
           </div>
-          <p class="field-help">De loonheffingsschatting gaat uit van 12 gelijke maandsalarissen en houdt geen rekening met vakantiegeld, pensioenpremie vóór belasting of andere persoonlijke aftrekposten.</p>
+          <p class="field-help">De loonheffingsschatting gaat uit van 12 gelijke belastbare maandlonen en houdt geen rekening met vakantiegeld of andere persoonlijke aftrekposten.</p>
           <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
           <p id="tax-status" class="status-message" role="status">Loonheffingstabel wordt geladen…</p>
         </section>
@@ -207,7 +207,19 @@
           <details>
             <summary>Loonheffing</summary>
             <div class="detail-content">
-              <p>De tool schat de loonheffing met de belastingtarieven en heffingskortingen voor 2026 voor iemand onder de AOW-leeftijd. Vul alleen een bedrag in als je de automatische schatting wilt overschrijven.</p>
+              <p>Het belastbaar maandloon is het bruto maandloon min de werknemerspensioenpremie en verlofinhoudingen. Kies zelf de juiste leeftijdsgroep.</p>
+              <p id="tax-table-warning" role="status"></p>
+              <label>Leeftijdsgroep
+                <select id="leeftijdsgroep">
+                  <option value="JONGER_DAN_AOW">Jonger dan AOW</option>
+                  <option value="AOW_1946_EN_LATER">AOW, geboren in 1946 of later</option>
+                  <option value="AOW_1945_EN_EERDER">AOW, geboren in 1945 of eerder</option>
+                </select>
+              </label>
+              <label class="checkbox-label"><input id="loonheffingskorting" type="checkbox" checked> Loonheffingskorting toepassen</label>
+              <label class="checkbox-label"><input id="arbeidskorting" type="checkbox" checked> Arbeidskorting toepassen</label>
+              <label class="checkbox-label"><input id="alleenstaande-oudere" type="checkbox"> Alleenstaande ouderenkorting toepassen</label>
+              <p>Belastbaar maandloon: <strong id="taxable-wage">—</strong><br>Geschatte loonheffing per jaar: <strong id="tax-year-result">—</strong></p>
               <label>Handmatige inhouding per maand (€) <input id="loonheffing" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch geschat"></label>
             </div>
           </details>

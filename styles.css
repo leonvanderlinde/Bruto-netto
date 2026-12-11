@@ -110,13 +110,6 @@ h2 {
   margin-bottom: 24px;
 }
 
-.section-number {
-  color: #a7b3b7;
-  font-family: inherit;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
 .form-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -165,6 +158,13 @@ select:focus {
   background: #fff9e9;
   border-left: 3px solid #e8c85b;
   border-radius: 4px;
+}
+
+.specification-help {
+  margin: -5px 0 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .status-message {
@@ -233,6 +233,43 @@ select:focus {
 .payout-total {
   color: #fff;
   background: var(--teal);
+}
+
+.reserve-panel {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding: 16px;
+  background: #edf7ee;
+  border: 1px solid #d5e9d7;
+  border-radius: 7px;
+}
+
+.reserve-panel h3 {
+  margin: 0 0 2px;
+  color: #315d36;
+  font-size: 0.95rem;
+}
+
+.reserve-help {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.reserve-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #435a46;
+  font-size: 0.88rem;
+}
+
+.reserve-row strong {
+  flex: 0 0 auto;
+  color: #263d29;
+  text-align: right;
 }
 
 .detail-content {

@@ -5,10 +5,16 @@ import { parseCsv } from "../js/csv.js";
 import { findSalary } from "../js/salaris.js";
 import { calculateGrossSalary } from "../js/werktijdfactor.js";
 import { calculateSeniorenverlof } from "../js/seniorenverlof.js";
+import {
+  calculatePensioenpremie,
+  getDefaultPensionFund,
+  getOctoberPaymentType,
+} from "../js/pensioenpremie.js";
 import { calculateLoonheffing, readManualAmount } from "../js/loonheffing.js";
 import { readFileSync } from "node:fs";
 
 const taxRows = parseCsv(readFileSync(new URL("../data/loonheffing.csv", import.meta.url), "utf8"));
+const premiumRows = parseCsv(readFileSync(new URL("../data/CAO_en_premietabel.csv", import.meta.url), "utf8"));
 test("parseCsv handles quoted commas, escaped quotes, and CRLF", () => {
   assert.deepEqual(parseCsv('cao,functiecategorie\r\n"CAO, voorbeeld","Groep ""A"""\r\n'), [
     { cao: "CAO, voorbeeld", functiecategorie: 'Groep "A"' },
@@ -80,6 +86,155 @@ test("manual component amounts allow explicit zero but leave empty values unset"
   assert.equal(calculateSeniorenverlof("0"), 0);
   assert.equal(calculateSeniorenverlof(""), null);
   assert.equal(calculateSeniorenverlof("-5"), null);
+});
+
+test("pension calculation prorates salary, allowance minimum, and franchises once", () => {
+  const pension = calculatePensioenpremie({
+    rows: premiumRows,
+    cao: "Primair Onderwijs",
+    functiecategorie: "Leraren",
+    schaal: "5",
+    trede: "1",
+    salaryRows: [{ cao: "Primair Onderwijs", functiecategorie: "Leraren", schaal: "5", trede: "1" }],
+    grossSalary: 1000,
+    workFactor: 0.5,
+    pensionFund: "ABP",
+  });
+
+  assert.equal(pension.vacationAllowance, 102.38);
+  assert.equal(pension.yearEndBonus, 80);
+  assert.equal(pension.octoberType, "Hoog");
+  assert.equal(pension.octoberPayment, 68.34);
+  assert.equal(pension.pensionableIncome, 1250.72);
+  assert.equal(pension.employee[0].franchise, 827.09);
+  assert.equal(pension.employee[0].amount, 31.01);
+  assert.equal(pension.employee[3].amount, 0);
+  assert.equal(pension.employeeTotal, 35.75);
+});
+
+test("pension calculation caps pensionable income and makes all premiums zero without insurance", () => {
+  const input = {
+    rows: premiumRows,
+    cao: "Middelbaar Beroepsonderwijs",
+    functiecategorie: "alle",
+    schaal: "1",
+    trede: "2",
+    salaryRows: [],
+    grossSalary: 20000,
+    workFactor: 1,
+    pensionFund: "ABP",
+  };
+  const insured = calculatePensioenpremie(input);
+  assert.equal(insured.pensionableIncome, 11483.33);
+  assert.equal(insured.capped, true);
+
+  const uninsured = calculatePensioenpremie({ ...input, pensionFund: "geen" });
+  assert.equal(uninsured.pensionableIncome, insured.pensionableIncome);
+  assert.equal(uninsured.employeeTotal, 0);
+  assert.equal(uninsured.employerTotal, 0);
+  assert.ok(uninsured.employee.every(({ amount }) => amount === 0));
+  const uninsuredWithoutSalary = calculatePensioenpremie({
+    ...input,
+    grossSalary: null,
+    pensionFund: "geen",
+  });
+  assert.equal(uninsuredWithoutSalary.pensionableIncome, null);
+  assert.equal(uninsuredWithoutSalary.employeeTotal, 0);
+  const uninsuredWithoutTable = calculatePensioenpremie({
+    ...input,
+    rows: [],
+    pensionFund: "geen",
+  });
+  assert.equal(uninsuredWithoutTable.employeeTotal, 0);
+  assert.equal(uninsuredWithoutTable.employerTotal, 0);
+});
+
+test("all four published CAOs have calculable employee and employer premiums", () => {
+  for (const cao of [
+    "Middelbaar Beroepsonderwijs",
+    "Hoger Beroepsonderwijs",
+    "Primair Onderwijs",
+    "Voortgezet Onderwijs",
+  ]) {
+    const pension = calculatePensioenpremie({
+      rows: premiumRows,
+      cao,
+      functiecategorie: "alle",
+      schaal: "5",
+      trede: "1",
+      salaryRows: [],
+      grossSalary: 4000,
+      workFactor: 0.8,
+      pensionFund: "ABP",
+    });
+    assert.equal(pension.premiumsAvailable, true, cao);
+    assert.ok(pension.employeeTotal > 0, cao);
+    assert.ok(pension.employerTotal > 0, cao);
+  }
+});
+
+test("Kinderopvang displays pensionable income but does not estimate unknown 2027 premiums", () => {
+  const result = calculatePensioenpremie({
+    rows: premiumRows,
+    cao: "Kinderopvang",
+    functiecategorie: "alle",
+    schaal: "1",
+    trede: "1",
+    salaryRows: [],
+    grossSalary: 3000,
+    workFactor: 0.8,
+    pensionFund: "ABP",
+  });
+  assert.equal(result.pensionableIncome, 3480);
+  assert.equal(result.premiumsAvailable, false);
+  assert.equal(result.employeeTotal, null);
+});
+
+test("pension table prefers a function-group rate and falls back to the CAO-wide rate", () => {
+  const rows = [
+    ...premiumRows,
+    {
+      cao: "Primair Onderwijs",
+      functiecategorie: "Leraren",
+      Onderdeel: "Pensioenpremie",
+      subonderdeel: "Spaarpremie werknemersdeel",
+      "1-1-2027": "10%",
+    },
+  ];
+  const input = {
+    rows,
+    cao: "Primair Onderwijs",
+    schaal: "LB",
+    trede: "1",
+    salaryRows: [],
+    grossSalary: 3000,
+    workFactor: 1,
+    pensionFund: "ABP",
+  };
+  const groupSpecific = calculatePensioenpremie({ ...input, functiecategorie: "Leraren" });
+  const caoWide = calculatePensioenpremie({ ...input, functiecategorie: "Directie" });
+  assert.equal(groupSpecific.employee[0].rate, 0.1);
+  assert.equal(caoWide.employee[0].rate, 0.0732);
+});
+
+test("October payment uses scale and final-step rules", () => {
+  const rows = [
+    { cao: "PO", functiecategorie: "alle", schaal: "12", trede: "1" },
+    { cao: "PO", functiecategorie: "alle", schaal: "12", trede: "2" },
+    { cao: "PO", functiecategorie: "alle", schaal: "A11", trede: "1" },
+    { cao: "PO", functiecategorie: "alle", schaal: "A11", trede: "2" },
+  ];
+  assert.equal(getOctoberPaymentType(rows, { cao: "PO", functiecategorie: "alle", schaal: "5", trede: "1" }), "Hoog");
+  assert.equal(getOctoberPaymentType(rows, { cao: "PO", functiecategorie: "alle", schaal: "12", trede: "1" }), "Basis");
+  assert.equal(getOctoberPaymentType(rows, { cao: "PO", functiecategorie: "alle", schaal: "12", trede: "2" }), "Hoog");
+  assert.equal(getOctoberPaymentType(rows, { cao: "PO", functiecategorie: "alle", schaal: "A11", trede: "2" }), "Hoog");
+});
+
+test("default pension fund changes at the stated age thresholds", () => {
+  assert.equal(getDefaultPensionFund("1960-05-01", "2027-04-30"), "ABP");
+  assert.equal(getDefaultPensionFund("1960-05-01", "2027-05-01"), "geen");
+  assert.equal(getDefaultPensionFund("1961-01-01", "2028-03-31"), "ABP");
+  assert.equal(getDefaultPensionFund("1961-01-01", "2028-04-01"), "geen");
 });
 
 test("2026 estimated wage tax applies the tax credits and rounds monthly tax", () => {

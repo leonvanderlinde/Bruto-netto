@@ -4,7 +4,11 @@ import { calculateGrossSalary } from "./werktijdfactor.js";
 import { calculateSeniorenverlof } from "./seniorenverlof.js";
 import { calculateOuderschapsverlof } from "./ouderschapsverlof.js";
 import { calculateOnbetaaldVerlof } from "./onbetaald-verlof.js";
-import { calculatePensioenpremie } from "./pensioenpremie.js";
+import {
+  calculatePensioenpremie,
+  formatPensionCalculation,
+  getDefaultPensionFund,
+} from "./pensioenpremie.js";
 import { calculateLoonheffing, readManualAmount } from "./loonheffing.js";
 import { calculateReiskosten } from "./reiskosten.js";
 import { calculateOverigeToelagen } from "./overige-toelagen.js";
@@ -14,7 +18,6 @@ const amountInputs = {
   seniorenverlof: calculateSeniorenverlof,
   ouderschapsverlof: calculateOuderschapsverlof,
   "onbetaald-verlof": calculateOnbetaaldVerlof,
-  pensioenpremie: calculatePensioenpremie,
   reiskosten: calculateReiskosten,
   "overige-toelagen": calculateOverigeToelagen,
 };
@@ -31,6 +34,9 @@ let salaryLoadError = false;
 let taxRows = [];
 let taxLoaded = false;
 let taxLoadError = false;
+let premiumRows = [];
+let premiumLoaded = false;
+let premiumLoadError = false;
 
 function formatEuro(amount) {
   return new Intl.NumberFormat("nl-NL", {
@@ -39,8 +45,113 @@ function formatEuro(amount) {
   }).format(amount);
 }
 
+function formatFactor(factor) {
+  return new Intl.NumberFormat("nl-NL", {
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+    useGrouping: false,
+  }).format(factor);
+}
+
 function displayResult(id, amount) {
   $(id).textContent = amount === null ? "—" : formatEuro(amount);
+}
+
+function addPensionRow(container, label, amount) {
+  const row = document.createElement("div");
+  row.className = "pension-row";
+  const name = document.createElement("span");
+  name.textContent = label;
+  const value = document.createElement("strong");
+  value.textContent = amount;
+  row.append(name, value);
+  container.append(row);
+}
+
+function renderPension(pension) {
+  const status = $("pension-status");
+  const pensionSelect = $("pensioenfonds");
+  const cao = $("cao").value;
+  const isKinderopvang = cao === "Kinderopvang";
+  pensionSelect.disabled = isKinderopvang;
+
+  if (pension?.noInsurance) {
+    status.textContent = "Geen pensioenverzekering geselecteerd; alle pensioenpremies zijn € 0,00.";
+  } else if (premiumLoadError) {
+    status.textContent = "De cao- en premietabel kon niet worden geladen. Controleer data/CAO_en_premietabel.csv.";
+  } else if (!premiumLoaded) {
+    status.textContent = "Premietabel wordt geladen…";
+  } else {
+    const messages = [];
+    if (isKinderopvang) {
+      messages.push("De premieberekening voor Kinderopvang is voor 2027 nog niet bekend.");
+    } else if (pension && !pension.premiumsAvailable) {
+      messages.push("De pensioenpremies voor deze cao zijn niet beschikbaar.");
+    } else if (pension) {
+      messages.push("Premies berekend met de cao- en premietabel voor 2027.");
+    } else {
+      messages.push("Vul je cao, schaal en trede in om de pensioenpremie te berekenen.");
+    }
+    if (pension?.capped) {
+      messages.push(`Het pensioengevend maandinkomen is gemaximeerd op ${formatEuro(pension.maximum)}.`);
+    }
+    status.textContent = messages.join(" ");
+  }
+
+  const income = $("pensionable-income-breakdown");
+  income.replaceChildren();
+  const employeeContainer = $("employee-premium-breakdown");
+  employeeContainer.replaceChildren();
+  const employerContainer = $("employer-premium-breakdown");
+  employerContainer.replaceChildren();
+  if (!pension) {
+    $("pensionable-income-total").textContent = "—";
+    $("employee-premium-total").textContent = "—";
+    $("employer-premium-total").textContent = "—";
+    return;
+  }
+
+  if (pension.pensionableIncome === null) {
+    $("pensionable-income-total").textContent = "—";
+  } else {
+    addPensionRow(
+      income,
+      `Brutosalaris (voltijd ${formatEuro(pension.fullTimeSalary)} × deeltijdfactor ${formatFactor(pension.workFactor)})`,
+      formatEuro(pension.grossSalary),
+    );
+    const holidayLabel = `Vakantie-uitkering (max. ${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.vacationRate)}; minimum naar rato ${formatEuro(pension.vacationMinimum)})`;
+    addPensionRow(income, holidayLabel, formatEuro(pension.vacationAllowance));
+    addPensionRow(
+      income,
+      `Eindejaarsuitkering (${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.yearEndRate)})`,
+      formatEuro(pension.yearEndBonus),
+    );
+    if (pension.octoberType) {
+      addPensionRow(
+        income,
+        `Oktoberuitkering (${formatEuro(pension.octoberBase)} ${pension.octoberType} × ${formatFactor(pension.workFactor)})`,
+        formatEuro(pension.octoberPayment),
+      );
+    }
+    if (pension.capped) {
+      addPensionRow(income, `Totaal vóór maximering (${formatEuro(pension.maximum)} maximum)`, formatEuro(pension.uncappedIncome));
+    }
+    $("pensionable-income-total").textContent = formatEuro(pension.pensionableIncome);
+  }
+
+  for (const [container, items] of [
+    [employeeContainer, pension.employee],
+    [employerContainer, pension.employer],
+  ]) {
+    for (const item of items) {
+      const calculation = pension.noInsurance
+        ? `Geen pensioenverzekering = ${formatEuro(0)}`
+        : formatPensionCalculation(item);
+      addPensionRow(container, item.label, calculation);
+    }
+  }
+  $("employee-premium-total").textContent = formatEuro(pension.employeeTotal);
+  $("employer-premium-total").textContent = formatEuro(pension.employerTotal);
 }
 
 function setOptions(id, placeholder, options) {
@@ -108,6 +219,24 @@ function update() {
   const amounts = Object.fromEntries(
     Object.entries(amountInputs).map(([id, calculate]) => [id, calculate($(id).value)]),
   );
+  let pension = null;
+  const noPensionInsurance = $("pensioenfonds").value === "geen";
+  if ($("cao").value && ((premiumLoaded && !premiumLoadError) || noPensionInsurance)) {
+    pension = calculatePensioenpremie({
+      rows: premiumRows,
+      cao: $("cao").value,
+      functiecategorie: $("functiecategorie").value,
+      schaal: $("schaal").value,
+      trede: $("trede").value,
+      salaryRows,
+      grossSalary,
+      fullTimeSalary: Number($("voltijdssalaris").value),
+      workFactor: Number($("deeltijdfactor").value.replace(",", ".")),
+      pensionFund: $("pensioenfonds").value,
+    });
+  }
+  amounts.pensioenpremie = pension?.employeeTotal ?? null;
+  renderPension(pension);
   const automaticTax = taxLoaded ? calculateLoonheffing(grossSalary, taxRows) : null;
   amounts.loonheffing = $("loonheffing").value === ""
     ? automaticTax
@@ -123,7 +252,10 @@ function update() {
     amounts["onbetaald-verlof"] ?? 0,
     amounts.pensioenpremie ?? 0,
   ];
-  const netSalary = grossSalary !== null && amounts.loonheffing !== null
+  const pensionUnavailable = $("cao").value
+    && !noPensionInsurance
+    && (!premiumLoaded || premiumLoadError || pension?.premiumsAvailable === false);
+  const netSalary = grossSalary !== null && amounts.loonheffing !== null && !pensionUnavailable
     ? grossSalary - deductions.reduce((total, value) => total + value, 0)
     : null;
   const payout = netSalary !== null
@@ -193,12 +325,20 @@ $("deeltijdfactor").addEventListener("blur", (event) => {
   }
 });
 $("salary-form").addEventListener("input", (event) => {
+  if (event.target.id === "pensioenfonds") {
+    event.target.dataset.edited = "true";
+  }
+  if (["geboortedatum", "peildatum"].includes(event.target.id)
+    && !$("pensioenfonds").dataset.edited) {
+    $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
+  }
   if (["cao", "functiecategorie", "schaal", "peildatum"].includes(event.target.id)) {
     updateSalaryOptions();
   }
   update();
 });
 setDefaultReferenceDate();
+$("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
 update();
 
 fetch("./data/salarissen.csv")
@@ -234,5 +374,21 @@ fetch("./data/loonheffing.csv")
   .catch(() => {
     taxLoaded = true;
     taxLoadError = true;
+    update();
+  });
+
+fetch("./data/CAO_en_premietabel.csv")
+  .then((response) => {
+    if (!response.ok) throw new Error("CAO- en premietabel niet beschikbaar.");
+    return response.text();
+  })
+  .then((csv) => {
+    premiumRows = parseCsv(csv);
+    premiumLoaded = true;
+    update();
+  })
+  .catch(() => {
+    premiumLoaded = true;
+    premiumLoadError = true;
     update();
   });

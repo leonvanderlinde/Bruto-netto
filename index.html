@@ -91,7 +91,7 @@
             </div>
             <span class="section-number">02</span>
           </div>
-          <p class="notice">De loonheffing is een indicatieve schatting voor 2026. Lege velden voor verlof, pensioen en vergoedingen tellen als € 0.</p>
+          <p class="notice">De loonheffing is een indicatieve schatting voor 2026. Lege velden voor verlof en vergoedingen tellen als € 0; de pensioenpremie wordt berekend op basis van je cao en pensioenkeuze.</p>
           <div class="result-grid">
             <div class="result-item result-primary">
               <span>Bruto salaris per maand</span>
@@ -134,7 +134,7 @@
               <strong id="result-uit-te-betalen">—</strong>
             </div>
           </div>
-          <p class="field-help">De schatting gaat uit van 12 gelijke maandsalarissen en houdt geen rekening met vakantiegeld, pensioenpremie of andere persoonlijke aftrekposten.</p>
+          <p class="field-help">De loonheffingsschatting gaat uit van 12 gelijke maandsalarissen en houdt geen rekening met vakantiegeld, pensioenpremie vóór belasting of andere persoonlijke aftrekposten.</p>
           <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
           <p id="tax-status" class="status-message" role="status">Loonheffingstabel wordt geladen…</p>
         </section>
@@ -179,9 +179,29 @@
           </details>
           <details>
             <summary>Pensioenpremie</summary>
-            <div class="detail-content">
-              <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
-              <label>Inhouding per maand (€) <input id="pensioenpremie" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            <div class="detail-content pension-content">
+              <label for="pensioenfonds">Pensioenfonds</label>
+              <select id="pensioenfonds" name="pensioenfonds">
+                <option value="ABP">ABP</option>
+                <option value="geen">Geen pensioenverzekering</option>
+              </select>
+              <span class="field-help">Standaard ABP tot 67 jaar; vanaf 2028 tot 67 jaar en 3 maanden. Pas de keuze zo nodig zelf aan.</span>
+              <p id="pension-status" class="status-message" role="status">Premietabel wordt geladen…</p>
+              <section aria-labelledby="pensionable-income-title">
+                <h3 id="pensionable-income-title">Pensioengevend maandinkomen</h3>
+                <strong id="pensionable-income-total">—</strong>
+                <div id="pensionable-income-breakdown" class="pension-breakdown"></div>
+              </section>
+              <section aria-labelledby="employee-premium-title">
+                <h3 id="employee-premium-title">Werknemersdeel pensioenpremie</h3>
+                <div id="employee-premium-breakdown" class="pension-breakdown"></div>
+                <p class="pension-total">Totaal werknemersdeel <strong id="employee-premium-total">—</strong></p>
+              </section>
+              <section aria-labelledby="employer-premium-title">
+                <h3 id="employer-premium-title">Werkgeversdeel pensioenpremie</h3>
+                <div id="employer-premium-breakdown" class="pension-breakdown"></div>
+                <p class="pension-total">Totaal werkgeversdeel <strong id="employer-premium-total">—</strong></p>
+              </section>
             </div>
           </details>
           <details>

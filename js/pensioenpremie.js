@@ -1,9 +1,319 @@
-export function calculatePensioenpremie(amount) {
-  return readManualAmount(amount);
+const PENSION_COMPONENTS = [
+  {
+    key: "savings",
+    label: "Spaarpremie",
+    employeeRate: "Spaarpremie werknemersdeel",
+    employerRate: "Spaarpremie werkgeversdeel",
+    franchise: "Franchise per maand",
+  },
+  {
+    key: "death",
+    label: "Risicopremie overlijdensuitkering",
+    employeeRate: "Risicopremie overlijdensuitkering werknemersdeel",
+    employerRate: "Risicopremie overlijdensuitkering werkgeversdeel",
+    franchise: "Franchise per maand",
+  },
+  {
+    key: "survivor",
+    label: "Risicopremie nabestaandenpensioen",
+    employeeRate: "Risicopremie nabestaandenpensioen werknemersdeel",
+    employerRate: "Risicopremie nabestaandenpensioen werkgeversdeel",
+  },
+  {
+    key: "disability",
+    label: "Risicopremie arbeidsongeschiktheidspensioen",
+    employeeRate: "Risicopremie arbeidsongeschiktheidspensioen werknemersdeel",
+    employerRate: "Risicopremie arbeidsongeschiktheidspensioen werkgeversdeel",
+    franchise: "Franchise arbeidsongeschiktheidsverzekering per maand",
+  },
+];
+
+const PREMIUM_CAOS = new Set([
+  "Middelbaar Beroepsonderwijs",
+  "Hoger Beroepsonderwijs",
+  "Primair Onderwijs",
+  "Voortgezet Onderwijs",
+]);
+
+function readTableAmount(value, { percentage = false } = {}) {
+  const normalized = value.trim().replace(/[€%\s]/g, "").replace(/\./g, "").replace(",", ".");
+  const amount = Number(normalized);
+  if (!Number.isFinite(amount) || amount < 0 || (percentage && amount > 100)) {
+    throw new Error(`Ongeldige waarde in de premietabel: ${value}`);
+  }
+  return percentage ? amount / 100 : amount;
 }
 
-function readManualAmount(value) {
-  if (value === "") return null;
-  const amount = Number(value);
-  return Number.isFinite(amount) && amount >= 0 ? amount : null;
+function getTableValue(rows, cao, component, subcomponent, functiecategorie = "alle") {
+  const matchingRows = rows.filter((entry) =>
+    entry.cao === cao
+    && entry.Onderdeel === component
+    && entry.subonderdeel === subcomponent,
+  );
+  const row = matchingRows.find((entry) => entry.functiecategorie === functiecategorie)
+    ?? matchingRows.find((entry) => entry.functiecategorie === "alle");
+  const value = row?.["1-1-2027"];
+  if (!value) {
+    throw new Error(`Geen waarde gevonden voor ${cao}: ${component} (${subcomponent}).`);
+  }
+  return value;
+}
+
+function getPercentage(rows, cao, subcomponent, functiecategorie) {
+  return readTableAmount(
+    getTableValue(rows, cao, "Pensioenpremie", subcomponent, functiecategorie),
+    { percentage: true },
+  );
+}
+
+function roundCurrency(amount) {
+  return Math.round((amount + Number.EPSILON * Math.abs(amount)) * 100) / 100;
+}
+
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("nl-NL", {
+    style: "currency",
+    currency: "EUR",
+  }).format(amount);
+}
+
+function formatPercentage(rate) {
+  return new Intl.NumberFormat("nl-NL", {
+    style: "percent",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(rate);
+}
+
+function isLastScaleStep(salaryRows, { cao, functiecategorie, schaal, trede }) {
+  const numericStep = Number(trede);
+  if (!Number.isFinite(numericStep)) return false;
+  const steps = salaryRows
+    .filter((row) => row.cao === cao
+      && row.functiecategorie === functiecategorie
+      && row.schaal === schaal)
+    .map((row) => Number(row.trede))
+    .filter(Number.isFinite);
+  return steps.length > 0 && numericStep === Math.max(...steps);
+}
+
+export function getOctoberPaymentType(salaryRows, selection) {
+  const scale = selection.schaal.trim().toUpperCase();
+  const numericScale = Number(scale);
+  if (Number.isFinite(numericScale) && numericScale >= 1 && numericScale <= 8) return "Hoog";
+  if (isLastScaleStep(salaryRows, selection)
+    && ((Number.isFinite(numericScale) && numericScale >= 9 && numericScale <= 18)
+      || /^[LAD]/.test(scale))) {
+    return "Hoog";
+  }
+  return "Basis";
+}
+
+export function getDefaultPensionFund(birthDate, referenceDate) {
+  if (!birthDate || !referenceDate) return "geen";
+  const birth = new Date(`${birthDate}T00:00:00`);
+  const reference = new Date(`${referenceDate}T00:00:00`);
+  if (!Number.isFinite(birth.getTime()) || !Number.isFinite(reference.getTime()) || birth > reference) {
+    return "geen";
+  }
+  const before2028 = Number(referenceDate.slice(0, 4)) < 2028;
+  const cutoff = new Date(birth);
+  cutoff.setFullYear(cutoff.getFullYear() + 67);
+  if (!before2028) cutoff.setMonth(cutoff.getMonth() + 3);
+  return reference < cutoff ? "ABP" : "geen";
+}
+
+function createPremiumLines(rows, cao, functiecategorie, pensionableIncome, franchise, disabilityFranchise) {
+  const employee = [];
+  const employer = [];
+  for (const component of PENSION_COMPONENTS) {
+    const applicableFranchise = component.key === "disability"
+      ? disabilityFranchise
+      : component.franchise ? franchise : 0;
+    const base = component.franchise
+      ? roundCurrency(Math.max(0, pensionableIncome - applicableFranchise))
+      : pensionableIncome;
+    const employeeRate = getPercentage(rows, cao, component.employeeRate, functiecategorie);
+    const employerRate = getPercentage(rows, cao, component.employerRate, functiecategorie);
+    employee.push({
+      key: component.key,
+      label: component.label,
+      rate: employeeRate,
+      base,
+      pensionableIncome,
+      franchise: applicableFranchise,
+      amount: roundCurrency(base * employeeRate),
+    });
+    employer.push({
+      key: component.key,
+      label: component.label,
+      rate: employerRate,
+      base,
+      pensionableIncome,
+      franchise: applicableFranchise,
+      amount: roundCurrency(base * employerRate),
+    });
+  }
+  return { employee, employer };
+}
+
+function getZeroPremiums() {
+  return PENSION_COMPONENTS.map((component) => ({
+    key: component.key,
+    label: component.label,
+    rate: 0,
+    base: 0,
+    pensionableIncome: 0,
+    franchise: 0,
+    amount: 0,
+  }));
+}
+
+export function calculatePensioenpremie({
+  rows,
+  cao,
+  functiecategorie,
+  schaal,
+  trede,
+  salaryRows,
+  grossSalary,
+  fullTimeSalary,
+  workFactor,
+  pensionFund,
+}) {
+  if (pensionFund !== "ABP" && !rows?.length) {
+    const zeroPremiums = getZeroPremiums();
+    return {
+      pensionableIncome: null,
+      employee: zeroPremiums,
+      employer: zeroPremiums,
+      employeeTotal: 0,
+      employerTotal: 0,
+      noInsurance: true,
+      premiumsAvailable: true,
+    };
+  }
+
+  const validIncome = grossSalary !== null && Number.isFinite(grossSalary) && Number.isFinite(workFactor);
+  if (!validIncome && pensionFund !== "ABP") {
+    const zeroPremiums = getZeroPremiums();
+    return {
+      pensionableIncome: null,
+      employee: zeroPremiums,
+      employer: zeroPremiums,
+      employeeTotal: 0,
+      employerTotal: 0,
+      noInsurance: true,
+      premiumsAvailable: true,
+    };
+  }
+  if (!validIncome) return null;
+
+  const allowancePercent = readTableAmount(
+    getTableValue(rows, cao, "Vakantieuitkering", "Percentage", functiecategorie),
+    { percentage: true },
+  );
+  const allowanceMinimum = readTableAmount(
+    getTableValue(rows, cao, "Vakantieuitkering", "Minimumbedrag", functiecategorie),
+  ) * workFactor;
+  const roundedAllowanceMinimum = roundCurrency(allowanceMinimum);
+  const vacationAllowance = roundCurrency(Math.max(grossSalary * allowancePercent, roundedAllowanceMinimum));
+  const yearEndBonus = roundCurrency(grossSalary * readTableAmount(
+    getTableValue(rows, cao, "Eindejaarsuitkering", "Percentage", functiecategorie),
+    { percentage: true },
+  ));
+
+  let octoberPayment = 0;
+  let octoberBase = 0;
+  let octoberType = null;
+  if (cao === "Primair Onderwijs" || cao === "Voortgezet Onderwijs") {
+    octoberType = getOctoberPaymentType(salaryRows, { cao, functiecategorie, schaal, trede });
+    octoberBase = readTableAmount(
+      getTableValue(rows, cao, "Oktoberuikering", octoberType, functiecategorie),
+    );
+    octoberPayment = roundCurrency(octoberBase * workFactor);
+  }
+
+  const uncappedIncome = grossSalary + vacationAllowance + yearEndBonus + octoberPayment;
+  const maximum = readTableAmount(
+    getTableValue(rows, cao, "Pensioenpremie", "Aftoppinsgrens per maand", functiecategorie),
+  );
+  const pensionableIncome = roundCurrency(Math.min(uncappedIncome, maximum));
+  const incomeDetails = {
+    pensionableIncome,
+    uncappedIncome: roundCurrency(uncappedIncome),
+    capped: uncappedIncome > maximum,
+    maximum,
+    fullTimeSalary: Number.isFinite(fullTimeSalary) ? fullTimeSalary : grossSalary,
+    grossSalary: roundCurrency(grossSalary),
+    vacationAllowance: roundCurrency(vacationAllowance),
+    vacationRate: allowancePercent,
+    vacationMinimum: roundedAllowanceMinimum,
+    yearEndBonus: roundCurrency(yearEndBonus),
+    yearEndRate: readTableAmount(
+      getTableValue(rows, cao, "Eindejaarsuitkering", "Percentage", functiecategorie),
+      { percentage: true },
+    ),
+    octoberPayment: roundCurrency(octoberPayment),
+    octoberBase,
+    octoberType,
+    workFactor,
+  };
+
+  if (pensionFund !== "ABP") {
+    const zeroPremiums = getZeroPremiums();
+    return {
+      ...incomeDetails,
+      employee: zeroPremiums,
+      employer: zeroPremiums,
+      employeeTotal: 0,
+      employerTotal: 0,
+      noInsurance: true,
+      premiumsAvailable: true,
+    };
+  }
+
+  if (!PREMIUM_CAOS.has(cao)) {
+    return {
+      ...incomeDetails,
+      employee: [],
+      employer: [],
+      employeeTotal: null,
+      employerTotal: null,
+      noInsurance: false,
+      premiumsAvailable: false,
+    };
+  }
+
+  const franchise = readTableAmount(
+    getTableValue(rows, cao, "Pensioenpremie", "Franchise per maand", functiecategorie),
+  );
+  const disabilityFranchise = readTableAmount(
+    getTableValue(rows, cao, "Pensioenpremie", "Franchise arbeidsongeschiktheidsverzekering per maand", functiecategorie),
+  );
+  const { employee, employer } = createPremiumLines(
+    rows,
+    cao,
+    functiecategorie,
+    pensionableIncome,
+    roundCurrency(franchise * workFactor),
+    roundCurrency(disabilityFranchise * workFactor),
+  );
+
+  return {
+    ...incomeDetails,
+    employee,
+    employer,
+    employeeTotal: roundCurrency(employee.reduce((sum, item) => sum + item.amount, 0)),
+    employerTotal: roundCurrency(employer.reduce((sum, item) => sum + item.amount, 0)),
+    noInsurance: false,
+    premiumsAvailable: true,
+  };
+}
+
+export function formatPensionCalculation(item) {
+  const baseDescription = item.franchise > 0
+    ? `max(${formatCurrency(item.pensionableIncome)} − ${formatCurrency(item.franchise)}, € 0,00)`
+    : formatCurrency(item.base);
+  return `${baseDescription} × ${formatPercentage(item.rate)} = ${formatCurrency(item.amount)}`;
 }

@@ -291,6 +291,56 @@ details[open] summary::after {
   max-width: 360px;
 }
 
+.pension-content > label {
+  display: block;
+}
+
+.pension-content > section {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pension-content h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pension-content > section > strong {
+  color: var(--teal-dark);
+  font-size: 1.15rem;
+}
+
+.pension-breakdown {
+  display: grid;
+  gap: 6px;
+}
+
+.pension-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.pension-row strong {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.pension-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
 footer {
   padding: 20px 16px;
   text-align: center;

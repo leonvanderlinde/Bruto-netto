@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { parseCsv } from "../js/csv.js";
 import { findSalary } from "../js/salaris.js";
-import { calculateGrossSalary } from "../js/werktijdfactor.js";
+import { calculateGrossSalary, parseMonthFactor } from "../js/werktijdfactor.js";
 import { calculateSeniorenverlof } from "../js/seniorenverlof.js";
 import {
   calculatePensioenpremie,
@@ -75,10 +75,17 @@ test("findSalary reads the supplied teacher-in-training salary", () => {
 test("gross salary applies the part-time factor and rounds to cents", () => {
   assert.equal(calculateGrossSalary(3123.45, 0.8), 2498.76);
   assert.equal(calculateGrossSalary(3123.45, "0,8000"), 2498.76);
+  assert.equal(calculateGrossSalary(3100, 1, "21/31"), 2100);
+  assert.equal(calculateGrossSalary(3100, 0.8, "21/31"), 1680);
   assert.equal(calculateGrossSalary(-1, 0.8), null);
   assert.equal(calculateGrossSalary("", 0.8), null);
   assert.equal(calculateGrossSalary(5000, ""), null);
   assert.equal(calculateGrossSalary(5000, " "), null);
+  assert.equal(parseMonthFactor("21/31"), 21 / 31);
+  assert.equal(parseMonthFactor("0,5"), 0.5);
+  assert.equal(parseMonthFactor("1/0"), null);
+  assert.equal(parseMonthFactor("31/21"), null);
+  assert.equal(parseMonthFactor("ongeldig"), null);
 });
 
 test("manual component amounts allow explicit zero but leave empty values unset", () => {
@@ -109,6 +116,27 @@ test("pension calculation prorates salary, allowance minimum, and franchises onc
   assert.equal(pension.employee[0].amount, 31.01);
   assert.equal(pension.employee[3].amount, 0);
   assert.equal(pension.employeeTotal, 35.75);
+});
+
+test("pension calculation applies the partial-month factor to allowances and franchises", () => {
+  const pension = calculatePensioenpremie({
+    rows: premiumRows,
+    cao: "Primair Onderwijs",
+    functiecategorie: "Leraren",
+    schaal: "5",
+    trede: "1",
+    salaryRows: [{ cao: "Primair Onderwijs", functiecategorie: "Leraren", schaal: "5", trede: "1" }],
+    grossSalary: 500,
+    workFactor: 0.5,
+    monthFactor: 0.5,
+    pensionFund: "ABP",
+  });
+
+  assert.equal(pension.vacationAllowance, 51.19);
+  assert.equal(pension.yearEndBonus, 40);
+  assert.equal(pension.octoberPayment, 34.17);
+  assert.equal(pension.pensionableIncome, 625.36);
+  assert.equal(pension.employee[0].franchise, 413.54);
 });
 
 test("pension calculation caps pensionable income and makes all premiums zero without insurance", () => {

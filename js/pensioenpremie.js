@@ -179,6 +179,7 @@ export function calculatePensioenpremie({
   grossSalary,
   fullTimeSalary,
   workFactor,
+  monthFactor = 1,
   pensionFund,
 }) {
   if (pensionFund !== "ABP" && !rows?.length) {
@@ -194,7 +195,8 @@ export function calculatePensioenpremie({
     };
   }
 
-  const validIncome = grossSalary !== null && Number.isFinite(grossSalary) && Number.isFinite(workFactor);
+  const validIncome = grossSalary !== null && Number.isFinite(grossSalary) && Number.isFinite(workFactor)
+    && Number.isFinite(monthFactor);
   if (!validIncome && pensionFund !== "ABP") {
     const zeroPremiums = getZeroPremiums();
     return {
@@ -215,7 +217,7 @@ export function calculatePensioenpremie({
   );
   const allowanceMinimum = readTableAmount(
     getTableValue(rows, cao, "Vakantieuitkering", "Minimumbedrag", functiecategorie),
-  ) * workFactor;
+  ) * workFactor * monthFactor;
   const roundedAllowanceMinimum = roundCurrency(allowanceMinimum);
   const vacationAllowance = roundCurrency(Math.max(grossSalary * allowancePercent, roundedAllowanceMinimum));
   const yearEndBonus = roundCurrency(grossSalary * readTableAmount(
@@ -231,7 +233,7 @@ export function calculatePensioenpremie({
     octoberBase = readTableAmount(
       getTableValue(rows, cao, "Oktoberuikering", octoberType, functiecategorie),
     );
-    octoberPayment = roundCurrency(octoberBase * workFactor);
+    octoberPayment = roundCurrency(octoberBase * workFactor * monthFactor);
   }
 
   const uncappedIncome = grossSalary + vacationAllowance + yearEndBonus + octoberPayment;
@@ -258,6 +260,7 @@ export function calculatePensioenpremie({
     octoberBase,
     octoberType,
     workFactor,
+    monthFactor,
   };
 
   if (pensionFund !== "ABP") {
@@ -296,8 +299,8 @@ export function calculatePensioenpremie({
     cao,
     functiecategorie,
     pensionableIncome,
-    roundCurrency(franchise * workFactor),
-    roundCurrency(disabilityFranchise * workFactor),
+    roundCurrency(franchise * workFactor * monthFactor),
+    roundCurrency(disabilityFranchise * workFactor * monthFactor),
   );
 
   return {

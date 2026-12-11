@@ -31,10 +31,8 @@
         <section class="card" aria-labelledby="details-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Stap 1</p>
-              <h2 id="details-title">Jouw gegevens</h2>
+              <h2 id="details-title">Gegevens voor standaardberekening</h2>
             </div>
-            <span class="section-number">01</span>
           </div>
           <div class="form-grid">
             <label>
@@ -73,12 +71,10 @@
               <select id="trede" name="trede" disabled>
                 <option value="">Kies eerst een schaal</option>
               </select>
-              <span class="field-help">Bedragen zijn voltijds bruto per maand en gelden op de peildatum.</span>
             </label>
             <label>
               Deeltijdfactor
               <input id="deeltijdfactor" name="deeltijdfactor" type="text" inputmode="decimal" value="1,0000" autocomplete="off">
-              <span class="field-help">Bijvoorbeeld 0,8 voor 80%.</span>
             </label>
           </div>
         </section>
@@ -86,11 +82,10 @@
         <section class="card breakdown-card" aria-labelledby="breakdown-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Stap 2</p>
-              <h2 id="breakdown-title">Onderdelen aanpassen</h2>
+              <h2 id="breakdown-title">Specificatie</h2>
             </div>
-            <span class="section-number">02</span>
           </div>
+          <p class="specification-help">Klik op één van de onderstaande regels om meer informatie te zien of om gegevens te wijzigen of aan te vullen.</p>
           <p class="notice">Automatische loonheffing is beschikbaar voor 2026 en voorlopig ook voor 2027 met de cijfers van 2026. Lege velden voor verlof en vergoedingen tellen als € 0; pensioenpremies worden alleen voor 2027 automatisch berekend.</p>
           <details>
             <summary><span>Bruto salaris</span><strong id="summary-bruto">—</strong></summary>
@@ -99,6 +94,10 @@
               <label>Voltijds bruto maandsalaris (€)
                 <input id="voltijdssalaris" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch uit salaristabel">
               </label>
+              <label>Maandfactor
+                <input id="maandfactor" type="text" inputmode="text" value="1" autocomplete="off" placeholder="1 of bijvoorbeeld 21/31">
+              </label>
+              <span class="field-help">Gebruik 1 voor een volledige maand of vul een breuk in, bijvoorbeeld 21/31.</span>
             </div>
           </details>
           <details>
@@ -192,6 +191,13 @@
           <div class="breakdown-total payout-total" aria-live="polite">
             <span>Uitbetalingsbedrag per maand</span><strong id="result-uit-te-betalen">—</strong>
           </div>
+          <section class="reserve-panel" aria-labelledby="reserve-title" aria-live="polite">
+            <h3 id="reserve-title">Maandelijks gereserveerd</h3>
+            <div class="reserve-row"><span>Vakantie-uitkering</span><strong id="reserve-vakantie">—</strong></div>
+            <div class="reserve-row"><span>Eindejaarsuitkering</span><strong id="reserve-eindejaars">—</strong></div>
+            <div class="reserve-row"><span>Oktoberuitkering</span><strong id="reserve-oktober">—</strong></div>
+            <p class="reserve-help">De bedragen worden berekend met de beschikbare cao-gegevens; de huidige tabel bevat gegevens vanaf 2027.</p>
+          </section>
           <p class="field-help">De loonheffingsschatting gaat uit van 12 gelijke belastbare maandlonen en houdt geen rekening met vakantiegeld of andere persoonlijke aftrekposten.</p>
           <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
           <p id="tax-status" class="status-message" role="status"></p>

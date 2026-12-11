@@ -1,6 +1,6 @@
 import { parseCsv } from "./csv.js";
 import { findSalary } from "./salaris.js";
-import { calculateGrossSalary } from "./werktijdfactor.js";
+import { calculateGrossSalary, parseMonthFactor } from "./werktijdfactor.js";
 import { calculateSeniorenverlof } from "./seniorenverlof.js";
 import { calculateOuderschapsverlof } from "./ouderschapsverlof.js";
 import { calculateOnbetaaldVerlof } from "./onbetaald-verlof.js";
@@ -120,7 +120,7 @@ function renderPension(pension) {
   } else {
     addPensionRow(
       income,
-      `Brutosalaris (voltijd ${formatEuro(pension.fullTimeSalary)} × deeltijdfactor ${formatFactor(pension.workFactor)})`,
+      `Brutosalaris (voltijd ${formatEuro(pension.fullTimeSalary)} × deeltijdfactor ${formatFactor(pension.workFactor)} × maandfactor ${formatFactor(pension.monthFactor)})`,
       formatEuro(pension.grossSalary),
     );
     const holidayLabel = `Vakantie-uitkering (max. ${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.vacationRate)}; minimum naar rato ${formatEuro(pension.vacationMinimum)})`;
@@ -133,7 +133,7 @@ function renderPension(pension) {
     if (pension.octoberType) {
       addPensionRow(
         income,
-        `Oktoberuitkering (${formatEuro(pension.octoberBase)} ${pension.octoberType} × ${formatFactor(pension.workFactor)})`,
+        `Oktoberuitkering (${formatEuro(pension.octoberBase)} ${pension.octoberType} × ${formatFactor(pension.workFactor)} × ${formatFactor(pension.monthFactor)})`,
         formatEuro(pension.octoberPayment),
       );
     }
@@ -156,6 +156,18 @@ function renderPension(pension) {
   }
   $("employee-premium-total").textContent = formatEuro(pension.employeeTotal);
   $("employer-premium-total").textContent = formatEuro(pension.employerTotal);
+}
+
+function renderReserves(pension) {
+  $("reserve-vakantie").textContent = pension?.vacationAllowance === undefined
+    ? "—"
+    : formatEuro(pension.vacationAllowance);
+  $("reserve-eindejaars").textContent = pension?.yearEndBonus === undefined
+    ? "—"
+    : formatEuro(pension.yearEndBonus);
+  $("reserve-oktober").textContent = pension?.octoberType
+    ? formatEuro(Math.round((pension.octoberPayment / 12 + Number.EPSILON) * 100) / 100)
+    : pension ? formatEuro(0) : "—";
 }
 
 function setOptions(id, placeholder, options) {
@@ -212,7 +224,11 @@ function getSalaryData() {
     delete salaryInput.dataset.effectiveDate;
   }
 
-  const amount = salaryInput.value === "" ? null : calculateGrossSalary(salaryInput.value, $("deeltijdfactor").value);
+  const amount = salaryInput.value === "" ? null : calculateGrossSalary(
+    salaryInput.value,
+    $("deeltijdfactor").value,
+    $("maandfactor").value,
+  );
   return { amount, selectedSalary };
 }
 
@@ -238,6 +254,7 @@ function update() {
       grossSalary,
       fullTimeSalary: Number($("voltijdssalaris").value),
       workFactor: Number($("deeltijdfactor").value.replace(",", ".")),
+      monthFactor: parseMonthFactor($("maandfactor").value),
       pensionFund: $("pensioenfonds").value,
     });
   }
@@ -245,6 +262,7 @@ function update() {
   amounts.pensioenpremie = manualPension !== "" ? readManualAmount(manualPension)
     : noPensionInsurance ? 0 : pension?.employeeTotal ?? null;
   renderPension(pension);
+  renderReserves(pension);
   const pensionUnavailable = amounts.pensioenpremie === null;
   const leaveIds = ["seniorenverlof", "ouderschapsverlof", "onbetaald-verlof"];
   const invalidLeave = leaveIds.some((id) => $(id).value !== "" && amounts[id] === null);
@@ -333,6 +351,8 @@ function update() {
     status.textContent = "De salaristabel kon niet worden geladen. Start de tool via een lokale webserver.";
   } else if (!salaryLoaded) {
     status.textContent = "Salaristabel wordt geladen…";
+  } else if (parseMonthFactor($("maandfactor").value) === null) {
+    status.textContent = "Vul een geldige maandfactor tussen 0 en 1 in, bijvoorbeeld 21/31.";
   } else if (selectedSalary && !$("voltijdssalaris").dataset.edited) {
     status.textContent = `Salarisbedrag geldig vanaf ${new Intl.DateTimeFormat("nl-NL").format(new Date(`${selectedSalary.effectiveDate}T00:00:00`))}.`;
   } else if ($("voltijdssalaris").dataset.edited) {

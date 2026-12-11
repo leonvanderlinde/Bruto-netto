@@ -73,6 +73,29 @@ test("findSalary reads the supplied teacher-in-training salary", () => {
   }), { amount: 1833, effectiveDate: "2027-01-01" });
 });
 
+test("published salary table contains unique selections and the new CAO salaries", () => {
+  const rows = parseCsv(readFileSync(new URL("../data/salarissen.csv", import.meta.url), "utf8"));
+  const keys = rows.map(({ cao, functiecategorie, schaal, trede }) =>
+    JSON.stringify([cao, functiecategorie, schaal, trede]));
+  assert.equal(new Set(keys).size, rows.length);
+
+  for (const [cao, functiecategorie, schaal, trede, amount] of [
+    ["Middelbaar Beroepsonderwijs", "Jeugdigen", "1", "J15", 1358],
+    ["Middelbaar Beroepsonderwijs", "Ondersteunend en beheerspersoneel", "18", "13", 12941],
+    ["Middelbaar Beroepsonderwijs", "Onderwijzend Personeel", "LB", "1", 3977],
+    ["Middelbaar Beroepsonderwijs", "Participatiebaan", "P", "2", 2478.12],
+    ["Hoger Beroepsonderwijs", "alle", "5", "Aanlooptrede", 2697.03],
+    ["Hoger Beroepsonderwijs", "alle", "1", "0", 2558.32],
+    ["Kinderopvang", "alle", "15", "66", 9834],
+    ["Voortgezet Onderwijs", "Directie & OOP", "4", "11", 3309],
+    ["Voortgezet Onderwijs", "Directie & OOP", "5", "11", 3453],
+  ]) {
+    assert.deepEqual(findSalary(rows, {
+      cao, functiecategorie, schaal, trede, peildatum: "2027-01-01",
+    }), { amount, effectiveDate: "2027-01-01" });
+  }
+});
+
 test("gross salary applies the part-time factor and rounds to cents", () => {
   assert.equal(calculateGrossSalary(3123.45, 0.8), 2498.76);
   assert.equal(calculateGrossSalary(3123.45, "0,8000"), 2498.76);

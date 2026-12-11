@@ -1,585 +1,1190 @@
-cao;functiecategorie;schaal;trede;bedrag_2027-01-01;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Kinderopvang;alle;1;1;2000;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Middelbaar Beroepsonderwijs;alle;1;2;4000;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Hoger Beroepsonderwijs;alle;1;3;6000;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;1;3.688;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;2;3.863;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;3;4.063;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;4;4.264;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;5;4.462;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;6;4.685;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;7;4.931;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;8;5.200;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;9;5.492;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;10;5.809;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;11;6.147;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A11;12;6.509;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;1;3.703;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;2;3.921;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;3;4.174;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;4;4.428;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;5;4.682;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;6;4.968;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;7;5.288;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;8;5.644;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;9;6.031;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;10;6.454;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;11;6.910;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A12;12;7.401;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;1;5.760;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;2;5.960;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;3;6.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;4;6.360;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;5;6.560;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;6;6.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;7;6.961;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;8;7.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;9;7.361;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;10;7.561;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;11;7.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;12;7.962;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Adjunct directie;A13;13;8.162;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;1;3.703;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;2;3.921;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;3;4.174;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;4;4.428;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;5;4.682;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;6;4.968;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;7;5.288;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;8;5.644;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;9;6.031;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;10;6.454;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;11;6.910;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D12;12;7.401;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;1;5.760;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;2;5.960;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;3;6.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;4;6.360;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;5;6.560;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;6;6.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;7;6.961;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;8;7.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;9;7.361;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;10;7.561;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;11;7.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;12;7.962;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D13;13;8.162;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;1;6.595;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;2;6.761;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;3;7.088;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;4;7.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;5;7.505;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;6;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;7;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;8;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;9;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;10;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D14;11;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;1;6.923;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;2;7.088;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;3;7.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;4;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;5;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;6;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;7;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;8;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;9;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;10;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;11;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Directie;D15;12;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraar in opleiding;LIO;LIO;1.833;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;1;3.665;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;2;3.754;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;3;3.867;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;4;3.980;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;5;4.094;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;6;4.235;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;7;4.400;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;8;4.587;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;9;4.799;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;10;5.035;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;11;5.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LB;12;5.586;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;1;3.688;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;2;3.863;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;3;4.063;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;4;4.264;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;5;4.462;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;6;4.685;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;7;4.931;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;8;5.200;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;9;5.492;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;10;5.809;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;11;6.147;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LC;12;6.509;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;1;3.703;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;2;3.921;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;3;4.174;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;4;4.428;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;5;4.682;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;6;4.968;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;7;5.288;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;8;5.644;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;9;6.031;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;10;6.454;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;11;6.910;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LD;12;7.401;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;1;4.752;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;2;4.928;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;3;5.086;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;4;5.405;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;5;5.760;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;6;6.083;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;7;6.405;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;8;6.729;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;9;7.052;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;10;7.374;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;11;7.696;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Leraren;LE;12;8.162;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;1;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;2;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;3;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;4;2.611;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;5;2.666;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;6;2.721;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;1;7;2.776;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;1;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;2;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;3;2.611;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;4;2.673;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;5;2.735;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;6;2.797;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;7;2.859;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;2;8;2.920;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;1;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;2;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;3;2.683;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;4;2.761;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;5;2.840;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;6;2.918;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;7;2.997;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;8;3.075;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;3;9;3.154;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;1;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;2;2.629;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;3;2.705;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;4;2.780;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;5;2.856;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;6;2.932;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;7;3.007;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;8;3.083;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;9;3.158;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;10;3.234;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;4;11;3.309;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;1;2.608;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;2;2.669;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;3;2.756;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;4;2.843;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;5;2.930;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;6;3.018;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;7;3.105;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;8;3.192;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;9;3.279;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;10;3.366;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;5;11;3.453;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;1;2.704;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;2;2.799;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;3;2.894;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;4;2.989;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;5;3.084;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;6;3.179;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;7;3.274;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;8;3.368;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;9;3.463;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;10;3.558;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;6;11;3.653;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;1;2.832;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;2;2.936;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;3;3.041;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;4;3.146;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;5;3.251;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;6;3.355;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;7;3.460;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;8;3.565;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;9;3.670;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;10;3.775;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;11;3.879;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;7;12;3.984;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;1;3.058;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;2;3.189;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;3;3.321;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;4;3.452;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;5;3.583;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;6;3.715;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;7;3.846;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;8;3.977;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;9;4.109;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;10;4.240;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;11;4.371;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;8;12;4.503;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;1;3.366;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;2;3.538;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;3;3.881;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;4;4.078;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;5;4.252;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;6;4.424;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;7;4.589;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;8;4.752;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;9;4.928;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;9;10;5.086;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;1;3.665;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;2;3.754;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;3;3.867;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;4;3.980;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;5;4.094;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;6;4.235;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;7;4.400;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;8;4.587;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;9;4.799;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;10;5.035;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;11;5.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;10;12;5.586;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;1;3.688;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;2;3.863;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;3;4.063;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;4;4.264;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;5;4.462;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;6;4.685;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;7;4.931;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;8;5.200;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;9;5.492;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;10;5.809;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;11;6.147;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;11;12;6.509;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;1;3.703;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;2;3.921;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;3;4.174;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;4;4.428;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;5;4.682;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;6;4.968;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;7;5.288;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;8;5.644;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;9;6.031;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;10;6.454;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;11;6.910;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;12;12;7.401;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;1;5.760;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;2;5.960;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;3;6.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;4;6.360;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;5;6.560;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;6;6.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;7;6.961;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;8;7.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;9;7.361;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;10;7.561;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;11;7.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;12;7.962;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;13;13;8.162;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;1;6.595;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;2;6.761;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;3;7.088;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;4;7.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;5;7.505;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;6;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;7;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;8;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;9;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;10;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;14;11;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;1;6.923;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;2;7.088;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;3;7.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;4;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;5;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;6;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;7;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;8;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;9;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;10;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;11;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;15;12;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;1;7.505;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;2;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;3;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;4;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;5;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;6;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;7;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;8;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;9;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;10;9.986;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;11;10.301;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;16;12;10.629;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;1;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;2;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;3;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;4;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;5;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;6;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;7;9.986;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;8;10.301;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;9;10.629;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;10;10.969;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;11;11.316;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Primair Onderwijs;Ondersteunend Personeel;17;12;11.675;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;1;3.665;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;2;3.754;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;3;3.867;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;4;3.980;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;5;4.094;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;6;4.235;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;7;4.400;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;8;4.587;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;9;4.799;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;10;5.035;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;11;5.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LB;12;5.586;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;1;3.688;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;2;3.863;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;3;4.063;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;4;4.264;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;5;4.462;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;6;4.685;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;7;4.931;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;8;5.200;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;9;5.492;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;10;5.809;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;11;6.147;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LC;12;6.509;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;1;3.703;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;2;3.921;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;3;4.174;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;4;4.428;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;5;4.682;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;6;4.968;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;7;5.288;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;8;5.644;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;9;6.031;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;10;6.454;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;11;6.910;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LD;12;7.401;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;1;4.752;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;2;4.928;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;3;5.086;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;4;5.405;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;5;5.760;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;6;6.083;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;7;6.405;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;8;6.729;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;9;7.052;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;10;7.374;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;11;7.696;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Docenten;LE;12;8.162;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Leraar in opleiding;LIO;LIO;2.376;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;1;2.445;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;2;2.500;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;3;2.555;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;4;2.611;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;5;2.666;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;6;2.721;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;1;7;2.776;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;1;2.487;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;2;2.549;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;3;2.611;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;4;2.673;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;5;2.735;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;6;2.797;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;7;2.859;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;2;8;2.920;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;1;2.526;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;2;2.605;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;3;2.683;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;4;2.761;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;5;2.840;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;6;2.918;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;7;2.997;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;8;3.075;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;ID-Baan;3;9;3.154;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;1;2.445;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;2;2.500;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;3;2.555;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;4;2.611;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;5;2.666;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;6;2.721;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;1;7;2.776;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;1;2.487;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;2;2.549;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;3;2.611;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;4;2.673;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;5;2.735;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;6;2.797;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;7;2.859;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;2;8;2.920;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;1;2.526;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;2;2.605;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;3;2.683;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;4;2.761;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;5;2.840;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;6;2.918;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;7;2.997;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;8;3.075;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;3;9;3.154;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;1;2.554;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;2;2.629;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;3;2.705;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;4;2.780;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;5;2.856;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;6;2.932;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;7;3.007;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;8;3.083;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;9;3.158;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;10;3.234;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;4;10;3.309;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;1;2.582;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;2;2.669;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;3;2.756;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;4;2.843;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;5;2.930;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;6;3.018;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;7;3.105;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;8;3.192;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;9;3.279;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;10;3.366;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;5;10;3.453;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;1;2.704;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;2;2.799;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;3;2.894;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;4;2.989;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;5;3.084;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;6;3.179;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;7;3.274;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;8;3.368;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;9;3.463;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;10;3.558;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;6;11;3.653;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;1;2.832;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;2;2.936;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;3;3.041;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;4;3.146;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;5;3.251;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;6;3.355;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;7;3.460;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;8;3.565;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;9;3.670;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;10;3.775;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;11;3.879;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;7;12;3.984;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;1;3.058;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;2;3.189;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;3;3.321;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;4;3.452;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;5;3.583;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;6;3.715;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;7;3.846;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;8;3.977;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;9;4.109;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;10;4.240;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;11;4.371;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;8;12;4.503;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;1;3.366;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;2;3.538;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;3;3.881;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;4;4.078;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;5;4.252;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;6;4.424;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;7;4.589;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;8;4.752;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;9;4.928;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;9;10;5.086;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;1;3.665;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;2;3.754;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;3;3.867;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;4;3.980;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;5;4.094;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;6;4.235;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;7;4.400;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;8;4.587;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;9;4.799;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;10;5.035;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;11;5.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;10;12;5.586;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;1;3.688;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;2;3.863;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;3;4.063;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;4;4.264;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;5;4.462;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;6;4.685;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;7;4.931;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;8;5.200;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;9;5.492;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;10;5.809;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;11;6.147;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;11;12;6.509;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;1;3.703;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;2;3.921;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;3;4.174;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;4;4.428;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;5;4.682;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;6;4.968;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;7;5.288;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;8;5.644;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;9;6.031;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;10;6.454;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;11;6.910;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;12;12;7.401;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;1;5.760;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;2;5.960;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;3;6.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;4;6.360;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;5;6.560;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;6;6.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;7;6.961;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;8;7.161;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;9;7.361;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;10;7.561;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;11;7.762;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;12;7.962;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;13;13;8.162;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;1;6.595;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;2;6.761;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;3;7.088;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;4;7.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;5;7.505;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;6;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;7;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;8;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;9;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;10;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;14;11;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;1;6.923;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;2;7.088;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;3;7.296;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;4;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;5;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;6;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;7;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;8;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;9;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;10;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;11;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;15;12;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;1;7.505;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;2;7.713;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;3;7.922;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;4;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;5;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;6;8.812;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;7;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;8;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;9;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;10;9.986;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;11;10.301;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;16;12;10.629;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;1;8.133;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;2;8.352;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;3;8.579;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;4;9.091;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;5;9.381;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;6;9.676;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;7;9.986;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;8;10.301;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;9;10.629;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;10;10.969;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;11;11.316;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-Voortgezet Onderwijs;Directie & OOP;17;12;11.675;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+cao;functiecategorie;schaal;trede;bedrag_2027-01-01
+Primair Onderwijs;Adjunct directie;A11;1;3.688,00
+Primair Onderwijs;Adjunct directie;A11;2;3.863,00
+Primair Onderwijs;Adjunct directie;A11;3;4.063,00
+Primair Onderwijs;Adjunct directie;A11;4;4.264,00
+Primair Onderwijs;Adjunct directie;A11;5;4.462,00
+Primair Onderwijs;Adjunct directie;A11;6;4.685,00
+Primair Onderwijs;Adjunct directie;A11;7;4.931,00
+Primair Onderwijs;Adjunct directie;A11;8;5.200,00
+Primair Onderwijs;Adjunct directie;A11;9;5.492,00
+Primair Onderwijs;Adjunct directie;A11;10;5.809,00
+Primair Onderwijs;Adjunct directie;A11;11;6.147,00
+Primair Onderwijs;Adjunct directie;A11;12;6.509,00
+Primair Onderwijs;Adjunct directie;A12;1;3.703,00
+Primair Onderwijs;Adjunct directie;A12;2;3.921,00
+Primair Onderwijs;Adjunct directie;A12;3;4.174,00
+Primair Onderwijs;Adjunct directie;A12;4;4.428,00
+Primair Onderwijs;Adjunct directie;A12;5;4.682,00
+Primair Onderwijs;Adjunct directie;A12;6;4.968,00
+Primair Onderwijs;Adjunct directie;A12;7;5.288,00
+Primair Onderwijs;Adjunct directie;A12;8;5.644,00
+Primair Onderwijs;Adjunct directie;A12;9;6.031,00
+Primair Onderwijs;Adjunct directie;A12;10;6.454,00
+Primair Onderwijs;Adjunct directie;A12;11;6.910,00
+Primair Onderwijs;Adjunct directie;A12;12;7.401,00
+Primair Onderwijs;Adjunct directie;A13;1;5.760,00
+Primair Onderwijs;Adjunct directie;A13;2;5.960,00
+Primair Onderwijs;Adjunct directie;A13;3;6.161,00
+Primair Onderwijs;Adjunct directie;A13;4;6.360,00
+Primair Onderwijs;Adjunct directie;A13;5;6.560,00
+Primair Onderwijs;Adjunct directie;A13;6;6.762,00
+Primair Onderwijs;Adjunct directie;A13;7;6.961,00
+Primair Onderwijs;Adjunct directie;A13;8;7.161,00
+Primair Onderwijs;Adjunct directie;A13;9;7.361,00
+Primair Onderwijs;Adjunct directie;A13;10;7.561,00
+Primair Onderwijs;Adjunct directie;A13;11;7.762,00
+Primair Onderwijs;Adjunct directie;A13;12;7.962,00
+Primair Onderwijs;Adjunct directie;A13;13;8.162,00
+Primair Onderwijs;Directie;D12;1;3.703,00
+Primair Onderwijs;Directie;D12;2;3.921,00
+Primair Onderwijs;Directie;D12;3;4.174,00
+Primair Onderwijs;Directie;D12;4;4.428,00
+Primair Onderwijs;Directie;D12;5;4.682,00
+Primair Onderwijs;Directie;D12;6;4.968,00
+Primair Onderwijs;Directie;D12;7;5.288,00
+Primair Onderwijs;Directie;D12;8;5.644,00
+Primair Onderwijs;Directie;D12;9;6.031,00
+Primair Onderwijs;Directie;D12;10;6.454,00
+Primair Onderwijs;Directie;D12;11;6.910,00
+Primair Onderwijs;Directie;D12;12;7.401,00
+Primair Onderwijs;Directie;D13;1;5.760,00
+Primair Onderwijs;Directie;D13;2;5.960,00
+Primair Onderwijs;Directie;D13;3;6.161,00
+Primair Onderwijs;Directie;D13;4;6.360,00
+Primair Onderwijs;Directie;D13;5;6.560,00
+Primair Onderwijs;Directie;D13;6;6.762,00
+Primair Onderwijs;Directie;D13;7;6.961,00
+Primair Onderwijs;Directie;D13;8;7.161,00
+Primair Onderwijs;Directie;D13;9;7.361,00
+Primair Onderwijs;Directie;D13;10;7.561,00
+Primair Onderwijs;Directie;D13;11;7.762,00
+Primair Onderwijs;Directie;D13;12;7.962,00
+Primair Onderwijs;Directie;D13;13;8.162,00
+Primair Onderwijs;Directie;D14;1;6.595,00
+Primair Onderwijs;Directie;D14;2;6.761,00
+Primair Onderwijs;Directie;D14;3;7.088,00
+Primair Onderwijs;Directie;D14;4;7.296,00
+Primair Onderwijs;Directie;D14;5;7.505,00
+Primair Onderwijs;Directie;D14;6;7.713,00
+Primair Onderwijs;Directie;D14;7;7.922,00
+Primair Onderwijs;Directie;D14;8;8.133,00
+Primair Onderwijs;Directie;D14;9;8.352,00
+Primair Onderwijs;Directie;D14;10;8.579,00
+Primair Onderwijs;Directie;D14;11;8.812,00
+Primair Onderwijs;Directie;D15;1;6.923,00
+Primair Onderwijs;Directie;D15;2;7.088,00
+Primair Onderwijs;Directie;D15;3;7.296,00
+Primair Onderwijs;Directie;D15;4;7.713,00
+Primair Onderwijs;Directie;D15;5;7.922,00
+Primair Onderwijs;Directie;D15;6;8.133,00
+Primair Onderwijs;Directie;D15;7;8.352,00
+Primair Onderwijs;Directie;D15;8;8.579,00
+Primair Onderwijs;Directie;D15;9;8.812,00
+Primair Onderwijs;Directie;D15;10;9.091,00
+Primair Onderwijs;Directie;D15;11;9.381,00
+Primair Onderwijs;Directie;D15;12;9.676,00
+Primair Onderwijs;Leraar in opleiding;LIO;LIO;1.833,00
+Primair Onderwijs;Leraren;LB;1;3.665,00
+Primair Onderwijs;Leraren;LB;2;3.754,00
+Primair Onderwijs;Leraren;LB;3;3.867,00
+Primair Onderwijs;Leraren;LB;4;3.980,00
+Primair Onderwijs;Leraren;LB;5;4.094,00
+Primair Onderwijs;Leraren;LB;6;4.235,00
+Primair Onderwijs;Leraren;LB;7;4.400,00
+Primair Onderwijs;Leraren;LB;8;4.587,00
+Primair Onderwijs;Leraren;LB;9;4.799,00
+Primair Onderwijs;Leraren;LB;10;5.035,00
+Primair Onderwijs;Leraren;LB;11;5.296,00
+Primair Onderwijs;Leraren;LB;12;5.586,00
+Primair Onderwijs;Leraren;LC;1;3.688,00
+Primair Onderwijs;Leraren;LC;2;3.863,00
+Primair Onderwijs;Leraren;LC;3;4.063,00
+Primair Onderwijs;Leraren;LC;4;4.264,00
+Primair Onderwijs;Leraren;LC;5;4.462,00
+Primair Onderwijs;Leraren;LC;6;4.685,00
+Primair Onderwijs;Leraren;LC;7;4.931,00
+Primair Onderwijs;Leraren;LC;8;5.200,00
+Primair Onderwijs;Leraren;LC;9;5.492,00
+Primair Onderwijs;Leraren;LC;10;5.809,00
+Primair Onderwijs;Leraren;LC;11;6.147,00
+Primair Onderwijs;Leraren;LC;12;6.509,00
+Primair Onderwijs;Leraren;LD;1;3.703,00
+Primair Onderwijs;Leraren;LD;2;3.921,00
+Primair Onderwijs;Leraren;LD;3;4.174,00
+Primair Onderwijs;Leraren;LD;4;4.428,00
+Primair Onderwijs;Leraren;LD;5;4.682,00
+Primair Onderwijs;Leraren;LD;6;4.968,00
+Primair Onderwijs;Leraren;LD;7;5.288,00
+Primair Onderwijs;Leraren;LD;8;5.644,00
+Primair Onderwijs;Leraren;LD;9;6.031,00
+Primair Onderwijs;Leraren;LD;10;6.454,00
+Primair Onderwijs;Leraren;LD;11;6.910,00
+Primair Onderwijs;Leraren;LD;12;7.401,00
+Primair Onderwijs;Leraren;LE;1;4.752,00
+Primair Onderwijs;Leraren;LE;2;4.928,00
+Primair Onderwijs;Leraren;LE;3;5.086,00
+Primair Onderwijs;Leraren;LE;4;5.405,00
+Primair Onderwijs;Leraren;LE;5;5.760,00
+Primair Onderwijs;Leraren;LE;6;6.083,00
+Primair Onderwijs;Leraren;LE;7;6.405,00
+Primair Onderwijs;Leraren;LE;8;6.729,00
+Primair Onderwijs;Leraren;LE;9;7.052,00
+Primair Onderwijs;Leraren;LE;10;7.374,00
+Primair Onderwijs;Leraren;LE;11;7.696,00
+Primair Onderwijs;Leraren;LE;12;8.162,00
+Primair Onderwijs;Ondersteunend Personeel;1;1;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;1;2;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;1;3;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;1;4;2.611,00
+Primair Onderwijs;Ondersteunend Personeel;1;5;2.666,00
+Primair Onderwijs;Ondersteunend Personeel;1;6;2.721,00
+Primair Onderwijs;Ondersteunend Personeel;1;7;2.776,00
+Primair Onderwijs;Ondersteunend Personeel;2;1;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;2;2;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;2;3;2.611,00
+Primair Onderwijs;Ondersteunend Personeel;2;4;2.673,00
+Primair Onderwijs;Ondersteunend Personeel;2;5;2.735,00
+Primair Onderwijs;Ondersteunend Personeel;2;6;2.797,00
+Primair Onderwijs;Ondersteunend Personeel;2;7;2.859,00
+Primair Onderwijs;Ondersteunend Personeel;2;8;2.920,00
+Primair Onderwijs;Ondersteunend Personeel;3;1;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;3;2;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;3;3;2.683,00
+Primair Onderwijs;Ondersteunend Personeel;3;4;2.761,00
+Primair Onderwijs;Ondersteunend Personeel;3;5;2.840,00
+Primair Onderwijs;Ondersteunend Personeel;3;6;2.918,00
+Primair Onderwijs;Ondersteunend Personeel;3;7;2.997,00
+Primair Onderwijs;Ondersteunend Personeel;3;8;3.075,00
+Primair Onderwijs;Ondersteunend Personeel;3;9;3.154,00
+Primair Onderwijs;Ondersteunend Personeel;4;1;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;4;2;2.629,00
+Primair Onderwijs;Ondersteunend Personeel;4;3;2.705,00
+Primair Onderwijs;Ondersteunend Personeel;4;4;2.780,00
+Primair Onderwijs;Ondersteunend Personeel;4;5;2.856,00
+Primair Onderwijs;Ondersteunend Personeel;4;6;2.932,00
+Primair Onderwijs;Ondersteunend Personeel;4;7;3.007,00
+Primair Onderwijs;Ondersteunend Personeel;4;8;3.083,00
+Primair Onderwijs;Ondersteunend Personeel;4;9;3.158,00
+Primair Onderwijs;Ondersteunend Personeel;4;10;3.234,00
+Primair Onderwijs;Ondersteunend Personeel;4;11;3.309,00
+Primair Onderwijs;Ondersteunend Personeel;5;1;2.608,00
+Primair Onderwijs;Ondersteunend Personeel;5;2;2.669,00
+Primair Onderwijs;Ondersteunend Personeel;5;3;2.756,00
+Primair Onderwijs;Ondersteunend Personeel;5;4;2.843,00
+Primair Onderwijs;Ondersteunend Personeel;5;5;2.930,00
+Primair Onderwijs;Ondersteunend Personeel;5;6;3.018,00
+Primair Onderwijs;Ondersteunend Personeel;5;7;3.105,00
+Primair Onderwijs;Ondersteunend Personeel;5;8;3.192,00
+Primair Onderwijs;Ondersteunend Personeel;5;9;3.279,00
+Primair Onderwijs;Ondersteunend Personeel;5;10;3.366,00
+Primair Onderwijs;Ondersteunend Personeel;5;11;3.453,00
+Primair Onderwijs;Ondersteunend Personeel;6;1;2.704,00
+Primair Onderwijs;Ondersteunend Personeel;6;2;2.799,00
+Primair Onderwijs;Ondersteunend Personeel;6;3;2.894,00
+Primair Onderwijs;Ondersteunend Personeel;6;4;2.989,00
+Primair Onderwijs;Ondersteunend Personeel;6;5;3.084,00
+Primair Onderwijs;Ondersteunend Personeel;6;6;3.179,00
+Primair Onderwijs;Ondersteunend Personeel;6;7;3.274,00
+Primair Onderwijs;Ondersteunend Personeel;6;8;3.368,00
+Primair Onderwijs;Ondersteunend Personeel;6;9;3.463,00
+Primair Onderwijs;Ondersteunend Personeel;6;10;3.558,00
+Primair Onderwijs;Ondersteunend Personeel;6;11;3.653,00
+Primair Onderwijs;Ondersteunend Personeel;7;1;2.832,00
+Primair Onderwijs;Ondersteunend Personeel;7;2;2.936,00
+Primair Onderwijs;Ondersteunend Personeel;7;3;3.041,00
+Primair Onderwijs;Ondersteunend Personeel;7;4;3.146,00
+Primair Onderwijs;Ondersteunend Personeel;7;5;3.251,00
+Primair Onderwijs;Ondersteunend Personeel;7;6;3.355,00
+Primair Onderwijs;Ondersteunend Personeel;7;7;3.460,00
+Primair Onderwijs;Ondersteunend Personeel;7;8;3.565,00
+Primair Onderwijs;Ondersteunend Personeel;7;9;3.670,00
+Primair Onderwijs;Ondersteunend Personeel;7;10;3.775,00
+Primair Onderwijs;Ondersteunend Personeel;7;11;3.879,00
+Primair Onderwijs;Ondersteunend Personeel;7;12;3.984,00
+Primair Onderwijs;Ondersteunend Personeel;8;1;3.058,00
+Primair Onderwijs;Ondersteunend Personeel;8;2;3.189,00
+Primair Onderwijs;Ondersteunend Personeel;8;3;3.321,00
+Primair Onderwijs;Ondersteunend Personeel;8;4;3.452,00
+Primair Onderwijs;Ondersteunend Personeel;8;5;3.583,00
+Primair Onderwijs;Ondersteunend Personeel;8;6;3.715,00
+Primair Onderwijs;Ondersteunend Personeel;8;7;3.846,00
+Primair Onderwijs;Ondersteunend Personeel;8;8;3.977,00
+Primair Onderwijs;Ondersteunend Personeel;8;9;4.109,00
+Primair Onderwijs;Ondersteunend Personeel;8;10;4.240,00
+Primair Onderwijs;Ondersteunend Personeel;8;11;4.371,00
+Primair Onderwijs;Ondersteunend Personeel;8;12;4.503,00
+Primair Onderwijs;Ondersteunend Personeel;9;1;3.366,00
+Primair Onderwijs;Ondersteunend Personeel;9;2;3.538,00
+Primair Onderwijs;Ondersteunend Personeel;9;3;3.881,00
+Primair Onderwijs;Ondersteunend Personeel;9;4;4.078,00
+Primair Onderwijs;Ondersteunend Personeel;9;5;4.252,00
+Primair Onderwijs;Ondersteunend Personeel;9;6;4.424,00
+Primair Onderwijs;Ondersteunend Personeel;9;7;4.589,00
+Primair Onderwijs;Ondersteunend Personeel;9;8;4.752,00
+Primair Onderwijs;Ondersteunend Personeel;9;9;4.928,00
+Primair Onderwijs;Ondersteunend Personeel;9;10;5.086,00
+Primair Onderwijs;Ondersteunend Personeel;10;1;3.665,00
+Primair Onderwijs;Ondersteunend Personeel;10;2;3.754,00
+Primair Onderwijs;Ondersteunend Personeel;10;3;3.867,00
+Primair Onderwijs;Ondersteunend Personeel;10;4;3.980,00
+Primair Onderwijs;Ondersteunend Personeel;10;5;4.094,00
+Primair Onderwijs;Ondersteunend Personeel;10;6;4.235,00
+Primair Onderwijs;Ondersteunend Personeel;10;7;4.400,00
+Primair Onderwijs;Ondersteunend Personeel;10;8;4.587,00
+Primair Onderwijs;Ondersteunend Personeel;10;9;4.799,00
+Primair Onderwijs;Ondersteunend Personeel;10;10;5.035,00
+Primair Onderwijs;Ondersteunend Personeel;10;11;5.296,00
+Primair Onderwijs;Ondersteunend Personeel;10;12;5.586,00
+Primair Onderwijs;Ondersteunend Personeel;11;1;3.688,00
+Primair Onderwijs;Ondersteunend Personeel;11;2;3.863,00
+Primair Onderwijs;Ondersteunend Personeel;11;3;4.063,00
+Primair Onderwijs;Ondersteunend Personeel;11;4;4.264,00
+Primair Onderwijs;Ondersteunend Personeel;11;5;4.462,00
+Primair Onderwijs;Ondersteunend Personeel;11;6;4.685,00
+Primair Onderwijs;Ondersteunend Personeel;11;7;4.931,00
+Primair Onderwijs;Ondersteunend Personeel;11;8;5.200,00
+Primair Onderwijs;Ondersteunend Personeel;11;9;5.492,00
+Primair Onderwijs;Ondersteunend Personeel;11;10;5.809,00
+Primair Onderwijs;Ondersteunend Personeel;11;11;6.147,00
+Primair Onderwijs;Ondersteunend Personeel;11;12;6.509,00
+Primair Onderwijs;Ondersteunend Personeel;12;1;3.703,00
+Primair Onderwijs;Ondersteunend Personeel;12;2;3.921,00
+Primair Onderwijs;Ondersteunend Personeel;12;3;4.174,00
+Primair Onderwijs;Ondersteunend Personeel;12;4;4.428,00
+Primair Onderwijs;Ondersteunend Personeel;12;5;4.682,00
+Primair Onderwijs;Ondersteunend Personeel;12;6;4.968,00
+Primair Onderwijs;Ondersteunend Personeel;12;7;5.288,00
+Primair Onderwijs;Ondersteunend Personeel;12;8;5.644,00
+Primair Onderwijs;Ondersteunend Personeel;12;9;6.031,00
+Primair Onderwijs;Ondersteunend Personeel;12;10;6.454,00
+Primair Onderwijs;Ondersteunend Personeel;12;11;6.910,00
+Primair Onderwijs;Ondersteunend Personeel;12;12;7.401,00
+Primair Onderwijs;Ondersteunend Personeel;13;1;5.760,00
+Primair Onderwijs;Ondersteunend Personeel;13;2;5.960,00
+Primair Onderwijs;Ondersteunend Personeel;13;3;6.161,00
+Primair Onderwijs;Ondersteunend Personeel;13;4;6.360,00
+Primair Onderwijs;Ondersteunend Personeel;13;5;6.560,00
+Primair Onderwijs;Ondersteunend Personeel;13;6;6.762,00
+Primair Onderwijs;Ondersteunend Personeel;13;7;6.961,00
+Primair Onderwijs;Ondersteunend Personeel;13;8;7.161,00
+Primair Onderwijs;Ondersteunend Personeel;13;9;7.361,00
+Primair Onderwijs;Ondersteunend Personeel;13;10;7.561,00
+Primair Onderwijs;Ondersteunend Personeel;13;11;7.762,00
+Primair Onderwijs;Ondersteunend Personeel;13;12;7.962,00
+Primair Onderwijs;Ondersteunend Personeel;13;13;8.162,00
+Primair Onderwijs;Ondersteunend Personeel;14;1;6.595,00
+Primair Onderwijs;Ondersteunend Personeel;14;2;6.761,00
+Primair Onderwijs;Ondersteunend Personeel;14;3;7.088,00
+Primair Onderwijs;Ondersteunend Personeel;14;4;7.296,00
+Primair Onderwijs;Ondersteunend Personeel;14;5;7.505,00
+Primair Onderwijs;Ondersteunend Personeel;14;6;7.713,00
+Primair Onderwijs;Ondersteunend Personeel;14;7;7.922,00
+Primair Onderwijs;Ondersteunend Personeel;14;8;8.133,00
+Primair Onderwijs;Ondersteunend Personeel;14;9;8.352,00
+Primair Onderwijs;Ondersteunend Personeel;14;10;8.579,00
+Primair Onderwijs;Ondersteunend Personeel;14;11;8.812,00
+Primair Onderwijs;Ondersteunend Personeel;15;1;6.923,00
+Primair Onderwijs;Ondersteunend Personeel;15;2;7.088,00
+Primair Onderwijs;Ondersteunend Personeel;15;3;7.296,00
+Primair Onderwijs;Ondersteunend Personeel;15;4;7.713,00
+Primair Onderwijs;Ondersteunend Personeel;15;5;7.922,00
+Primair Onderwijs;Ondersteunend Personeel;15;6;8.133,00
+Primair Onderwijs;Ondersteunend Personeel;15;7;8.352,00
+Primair Onderwijs;Ondersteunend Personeel;15;8;8.579,00
+Primair Onderwijs;Ondersteunend Personeel;15;9;8.812,00
+Primair Onderwijs;Ondersteunend Personeel;15;10;9.091,00
+Primair Onderwijs;Ondersteunend Personeel;15;11;9.381,00
+Primair Onderwijs;Ondersteunend Personeel;15;12;9.676,00
+Primair Onderwijs;Ondersteunend Personeel;16;1;7.505,00
+Primair Onderwijs;Ondersteunend Personeel;16;2;7.713,00
+Primair Onderwijs;Ondersteunend Personeel;16;3;7.922,00
+Primair Onderwijs;Ondersteunend Personeel;16;4;8.352,00
+Primair Onderwijs;Ondersteunend Personeel;16;5;8.579,00
+Primair Onderwijs;Ondersteunend Personeel;16;6;8.812,00
+Primair Onderwijs;Ondersteunend Personeel;16;7;9.091,00
+Primair Onderwijs;Ondersteunend Personeel;16;8;9.381,00
+Primair Onderwijs;Ondersteunend Personeel;16;9;9.676,00
+Primair Onderwijs;Ondersteunend Personeel;16;10;9.986,00
+Primair Onderwijs;Ondersteunend Personeel;16;11;10.301,00
+Primair Onderwijs;Ondersteunend Personeel;16;12;10.629,00
+Primair Onderwijs;Ondersteunend Personeel;17;1;8.133,00
+Primair Onderwijs;Ondersteunend Personeel;17;2;8.352,00
+Primair Onderwijs;Ondersteunend Personeel;17;3;8.579,00
+Primair Onderwijs;Ondersteunend Personeel;17;4;9.091,00
+Primair Onderwijs;Ondersteunend Personeel;17;5;9.381,00
+Primair Onderwijs;Ondersteunend Personeel;17;6;9.676,00
+Primair Onderwijs;Ondersteunend Personeel;17;7;9.986,00
+Primair Onderwijs;Ondersteunend Personeel;17;8;10.301,00
+Primair Onderwijs;Ondersteunend Personeel;17;9;10.629,00
+Primair Onderwijs;Ondersteunend Personeel;17;10;10.969,00
+Primair Onderwijs;Ondersteunend Personeel;17;11;11.316,00
+Primair Onderwijs;Ondersteunend Personeel;17;12;11.675,00
+Voortgezet Onderwijs;Docenten;LB;1;3.665,00
+Voortgezet Onderwijs;Docenten;LB;2;3.754,00
+Voortgezet Onderwijs;Docenten;LB;3;3.867,00
+Voortgezet Onderwijs;Docenten;LB;4;3.980,00
+Voortgezet Onderwijs;Docenten;LB;5;4.094,00
+Voortgezet Onderwijs;Docenten;LB;6;4.235,00
+Voortgezet Onderwijs;Docenten;LB;7;4.400,00
+Voortgezet Onderwijs;Docenten;LB;8;4.587,00
+Voortgezet Onderwijs;Docenten;LB;9;4.799,00
+Voortgezet Onderwijs;Docenten;LB;10;5.035,00
+Voortgezet Onderwijs;Docenten;LB;11;5.296,00
+Voortgezet Onderwijs;Docenten;LB;12;5.586,00
+Voortgezet Onderwijs;Docenten;LC;1;3.688,00
+Voortgezet Onderwijs;Docenten;LC;2;3.863,00
+Voortgezet Onderwijs;Docenten;LC;3;4.063,00
+Voortgezet Onderwijs;Docenten;LC;4;4.264,00
+Voortgezet Onderwijs;Docenten;LC;5;4.462,00
+Voortgezet Onderwijs;Docenten;LC;6;4.685,00
+Voortgezet Onderwijs;Docenten;LC;7;4.931,00
+Voortgezet Onderwijs;Docenten;LC;8;5.200,00
+Voortgezet Onderwijs;Docenten;LC;9;5.492,00
+Voortgezet Onderwijs;Docenten;LC;10;5.809,00
+Voortgezet Onderwijs;Docenten;LC;11;6.147,00
+Voortgezet Onderwijs;Docenten;LC;12;6.509,00
+Voortgezet Onderwijs;Docenten;LD;1;3.703,00
+Voortgezet Onderwijs;Docenten;LD;2;3.921,00
+Voortgezet Onderwijs;Docenten;LD;3;4.174,00
+Voortgezet Onderwijs;Docenten;LD;4;4.428,00
+Voortgezet Onderwijs;Docenten;LD;5;4.682,00
+Voortgezet Onderwijs;Docenten;LD;6;4.968,00
+Voortgezet Onderwijs;Docenten;LD;7;5.288,00
+Voortgezet Onderwijs;Docenten;LD;8;5.644,00
+Voortgezet Onderwijs;Docenten;LD;9;6.031,00
+Voortgezet Onderwijs;Docenten;LD;10;6.454,00
+Voortgezet Onderwijs;Docenten;LD;11;6.910,00
+Voortgezet Onderwijs;Docenten;LD;12;7.401,00
+Voortgezet Onderwijs;Docenten;LE;1;4.752,00
+Voortgezet Onderwijs;Docenten;LE;2;4.928,00
+Voortgezet Onderwijs;Docenten;LE;3;5.086,00
+Voortgezet Onderwijs;Docenten;LE;4;5.405,00
+Voortgezet Onderwijs;Docenten;LE;5;5.760,00
+Voortgezet Onderwijs;Docenten;LE;6;6.083,00
+Voortgezet Onderwijs;Docenten;LE;7;6.405,00
+Voortgezet Onderwijs;Docenten;LE;8;6.729,00
+Voortgezet Onderwijs;Docenten;LE;9;7.052,00
+Voortgezet Onderwijs;Docenten;LE;10;7.374,00
+Voortgezet Onderwijs;Docenten;LE;11;7.696,00
+Voortgezet Onderwijs;Docenten;LE;12;8.162,00
+Voortgezet Onderwijs;Leraar in opleiding;LIO;LIO;2.376,00
+Voortgezet Onderwijs;ID-Baan;1;1;2.445,00
+Voortgezet Onderwijs;ID-Baan;1;2;2.500,00
+Voortgezet Onderwijs;ID-Baan;1;3;2.555,00
+Voortgezet Onderwijs;ID-Baan;1;4;2.611,00
+Voortgezet Onderwijs;ID-Baan;1;5;2.666,00
+Voortgezet Onderwijs;ID-Baan;1;6;2.721,00
+Voortgezet Onderwijs;ID-Baan;1;7;2.776,00
+Voortgezet Onderwijs;ID-Baan;2;1;2.487,00
+Voortgezet Onderwijs;ID-Baan;2;2;2.549,00
+Voortgezet Onderwijs;ID-Baan;2;3;2.611,00
+Voortgezet Onderwijs;ID-Baan;2;4;2.673,00
+Voortgezet Onderwijs;ID-Baan;2;5;2.735,00
+Voortgezet Onderwijs;ID-Baan;2;6;2.797,00
+Voortgezet Onderwijs;ID-Baan;2;7;2.859,00
+Voortgezet Onderwijs;ID-Baan;2;8;2.920,00
+Voortgezet Onderwijs;ID-Baan;3;1;2.526,00
+Voortgezet Onderwijs;ID-Baan;3;2;2.605,00
+Voortgezet Onderwijs;ID-Baan;3;3;2.683,00
+Voortgezet Onderwijs;ID-Baan;3;4;2.761,00
+Voortgezet Onderwijs;ID-Baan;3;5;2.840,00
+Voortgezet Onderwijs;ID-Baan;3;6;2.918,00
+Voortgezet Onderwijs;ID-Baan;3;7;2.997,00
+Voortgezet Onderwijs;ID-Baan;3;8;3.075,00
+Voortgezet Onderwijs;ID-Baan;3;9;3.154,00
+Voortgezet Onderwijs;Directie & OOP;1;1;2.445,00
+Voortgezet Onderwijs;Directie & OOP;1;2;2.500,00
+Voortgezet Onderwijs;Directie & OOP;1;3;2.555,00
+Voortgezet Onderwijs;Directie & OOP;1;4;2.611,00
+Voortgezet Onderwijs;Directie & OOP;1;5;2.666,00
+Voortgezet Onderwijs;Directie & OOP;1;6;2.721,00
+Voortgezet Onderwijs;Directie & OOP;1;7;2.776,00
+Voortgezet Onderwijs;Directie & OOP;2;1;2.487,00
+Voortgezet Onderwijs;Directie & OOP;2;2;2.549,00
+Voortgezet Onderwijs;Directie & OOP;2;3;2.611,00
+Voortgezet Onderwijs;Directie & OOP;2;4;2.673,00
+Voortgezet Onderwijs;Directie & OOP;2;5;2.735,00
+Voortgezet Onderwijs;Directie & OOP;2;6;2.797,00
+Voortgezet Onderwijs;Directie & OOP;2;7;2.859,00
+Voortgezet Onderwijs;Directie & OOP;2;8;2.920,00
+Voortgezet Onderwijs;Directie & OOP;3;1;2.526,00
+Voortgezet Onderwijs;Directie & OOP;3;2;2.605,00
+Voortgezet Onderwijs;Directie & OOP;3;3;2.683,00
+Voortgezet Onderwijs;Directie & OOP;3;4;2.761,00
+Voortgezet Onderwijs;Directie & OOP;3;5;2.840,00
+Voortgezet Onderwijs;Directie & OOP;3;6;2.918,00
+Voortgezet Onderwijs;Directie & OOP;3;7;2.997,00
+Voortgezet Onderwijs;Directie & OOP;3;8;3.075,00
+Voortgezet Onderwijs;Directie & OOP;3;9;3.154,00
+Voortgezet Onderwijs;Directie & OOP;4;1;2.554,00
+Voortgezet Onderwijs;Directie & OOP;4;2;2.629,00
+Voortgezet Onderwijs;Directie & OOP;4;3;2.705,00
+Voortgezet Onderwijs;Directie & OOP;4;4;2.780,00
+Voortgezet Onderwijs;Directie & OOP;4;5;2.856,00
+Voortgezet Onderwijs;Directie & OOP;4;6;2.932,00
+Voortgezet Onderwijs;Directie & OOP;4;7;3.007,00
+Voortgezet Onderwijs;Directie & OOP;4;8;3.083,00
+Voortgezet Onderwijs;Directie & OOP;4;9;3.158,00
+Voortgezet Onderwijs;Directie & OOP;4;10;3.234,00
+Voortgezet Onderwijs;Directie & OOP;4;11;3.309,00
+Voortgezet Onderwijs;Directie & OOP;5;1;2.582,00
+Voortgezet Onderwijs;Directie & OOP;5;2;2.669,00
+Voortgezet Onderwijs;Directie & OOP;5;3;2.756,00
+Voortgezet Onderwijs;Directie & OOP;5;4;2.843,00
+Voortgezet Onderwijs;Directie & OOP;5;5;2.930,00
+Voortgezet Onderwijs;Directie & OOP;5;6;3.018,00
+Voortgezet Onderwijs;Directie & OOP;5;7;3.105,00
+Voortgezet Onderwijs;Directie & OOP;5;8;3.192,00
+Voortgezet Onderwijs;Directie & OOP;5;9;3.279,00
+Voortgezet Onderwijs;Directie & OOP;5;10;3.366,00
+Voortgezet Onderwijs;Directie & OOP;5;11;3.453,00
+Voortgezet Onderwijs;Directie & OOP;6;1;2.704,00
+Voortgezet Onderwijs;Directie & OOP;6;2;2.799,00
+Voortgezet Onderwijs;Directie & OOP;6;3;2.894,00
+Voortgezet Onderwijs;Directie & OOP;6;4;2.989,00
+Voortgezet Onderwijs;Directie & OOP;6;5;3.084,00
+Voortgezet Onderwijs;Directie & OOP;6;6;3.179,00
+Voortgezet Onderwijs;Directie & OOP;6;7;3.274,00
+Voortgezet Onderwijs;Directie & OOP;6;8;3.368,00
+Voortgezet Onderwijs;Directie & OOP;6;9;3.463,00
+Voortgezet Onderwijs;Directie & OOP;6;10;3.558,00
+Voortgezet Onderwijs;Directie & OOP;6;11;3.653,00
+Voortgezet Onderwijs;Directie & OOP;7;1;2.832,00
+Voortgezet Onderwijs;Directie & OOP;7;2;2.936,00
+Voortgezet Onderwijs;Directie & OOP;7;3;3.041,00
+Voortgezet Onderwijs;Directie & OOP;7;4;3.146,00
+Voortgezet Onderwijs;Directie & OOP;7;5;3.251,00
+Voortgezet Onderwijs;Directie & OOP;7;6;3.355,00
+Voortgezet Onderwijs;Directie & OOP;7;7;3.460,00
+Voortgezet Onderwijs;Directie & OOP;7;8;3.565,00
+Voortgezet Onderwijs;Directie & OOP;7;9;3.670,00
+Voortgezet Onderwijs;Directie & OOP;7;10;3.775,00
+Voortgezet Onderwijs;Directie & OOP;7;11;3.879,00
+Voortgezet Onderwijs;Directie & OOP;7;12;3.984,00
+Voortgezet Onderwijs;Directie & OOP;8;1;3.058,00
+Voortgezet Onderwijs;Directie & OOP;8;2;3.189,00
+Voortgezet Onderwijs;Directie & OOP;8;3;3.321,00
+Voortgezet Onderwijs;Directie & OOP;8;4;3.452,00
+Voortgezet Onderwijs;Directie & OOP;8;5;3.583,00
+Voortgezet Onderwijs;Directie & OOP;8;6;3.715,00
+Voortgezet Onderwijs;Directie & OOP;8;7;3.846,00
+Voortgezet Onderwijs;Directie & OOP;8;8;3.977,00
+Voortgezet Onderwijs;Directie & OOP;8;9;4.109,00
+Voortgezet Onderwijs;Directie & OOP;8;10;4.240,00
+Voortgezet Onderwijs;Directie & OOP;8;11;4.371,00
+Voortgezet Onderwijs;Directie & OOP;8;12;4.503,00
+Voortgezet Onderwijs;Directie & OOP;9;1;3.366,00
+Voortgezet Onderwijs;Directie & OOP;9;2;3.538,00
+Voortgezet Onderwijs;Directie & OOP;9;3;3.881,00
+Voortgezet Onderwijs;Directie & OOP;9;4;4.078,00
+Voortgezet Onderwijs;Directie & OOP;9;5;4.252,00
+Voortgezet Onderwijs;Directie & OOP;9;6;4.424,00
+Voortgezet Onderwijs;Directie & OOP;9;7;4.589,00
+Voortgezet Onderwijs;Directie & OOP;9;8;4.752,00
+Voortgezet Onderwijs;Directie & OOP;9;9;4.928,00
+Voortgezet Onderwijs;Directie & OOP;9;10;5.086,00
+Voortgezet Onderwijs;Directie & OOP;10;1;3.665,00
+Voortgezet Onderwijs;Directie & OOP;10;2;3.754,00
+Voortgezet Onderwijs;Directie & OOP;10;3;3.867,00
+Voortgezet Onderwijs;Directie & OOP;10;4;3.980,00
+Voortgezet Onderwijs;Directie & OOP;10;5;4.094,00
+Voortgezet Onderwijs;Directie & OOP;10;6;4.235,00
+Voortgezet Onderwijs;Directie & OOP;10;7;4.400,00
+Voortgezet Onderwijs;Directie & OOP;10;8;4.587,00
+Voortgezet Onderwijs;Directie & OOP;10;9;4.799,00
+Voortgezet Onderwijs;Directie & OOP;10;10;5.035,00
+Voortgezet Onderwijs;Directie & OOP;10;11;5.296,00
+Voortgezet Onderwijs;Directie & OOP;10;12;5.586,00
+Voortgezet Onderwijs;Directie & OOP;11;1;3.688,00
+Voortgezet Onderwijs;Directie & OOP;11;2;3.863,00
+Voortgezet Onderwijs;Directie & OOP;11;3;4.063,00
+Voortgezet Onderwijs;Directie & OOP;11;4;4.264,00
+Voortgezet Onderwijs;Directie & OOP;11;5;4.462,00
+Voortgezet Onderwijs;Directie & OOP;11;6;4.685,00
+Voortgezet Onderwijs;Directie & OOP;11;7;4.931,00
+Voortgezet Onderwijs;Directie & OOP;11;8;5.200,00
+Voortgezet Onderwijs;Directie & OOP;11;9;5.492,00
+Voortgezet Onderwijs;Directie & OOP;11;10;5.809,00
+Voortgezet Onderwijs;Directie & OOP;11;11;6.147,00
+Voortgezet Onderwijs;Directie & OOP;11;12;6.509,00
+Voortgezet Onderwijs;Directie & OOP;12;1;3.703,00
+Voortgezet Onderwijs;Directie & OOP;12;2;3.921,00
+Voortgezet Onderwijs;Directie & OOP;12;3;4.174,00
+Voortgezet Onderwijs;Directie & OOP;12;4;4.428,00
+Voortgezet Onderwijs;Directie & OOP;12;5;4.682,00
+Voortgezet Onderwijs;Directie & OOP;12;6;4.968,00
+Voortgezet Onderwijs;Directie & OOP;12;7;5.288,00
+Voortgezet Onderwijs;Directie & OOP;12;8;5.644,00
+Voortgezet Onderwijs;Directie & OOP;12;9;6.031,00
+Voortgezet Onderwijs;Directie & OOP;12;10;6.454,00
+Voortgezet Onderwijs;Directie & OOP;12;11;6.910,00
+Voortgezet Onderwijs;Directie & OOP;12;12;7.401,00
+Voortgezet Onderwijs;Directie & OOP;13;1;5.760,00
+Voortgezet Onderwijs;Directie & OOP;13;2;5.960,00
+Voortgezet Onderwijs;Directie & OOP;13;3;6.161,00
+Voortgezet Onderwijs;Directie & OOP;13;4;6.360,00
+Voortgezet Onderwijs;Directie & OOP;13;5;6.560,00
+Voortgezet Onderwijs;Directie & OOP;13;6;6.762,00
+Voortgezet Onderwijs;Directie & OOP;13;7;6.961,00
+Voortgezet Onderwijs;Directie & OOP;13;8;7.161,00
+Voortgezet Onderwijs;Directie & OOP;13;9;7.361,00
+Voortgezet Onderwijs;Directie & OOP;13;10;7.561,00
+Voortgezet Onderwijs;Directie & OOP;13;11;7.762,00
+Voortgezet Onderwijs;Directie & OOP;13;12;7.962,00
+Voortgezet Onderwijs;Directie & OOP;13;13;8.162,00
+Voortgezet Onderwijs;Directie & OOP;14;1;6.595,00
+Voortgezet Onderwijs;Directie & OOP;14;2;6.761,00
+Voortgezet Onderwijs;Directie & OOP;14;3;7.088,00
+Voortgezet Onderwijs;Directie & OOP;14;4;7.296,00
+Voortgezet Onderwijs;Directie & OOP;14;5;7.505,00
+Voortgezet Onderwijs;Directie & OOP;14;6;7.713,00
+Voortgezet Onderwijs;Directie & OOP;14;7;7.922,00
+Voortgezet Onderwijs;Directie & OOP;14;8;8.133,00
+Voortgezet Onderwijs;Directie & OOP;14;9;8.352,00
+Voortgezet Onderwijs;Directie & OOP;14;10;8.579,00
+Voortgezet Onderwijs;Directie & OOP;14;11;8.812,00
+Voortgezet Onderwijs;Directie & OOP;15;1;6.923,00
+Voortgezet Onderwijs;Directie & OOP;15;2;7.088,00
+Voortgezet Onderwijs;Directie & OOP;15;3;7.296,00
+Voortgezet Onderwijs;Directie & OOP;15;4;7.713,00
+Voortgezet Onderwijs;Directie & OOP;15;5;7.922,00
+Voortgezet Onderwijs;Directie & OOP;15;6;8.133,00
+Voortgezet Onderwijs;Directie & OOP;15;7;8.352,00
+Voortgezet Onderwijs;Directie & OOP;15;8;8.579,00
+Voortgezet Onderwijs;Directie & OOP;15;9;8.812,00
+Voortgezet Onderwijs;Directie & OOP;15;10;9.091,00
+Voortgezet Onderwijs;Directie & OOP;15;11;9.381,00
+Voortgezet Onderwijs;Directie & OOP;15;12;9.676,00
+Voortgezet Onderwijs;Directie & OOP;16;1;7.505,00
+Voortgezet Onderwijs;Directie & OOP;16;2;7.713,00
+Voortgezet Onderwijs;Directie & OOP;16;3;7.922,00
+Voortgezet Onderwijs;Directie & OOP;16;4;8.352,00
+Voortgezet Onderwijs;Directie & OOP;16;5;8.579,00
+Voortgezet Onderwijs;Directie & OOP;16;6;8.812,00
+Voortgezet Onderwijs;Directie & OOP;16;7;9.091,00
+Voortgezet Onderwijs;Directie & OOP;16;8;9.381,00
+Voortgezet Onderwijs;Directie & OOP;16;9;9.676,00
+Voortgezet Onderwijs;Directie & OOP;16;10;9.986,00
+Voortgezet Onderwijs;Directie & OOP;16;11;10.301,00
+Voortgezet Onderwijs;Directie & OOP;16;12;10.629,00
+Voortgezet Onderwijs;Directie & OOP;17;1;8.133,00
+Voortgezet Onderwijs;Directie & OOP;17;2;8.352,00
+Voortgezet Onderwijs;Directie & OOP;17;3;8.579,00
+Voortgezet Onderwijs;Directie & OOP;17;4;9.091,00
+Voortgezet Onderwijs;Directie & OOP;17;5;9.381,00
+Voortgezet Onderwijs;Directie & OOP;17;6;9.676,00
+Voortgezet Onderwijs;Directie & OOP;17;7;9.986,00
+Voortgezet Onderwijs;Directie & OOP;17;8;10.301,00
+Voortgezet Onderwijs;Directie & OOP;17;9;10.629,00
+Voortgezet Onderwijs;Directie & OOP;17;10;10.969,00
+Voortgezet Onderwijs;Directie & OOP;17;11;11.316,00
+Voortgezet Onderwijs;Directie & OOP;17;12;11.675,00
+Middelbaar Beroepsonderwijs;Jeugdigen;1;J15;1.358,00
+Middelbaar Beroepsonderwijs;Jeugdigen;1;J16;1.358,00
+Middelbaar Beroepsonderwijs;Jeugdigen;1;J17;1.358,00
+Middelbaar Beroepsonderwijs;Jeugdigen;2;J15;1.381,00
+Middelbaar Beroepsonderwijs;Jeugdigen;2;J16;1.381,00
+Middelbaar Beroepsonderwijs;Jeugdigen;2;J17;1.381,00
+Middelbaar Beroepsonderwijs;Jeugdigen;3;J16;1.406,00
+Middelbaar Beroepsonderwijs;Jeugdigen;3;J17;1.406,00
+Middelbaar Beroepsonderwijs;Jeugdigen;4;J16;1.428,00
+Middelbaar Beroepsonderwijs;Jeugdigen;4;J17;1.428,00
+Middelbaar Beroepsonderwijs;Jeugdigen;5;J17;1.471,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;1;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;2;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;3;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;4;2.678,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;5;2.728,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;6;2.777,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;1;7;2.843,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;1;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;2;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;3;2.678,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;4;2.777,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;5;2.843,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;6;2.915,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;7;3.007,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;2;8;3.097,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;1;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;2;2.678,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;3;2.777,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;4;2.915,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;5;3.007,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;6;3.097,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;7;3.182,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;8;3.266,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;3;9;3.348,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;1;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;2;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;3;2.728,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;4;2.843,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;5;3.007,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;6;3.097,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;7;3.182,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;8;3.266,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;9;3.348,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;10;3.429,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;4;11;3.510,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;1;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;2;2.642,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;3;2.777,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;4;2.915,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;5;3.097,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;6;3.182,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;7;3.266,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;8;3.348,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;9;3.429,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;10;3.510,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;11;3.588,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;5;12;3.675,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;1;2.672,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;2;2.772,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;3;2.911,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;4;3.091,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;5;3.262,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;6;3.342,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;7;3.425,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;8;3.504,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;9;3.582,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;10;3.669,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;11;3.753,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;6;12;3.833,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;1;2.838,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;2;2.911,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;3;3.091,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;4;3.262,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;5;3.425,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;6;3.582,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;7;3.669,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;8;3.753,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;9;3.833,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;10;3.917,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;11;4.004,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;12;4.094,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;7;13;4.200,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;1;3.176,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;2;3.262,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;3;3.425,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;4;3.582,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;5;3.753,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;6;3.917,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;7;4.094,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;8;4.200,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;9;4.293,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;10;4.375,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;11;4.465,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;12;4.556,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;13;4.637,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;8;14;4.716,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;1;3.582,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;2;3.753,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;3;3.917,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;4;4.094,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;5;4.293,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;6;4.465,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;7;4.637,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;8;4.800,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;9;4.962,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;10;5.142,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;9;11;5.301,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;1;3.977,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;2;4.149,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;3;4.323,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;4;4.497,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;5;4.671,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;6;4.845,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;7;5.019,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;8;5.191,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;9;5.365,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;10;5.539,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;11;5.712,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;10;12;5.886,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;1;4.527,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;2;4.721,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;3;4.913,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;4;5.107,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;5;5.299,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;6;5.493,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;7;5.687,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;8;5.879,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;9;6.072,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;10;6.265,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;11;6.458,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;11;12;6.653,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;1;5.160,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;2;5.374,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;3;5.589,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;4;5.804,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;5;6.018,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;6;6.233,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;7;6.448,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;8;6.661,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;9;6.876,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;10;7.091,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;11;7.305,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;12;12;7.520,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;1;5.883,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;2;6.071,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;3;6.260,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;4;6.448,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;5;6.635,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;6;6.824,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;7;7.012,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;8;7.199,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;9;7.389,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;10;7.576,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;11;7.765,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;12;7.953,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;13;13;8.141,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;1;6.714,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;2;6.882,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;3;7.042,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;4;7.210,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;5;7.416,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;6;7.623,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;7;7.834,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;8;8.041,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;9;8.249,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;10;8.468,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;11;8.696,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;14;12;8.930,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;1;7.042,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;2;7.210,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;3;7.416,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;4;7.623,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;5;7.834,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;6;8.041,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;7;8.249,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;8;8.468,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;9;8.696,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;10;8.930,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;11;9.207,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;12;9.496,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;15;13;9.792,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;1;7.623,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;2;7.834,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;3;8.041,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;4;8.249,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;5;8.468,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;6;8.696,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;7;8.930,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;8;9.207,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;9;9.496,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;10;9.792,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;11;10.100,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;12;10.414,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;16;13;10.741,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;1;8.249,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;2;8.468,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;3;8.696,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;4;8.930,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;5;9.207,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;6;9.496,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;7;9.792,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;8;10.100,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;9;10.414,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;10;10.741,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;11;11.081,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;12;11.430,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;17;13;11.790,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;1;8.930,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;2;9.207,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;3;9.496,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;4;9.792,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;5;10.100,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;6;10.414,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;7;10.741,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;8;11.081,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;9;11.430,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;10;11.790,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;11;12.162,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;12;12.542,00
+Middelbaar Beroepsonderwijs;Ondersteunend en beheerspersoneel;18;13;12.941,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;1;3.977,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;2;4.149,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;3;4.323,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;4;4.497,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;5;4.671,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;6;4.845,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;7;5.019,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;8;5.191,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;9;5.365,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;10;5.539,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;11;5.712,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LB;12;5.886,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;1;4.527,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;2;4.721,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;3;4.913,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;4;5.107,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;5;5.299,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;6;5.493,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;7;5.687,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;8;5.879,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;9;6.072,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;10;6.265,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;11;6.458,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LC;12;6.653,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;1;5.160,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;2;5.374,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;3;5.589,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;4;5.804,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;5;6.018,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;6;6.233,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;7;6.448,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;8;6.661,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;9;6.876,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;10;7.091,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;11;7.305,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LD;12;7.520,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;1;5.883,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;2;6.071,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;3;6.260,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;4;6.448,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;5;6.635,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;6;6.824,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;7;7.012,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;8;7.199,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;9;7.389,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;10;7.576,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;11;7.765,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;12;7.953,00
+Middelbaar Beroepsonderwijs;Onderwijzend Personeel;LE;13;8.141,00
+Middelbaar Beroepsonderwijs;Participatiebaan;P;1;2.446,40
+Middelbaar Beroepsonderwijs;Participatiebaan;P;2;2.478,12
+Middelbaar Beroepsonderwijs;Participatiebaan;P;3;2.509,15
+Middelbaar Beroepsonderwijs;Participatiebaan;P;4;2.540,18
+Middelbaar Beroepsonderwijs;Participatiebaan;P;5;2.571,25
+Hoger Beroepsonderwijs;alle;1;0;2.558,32
+Hoger Beroepsonderwijs;alle;1;1;2.629,74
+Hoger Beroepsonderwijs;alle;1;2;2.701,15
+Hoger Beroepsonderwijs;alle;1;3;2.772,57
+Hoger Beroepsonderwijs;alle;1;4;2.843,99
+Hoger Beroepsonderwijs;alle;2;0;2.588,55
+Hoger Beroepsonderwijs;alle;2;1;2.675,97
+Hoger Beroepsonderwijs;alle;2;2;2.763,38
+Hoger Beroepsonderwijs;alle;2;3;2.850,80
+Hoger Beroepsonderwijs;alle;2;4;2.938,22
+Hoger Beroepsonderwijs;alle;2;5;3.025,63
+Hoger Beroepsonderwijs;alle;2;6;3.113,05
+Hoger Beroepsonderwijs;alle;3;0;2.621,14
+Hoger Beroepsonderwijs;alle;3;1;2.715,64
+Hoger Beroepsonderwijs;alle;3;2;2.810,15
+Hoger Beroepsonderwijs;alle;3;3;2.904,65
+Hoger Beroepsonderwijs;alle;3;4;2.999,15
+Hoger Beroepsonderwijs;alle;3;5;3.093,65
+Hoger Beroepsonderwijs;alle;3;6;3.188,15
+Hoger Beroepsonderwijs;alle;4;0;2.649,52
+Hoger Beroepsonderwijs;alle;4;1;2.745,64
+Hoger Beroepsonderwijs;alle;4;2;2.841,76
+Hoger Beroepsonderwijs;alle;4;3;2.937,88
+Hoger Beroepsonderwijs;alle;4;4;3.034,00
+Hoger Beroepsonderwijs;alle;4;5;3.130,12
+Hoger Beroepsonderwijs;alle;4;6;3.226,24
+Hoger Beroepsonderwijs;alle;5;Aanlooptrede;2.697,03
+Hoger Beroepsonderwijs;alle;5;0;2.799,19
+Hoger Beroepsonderwijs;alle;5;1;2.901,35
+Hoger Beroepsonderwijs;alle;5;2;3.003,51
+Hoger Beroepsonderwijs;alle;5;3;3.105,68
+Hoger Beroepsonderwijs;alle;5;4;3.207,84
+Hoger Beroepsonderwijs;alle;5;5;3.310,00
+Hoger Beroepsonderwijs;alle;6;Aanlooptrede;2.657,27
+Hoger Beroepsonderwijs;alle;6;0;2.770,87
+Hoger Beroepsonderwijs;alle;6;1;2.884,47
+Hoger Beroepsonderwijs;alle;6;2;2.998,07
+Hoger Beroepsonderwijs;alle;6;3;3.111,67
+Hoger Beroepsonderwijs;alle;6;4;3.225,28
+Hoger Beroepsonderwijs;alle;6;5;3.338,88
+Hoger Beroepsonderwijs;alle;6;6;3.452,48
+Hoger Beroepsonderwijs;alle;7;Aanlooptrede;2.950,65
+Hoger Beroepsonderwijs;alle;7;0;3.064,08
+Hoger Beroepsonderwijs;alle;7;1;3.177,50
+Hoger Beroepsonderwijs;alle;7;2;3.290,93
+Hoger Beroepsonderwijs;alle;7;3;3.404,36
+Hoger Beroepsonderwijs;alle;7;4;3.517,79
+Hoger Beroepsonderwijs;alle;7;5;3.631,22
+Hoger Beroepsonderwijs;alle;7;6;3.744,65
+Hoger Beroepsonderwijs;alle;8;Aanlooptrede;3.353,32
+Hoger Beroepsonderwijs;alle;8;0;3.477,51
+Hoger Beroepsonderwijs;alle;8;1;3.601,71
+Hoger Beroepsonderwijs;alle;8;2;3.725,91
+Hoger Beroepsonderwijs;alle;8;3;3.850,10
+Hoger Beroepsonderwijs;alle;8;4;3.974,30
+Hoger Beroepsonderwijs;alle;8;5;4.098,50
+Hoger Beroepsonderwijs;alle;8;6;4.222,69
+Hoger Beroepsonderwijs;alle;9;Aanlooptrede;3.502,78
+Hoger Beroepsonderwijs;alle;9;0;3.667,97
+Hoger Beroepsonderwijs;alle;9;1;3.833,16
+Hoger Beroepsonderwijs;alle;9;2;3.998,35
+Hoger Beroepsonderwijs;alle;9;3;4.163,54
+Hoger Beroepsonderwijs;alle;9;4;4.328,73
+Hoger Beroepsonderwijs;alle;9;5;4.493,92
+Hoger Beroepsonderwijs;alle;9;6;4.659,11
+Hoger Beroepsonderwijs;alle;10;Aanlooptrede;3.639,22
+Hoger Beroepsonderwijs;alle;10;0;3.826,54
+Hoger Beroepsonderwijs;alle;10;1;4.013,86
+Hoger Beroepsonderwijs;alle;10;2;4.201,19
+Hoger Beroepsonderwijs;alle;10;3;4.388,51
+Hoger Beroepsonderwijs;alle;10;4;4.575,83
+Hoger Beroepsonderwijs;alle;10;5;4.763,15
+Hoger Beroepsonderwijs;alle;10;6;4.950,47
+Hoger Beroepsonderwijs;alle;11;Aanlooptrede;4.427,64
+Hoger Beroepsonderwijs;alle;11;0;4.632,17
+Hoger Beroepsonderwijs;alle;11;1;4.836,70
+Hoger Beroepsonderwijs;alle;11;2;5.041,23
+Hoger Beroepsonderwijs;alle;11;3;5.245,75
+Hoger Beroepsonderwijs;alle;11;4;5.450,28
+Hoger Beroepsonderwijs;alle;11;5;5.654,81
+Hoger Beroepsonderwijs;alle;11;6;5.859,33
+Hoger Beroepsonderwijs;alle;12;Aanlooptrede;5.583,78
+Hoger Beroepsonderwijs;alle;12;0;5.761,13
+Hoger Beroepsonderwijs;alle;12;1;5.938,47
+Hoger Beroepsonderwijs;alle;12;2;6.115,82
+Hoger Beroepsonderwijs;alle;12;3;6.293,17
+Hoger Beroepsonderwijs;alle;12;4;6.470,52
+Hoger Beroepsonderwijs;alle;12;5;6.647,87
+Hoger Beroepsonderwijs;alle;12;6;6.825,22
+Hoger Beroepsonderwijs;alle;13;Aanlooptrede;6.306,04
+Hoger Beroepsonderwijs;alle;13;0;6.461,91
+Hoger Beroepsonderwijs;alle;13;1;6.617,78
+Hoger Beroepsonderwijs;alle;13;2;6.773,65
+Hoger Beroepsonderwijs;alle;13;3;6.929,52
+Hoger Beroepsonderwijs;alle;13;4;7.085,39
+Hoger Beroepsonderwijs;alle;13;5;7.241,26
+Hoger Beroepsonderwijs;alle;13;6;7.397,13
+Hoger Beroepsonderwijs;alle;14;Aanlooptrede;6.592,64
+Hoger Beroepsonderwijs;alle;14;0;6.783,11
+Hoger Beroepsonderwijs;alle;14;1;6.973,59
+Hoger Beroepsonderwijs;alle;14;2;7.164,06
+Hoger Beroepsonderwijs;alle;14;3;7.354,53
+Hoger Beroepsonderwijs;alle;14;4;7.545,00
+Hoger Beroepsonderwijs;alle;14;5;7.735,47
+Hoger Beroepsonderwijs;alle;14;6;7.925,94
+Hoger Beroepsonderwijs;alle;15;Aanlooptrede;7.138,40
+Hoger Beroepsonderwijs;alle;15;0;7.357,11
+Hoger Beroepsonderwijs;alle;15;1;7.575,81
+Hoger Beroepsonderwijs;alle;15;2;7.794,52
+Hoger Beroepsonderwijs;alle;15;3;8.013,22
+Hoger Beroepsonderwijs;alle;15;4;8.231,93
+Hoger Beroepsonderwijs;alle;15;5;8.450,63
+Hoger Beroepsonderwijs;alle;15;6;8.669,34
+Hoger Beroepsonderwijs;alle;16;Aanlooptrede;7.729,36
+Hoger Beroepsonderwijs;alle;16;0;7.975,66
+Hoger Beroepsonderwijs;alle;16;1;8.221,96
+Hoger Beroepsonderwijs;alle;16;2;8.468,25
+Hoger Beroepsonderwijs;alle;16;3;8.714,55
+Hoger Beroepsonderwijs;alle;16;4;8.960,84
+Hoger Beroepsonderwijs;alle;16;5;9.207,14
+Hoger Beroepsonderwijs;alle;16;6;9.453,43
+Hoger Beroepsonderwijs;alle;17;Aanlooptrede;8.364,26
+Hoger Beroepsonderwijs;alle;17;0;8.646,65
+Hoger Beroepsonderwijs;alle;17;1;8.929,04
+Hoger Beroepsonderwijs;alle;17;2;9.211,43
+Hoger Beroepsonderwijs;alle;17;3;9.493,82
+Hoger Beroepsonderwijs;alle;17;4;9.776,21
+Hoger Beroepsonderwijs;alle;17;5;10.058,60
+Hoger Beroepsonderwijs;alle;17;6;10.340,99
+Hoger Beroepsonderwijs;alle;18;Aanlooptrede;9.188,24
+Hoger Beroepsonderwijs;alle;18;0;9.498,93
+Hoger Beroepsonderwijs;alle;18;1;9.809,62
+Hoger Beroepsonderwijs;alle;18;2;10.120,31
+Hoger Beroepsonderwijs;alle;18;3;10.431,00
+Hoger Beroepsonderwijs;alle;18;4;10.741,69
+Hoger Beroepsonderwijs;alle;18;5;11.052,38
+Hoger Beroepsonderwijs;alle;18;6;11.363,08
+Kinderopvang;alle;1;1;2.506,00
+Kinderopvang;alle;1;2;2.506,00
+Kinderopvang;alle;1;3;2.506,00
+Kinderopvang;alle;1;4;2.506,00
+Kinderopvang;alle;1;5;2.506,00
+Kinderopvang;alle;1;6;2.506,00
+Kinderopvang;alle;1;7;2.506,00
+Kinderopvang;alle;1;8;2.517,00
+Kinderopvang;alle;1;9;2.582,00
+Kinderopvang;alle;2;3;2.506,00
+Kinderopvang;alle;2;4;2.506,00
+Kinderopvang;alle;2;5;2.506,00
+Kinderopvang;alle;2;6;2.506,00
+Kinderopvang;alle;2;7;2.506,00
+Kinderopvang;alle;2;8;2.555,00
+Kinderopvang;alle;2;9;2.621,00
+Kinderopvang;alle;2;10;2.681,00
+Kinderopvang;alle;2;11;2.749,00
+Kinderopvang;alle;3;5;2.506,00
+Kinderopvang;alle;3;6;2.506,00
+Kinderopvang;alle;3;7;2.506,00
+Kinderopvang;alle;3;8;2.555,00
+Kinderopvang;alle;3;9;2.621,00
+Kinderopvang;alle;3;10;2.681,00
+Kinderopvang;alle;3;11;2.749,00
+Kinderopvang;alle;3;12;2.819,00
+Kinderopvang;alle;3;13;2.889,00
+Kinderopvang;alle;3;14;2.959,00
+Kinderopvang;alle;4;7;2.506,00
+Kinderopvang;alle;4;8;2.555,00
+Kinderopvang;alle;4;9;2.621,00
+Kinderopvang;alle;4;10;2.681,00
+Kinderopvang;alle;4;11;2.749,00
+Kinderopvang;alle;4;12;2.819,00
+Kinderopvang;alle;4;13;2.889,00
+Kinderopvang;alle;4;14;2.959,00
+Kinderopvang;alle;4;15;3.035,00
+Kinderopvang;alle;4;16;3.111,00
+Kinderopvang;alle;4;17;3.185,00
+Kinderopvang;alle;5;8;2.555,00
+Kinderopvang;alle;5;9;2.621,00
+Kinderopvang;alle;5;10;2.681,00
+Kinderopvang;alle;5;11;2.749,00
+Kinderopvang;alle;5;12;2.819,00
+Kinderopvang;alle;5;13;2.889,00
+Kinderopvang;alle;5;14;2.959,00
+Kinderopvang;alle;5;15;3.035,00
+Kinderopvang;alle;5;16;3.111,00
+Kinderopvang;alle;5;17;3.185,00
+Kinderopvang;alle;5;18;3.261,00
+Kinderopvang;alle;5;19;3.340,00
+Kinderopvang;alle;5;20;3.425,00
+Kinderopvang;alle;6;10;2.681,00
+Kinderopvang;alle;6;11;2.749,00
+Kinderopvang;alle;6;12;2.819,00
+Kinderopvang;alle;6;13;2.889,00
+Kinderopvang;alle;6;14;2.959,00
+Kinderopvang;alle;6;15;3.035,00
+Kinderopvang;alle;6;16;3.111,00
+Kinderopvang;alle;6;17;3.185,00
+Kinderopvang;alle;6;18;3.261,00
+Kinderopvang;alle;6;19;3.340,00
+Kinderopvang;alle;6;20;3.425,00
+Kinderopvang;alle;6;21;3.507,00
+Kinderopvang;alle;6;22;3.589,00
+Kinderopvang;alle;6;23;3.684,00
+Kinderopvang;alle;7;15;3.035,00
+Kinderopvang;alle;7;16;3.111,00
+Kinderopvang;alle;7;17;3.185,00
+Kinderopvang;alle;7;18;3.261,00
+Kinderopvang;alle;7;19;3.340,00
+Kinderopvang;alle;7;20;3.425,00
+Kinderopvang;alle;7;21;3.507,00
+Kinderopvang;alle;7;22;3.589,00
+Kinderopvang;alle;7;23;3.684,00
+Kinderopvang;alle;7;24;3.772,00
+Kinderopvang;alle;7;25;3.859,00
+Kinderopvang;alle;7;26;3.952,00
+Kinderopvang;alle;7;27;4.052,00
+Kinderopvang;alle;8;18;3.261,00
+Kinderopvang;alle;8;19;3.340,00
+Kinderopvang;alle;8;20;3.425,00
+Kinderopvang;alle;8;21;3.507,00
+Kinderopvang;alle;8;22;3.589,00
+Kinderopvang;alle;8;23;3.684,00
+Kinderopvang;alle;8;24;3.772,00
+Kinderopvang;alle;8;25;3.859,00
+Kinderopvang;alle;8;26;3.952,00
+Kinderopvang;alle;8;27;4.052,00
+Kinderopvang;alle;8;28;4.148,00
+Kinderopvang;alle;8;29;4.250,00
+Kinderopvang;alle;8;30;4.352,00
+Kinderopvang;alle;8;31;4.456,00
+Kinderopvang;alle;9;22;3.589,00
+Kinderopvang;alle;9;23;3.684,00
+Kinderopvang;alle;9;24;3.772,00
+Kinderopvang;alle;9;25;3.859,00
+Kinderopvang;alle;9;26;3.952,00
+Kinderopvang;alle;9;27;4.052,00
+Kinderopvang;alle;9;28;4.148,00
+Kinderopvang;alle;9;29;4.250,00
+Kinderopvang;alle;9;30;4.352,00
+Kinderopvang;alle;9;31;4.456,00
+Kinderopvang;alle;9;32;4.564,00
+Kinderopvang;alle;9;33;4.671,00
+Kinderopvang;alle;9;34;4.778,00
+Kinderopvang;alle;9;35;4.895,00
+Kinderopvang;alle;10;26;3.952,00
+Kinderopvang;alle;10;27;4.052,00
+Kinderopvang;alle;10;28;4.148,00
+Kinderopvang;alle;10;29;4.250,00
+Kinderopvang;alle;10;30;4.352,00
+Kinderopvang;alle;10;31;4.456,00
+Kinderopvang;alle;10;32;4.564,00
+Kinderopvang;alle;10;33;4.671,00
+Kinderopvang;alle;10;34;4.778,00
+Kinderopvang;alle;10;35;4.895,00
+Kinderopvang;alle;10;36;5.006,00
+Kinderopvang;alle;10;37;5.129,00
+Kinderopvang;alle;10;38;5.250,00
+Kinderopvang;alle;10;39;5.375,00
+Kinderopvang;alle;11;30;4.352,00
+Kinderopvang;alle;11;31;4.456,00
+Kinderopvang;alle;11;32;4.564,00
+Kinderopvang;alle;11;33;4.671,00
+Kinderopvang;alle;11;34;4.778,00
+Kinderopvang;alle;11;35;4.895,00
+Kinderopvang;alle;11;36;5.006,00
+Kinderopvang;alle;11;37;5.129,00
+Kinderopvang;alle;11;38;5.250,00
+Kinderopvang;alle;11;39;5.375,00
+Kinderopvang;alle;11;40;5.500,00
+Kinderopvang;alle;11;41;5.626,00
+Kinderopvang;alle;11;42;5.758,00
+Kinderopvang;alle;11;43;5.887,00
+Kinderopvang;alle;11;44;6.028,00
+Kinderopvang;alle;12;35;4.895,00
+Kinderopvang;alle;12;36;5.006,00
+Kinderopvang;alle;12;37;5.129,00
+Kinderopvang;alle;12;38;5.250,00
+Kinderopvang;alle;12;39;5.375,00
+Kinderopvang;alle;12;40;5.500,00
+Kinderopvang;alle;12;41;5.626,00
+Kinderopvang;alle;12;42;5.758,00
+Kinderopvang;alle;12;43;5.887,00
+Kinderopvang;alle;12;44;6.028,00
+Kinderopvang;alle;12;45;6.167,00
+Kinderopvang;alle;12;46;6.308,00
+Kinderopvang;alle;12;47;6.453,00
+Kinderopvang;alle;12;48;6.605,00
+Kinderopvang;alle;12;49;6.760,00
+Kinderopvang;alle;13;40;5.500,00
+Kinderopvang;alle;13;41;5.626,00
+Kinderopvang;alle;13;42;5.758,00
+Kinderopvang;alle;13;43;5.887,00
+Kinderopvang;alle;13;44;6.028,00
+Kinderopvang;alle;13;45;6.167,00
+Kinderopvang;alle;13;46;6.308,00
+Kinderopvang;alle;13;47;6.453,00
+Kinderopvang;alle;13;48;6.605,00
+Kinderopvang;alle;13;49;6.760,00
+Kinderopvang;alle;13;50;6.907,00
+Kinderopvang;alle;13;51;7.067,00
+Kinderopvang;alle;13;52;7.227,00
+Kinderopvang;alle;13;53;7.389,00
+Kinderopvang;alle;13;54;7.551,00
+Kinderopvang;alle;14;46;6.308,00
+Kinderopvang;alle;14;47;6.453,00
+Kinderopvang;alle;14;48;6.605,00
+Kinderopvang;alle;14;49;6.760,00
+Kinderopvang;alle;14;50;6.907,00
+Kinderopvang;alle;14;51;7.067,00
+Kinderopvang;alle;14;52;7.227,00
+Kinderopvang;alle;14;53;7.389,00
+Kinderopvang;alle;14;54;7.551,00
+Kinderopvang;alle;14;55;7.729,00
+Kinderopvang;alle;14;56;7.904,00
+Kinderopvang;alle;14;57;8.078,00
+Kinderopvang;alle;14;58;8.258,00
+Kinderopvang;alle;14;59;8.444,00
+Kinderopvang;alle;14;60;8.633,00
+Kinderopvang;alle;15;52;7.227,00
+Kinderopvang;alle;15;53;7.389,00
+Kinderopvang;alle;15;54;7.551,00
+Kinderopvang;alle;15;55;7.729,00
+Kinderopvang;alle;15;56;7.904,00
+Kinderopvang;alle;15;57;8.078,00
+Kinderopvang;alle;15;58;8.258,00
+Kinderopvang;alle;15;59;8.444,00
+Kinderopvang;alle;15;60;8.633,00
+Kinderopvang;alle;15;61;8.822,00
+Kinderopvang;alle;15;62;9.016,00
+Kinderopvang;alle;15;63;9.213,00
+Kinderopvang;alle;15;64;9.416,00
+Kinderopvang;alle;15;65;9.623,00
+Kinderopvang;alle;15;66;9.834,00

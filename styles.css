@@ -124,6 +124,10 @@ label {
   font-weight: 600;
 }
 
+label[hidden] {
+  display: none;
+}
+
 input,
 select {
   width: 100%;

@@ -6,6 +6,21 @@ const REQUIRED_PARAMETERS = [
   "alleenstaande_ouderenkorting",
 ];
 
+export function getDefaultAgeGroup(birthDate, referenceDate) {
+  const parseDate = (value) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? date : null;
+  };
+  const birth = parseDate(birthDate);
+  const reference = parseDate(referenceDate);
+  if (!birth || !reference || birth > reference) return null;
+  const cutoff = new Date(birth);
+  cutoff.setUTCFullYear(cutoff.getUTCFullYear() + 67);
+  if (reference <= cutoff) return "JONGER_DAN_AOW";
+  return birth.getUTCFullYear() <= 1945 ? "AOW_1945_EN_EERDER" : "AOW_1946_EN_LATER";
+}
+
 function numberValue(value, label) {
   if (value === undefined || value === null || String(value).trim() === "") {
     throw new Error(`Ontbrekende waarde: ${label}.`);

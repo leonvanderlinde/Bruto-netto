@@ -9,7 +9,7 @@ import {
   formatPensionCalculation,
   getDefaultPensionFund,
 } from "./pensioenpremie.js";
-import { calculateLoonheffing, getParameters, getStaffels, readManualAmount } from "./loonheffing.js";
+import { calculateLoonheffing, getDefaultAgeGroup, getParameters, getStaffels, readManualAmount } from "./loonheffing.js";
 import { calculateReiskosten } from "./reiskosten.js";
 import { calculateOverigeToelagen } from "./overige-toelagen.js";
 
@@ -248,11 +248,18 @@ function update() {
       - leaveIds.reduce((total, id) => total + (amounts[id] ?? 0), 0))
     : null;
   displayResult("taxable-wage", taxableWage);
+  $("taxable-wage-calculation").textContent = taxableWage === null ? "" : [
+    `max(€ 0,00; bruto salaris ${formatEuro(grossSalary)}`,
+    `− pensioenpremie ${formatEuro(amounts.pensioenpremie ?? 0)}`,
+    `− seniorenverlof ${formatEuro(amounts.seniorenverlof ?? 0)}`,
+    `− ouderschapsverlof ${formatEuro(amounts.ouderschapsverlof ?? 0)}`,
+    `− onbetaald verlof ${formatEuro(amounts["onbetaald-verlof"] ?? 0)})`,
+  ].join(" ");
   const taxYear = Number($("peildatum").value.slice(0, 4));
   let taxResult = null;
   let taxError = "";
   let taxWarning = "";
-  if (taxLoaded && !taxLoadError && taxYear) {
+  if (taxLoaded && !taxLoadError && taxYear && $("leeftijdsgroep").value) {
     try {
       getParameters(taxRows, taxYear);
       const staffels = getStaffels(taxStaffelRows, taxYear);
@@ -315,6 +322,8 @@ function update() {
     taxStatus.textContent = "Loonheffingstabel wordt geladen…";
   } else if (!taxYear) {
     taxStatus.textContent = "Vul een peildatum in om het belastingjaar te bepalen.";
+  } else if (!$("leeftijdsgroep").value) {
+    taxStatus.textContent = "Vul een geldige geboortedatum en peildatum in of kies een leeftijdsgroep.";
   } else if (taxError) {
     taxStatus.textContent = `Loonheffing niet beschikbaar: ${taxError}`;
   } else if (grossSalary === null) {
@@ -382,6 +391,10 @@ $("salary-form").addEventListener("input", (event) => {
     && !$("pensioenfonds").dataset.edited) {
     $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
   }
+  if (["geboortedatum", "peildatum"].includes(event.target.id)) {
+    $("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value)
+      ?? "";
+  }
   if (["cao", "functiecategorie", "schaal", "peildatum"].includes(event.target.id)) {
     updateSalaryOptions();
   }
@@ -389,6 +402,8 @@ $("salary-form").addEventListener("input", (event) => {
 });
 setDefaultReferenceDate();
 $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
+$("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value)
+  ?? "";
 update();
 
 fetch("./data/salarissen.csv")

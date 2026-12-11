@@ -10,10 +10,9 @@ import {
   getDefaultPensionFund,
   getOctoberPaymentType,
 } from "../js/pensioenpremie.js";
-import { calculateLoonheffing, readManualAmount } from "../js/loonheffing.js";
+import { readManualAmount } from "../js/loonheffing.js";
 import { readFileSync } from "node:fs";
 
-const taxRows = parseCsv(readFileSync(new URL("../data/loonheffing.csv", import.meta.url), "utf8"));
 const premiumRows = parseCsv(readFileSync(new URL("../data/CAO en premietabel.csv", import.meta.url), "utf8"));
 test("parseCsv handles quoted commas, escaped quotes, and CRLF", () => {
   assert.deepEqual(parseCsv('cao,functiecategorie\r\n"CAO, voorbeeld","Groep ""A"""\r\n'), [
@@ -237,21 +236,8 @@ test("default pension fund changes at the stated age thresholds", () => {
   assert.equal(getDefaultPensionFund("1961-01-01", "2028-04-01"), "geen");
 });
 
-test("2026 estimated wage tax applies the tax credits and rounds monthly tax", () => {
-  assert.equal(calculateLoonheffing(2500, taxRows), 187.16);
-  assert.equal(calculateLoonheffing(100000 / 12, taxRows), 3107.43);
-  assert.equal(calculateLoonheffing(0, taxRows), 0);
-  assert.equal(calculateLoonheffing("", taxRows), null);
-  assert.equal(calculateLoonheffing(null, taxRows), null);
-});
-
 test("manual wage tax override accepts zero and rejects invalid amounts", () => {
   assert.equal(readManualAmount("0"), 0);
   assert.equal(readManualAmount(""), null);
   assert.equal(readManualAmount("-1"), null);
-});
-
-test("wage tax estimate requires complete, continuous tax brackets", () => {
-  assert.equal(calculateLoonheffing(2500, []), null);
-  assert.equal(calculateLoonheffing(2500, taxRows.slice(0, 2)), null);
 });

@@ -291,6 +291,17 @@ details[open] summary::after {
   max-width: 360px;
 }
 
+.detail-content .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-label input {
+  width: auto;
+  min-height: 0;
+}
+
 .pension-content > label {
   display: block;
 }

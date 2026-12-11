@@ -9,7 +9,7 @@ import {
   formatPensionCalculation,
   getDefaultPensionFund,
 } from "./pensioenpremie.js";
-import { calculateLoonheffing, readManualAmount } from "./loonheffing.js";
+import { calculateLoonheffing, getParameters, getStaffels, readManualAmount } from "./loonheffing.js";
 import { calculateReiskosten } from "./reiskosten.js";
 import { calculateOverigeToelagen } from "./overige-toelagen.js";
 
@@ -32,6 +32,7 @@ let salaryRows = [];
 let salaryLoaded = false;
 let salaryLoadError = false;
 let taxRows = [];
+let taxStaffelRows = [];
 let taxLoaded = false;
 let taxLoadError = false;
 let premiumRows = [];
@@ -237,9 +238,51 @@ function update() {
   }
   amounts.pensioenpremie = pension?.employeeTotal ?? null;
   renderPension(pension);
-  const automaticTax = taxLoaded ? calculateLoonheffing(grossSalary, taxRows) : null;
+  const pensionUnavailable = $("cao").value
+    && !noPensionInsurance
+    && (!premiumLoaded || premiumLoadError || pension?.premiumsAvailable === false || !pension);
+  const leaveIds = ["seniorenverlof", "ouderschapsverlof", "onbetaald-verlof"];
+  const invalidLeave = leaveIds.some((id) => $(id).value !== "" && amounts[id] === null);
+  const taxableWage = grossSalary !== null && !pensionUnavailable && !invalidLeave
+    ? Math.max(0, grossSalary - (amounts.pensioenpremie ?? 0)
+      - leaveIds.reduce((total, id) => total + (amounts[id] ?? 0), 0))
+    : null;
+  displayResult("taxable-wage", taxableWage);
+  const taxYear = Number($("peildatum").value.slice(0, 4));
+  let taxResult = null;
+  let taxError = "";
+  let taxWarning = "";
+  if (taxLoaded && !taxLoadError && taxYear) {
+    try {
+      getParameters(taxRows, taxYear);
+      const staffels = getStaffels(taxStaffelRows, taxYear);
+      const credits = staffels[`ARBEIDSKORTING/${$("leeftijdsgroep").value}`];
+      if (credits.some((current, index) => {
+        if (index === 0) return false;
+        const previous = credits[index - 1];
+        const previousEnd = Math.max(0, previous.vasteWaarde + (previous.tot - previous.van) * previous.percentage);
+        return Math.abs(previousEnd - current.vasteWaarde) > 1;
+      })) {
+        taxWarning = "Let op: de arbeidskortingstaffels sluiten niet aan op alle omslagpunten. Laat de fiscale gegevens controleren.";
+      }
+      if (taxableWage !== null) {
+        taxResult = calculateLoonheffing({
+          belastingjaar: taxYear,
+          loonVoorLoonheffing: taxableWage,
+          leeftijdsgroep: $("leeftijdsgroep").value,
+          loonheffingskorting: $("loonheffingskorting").checked,
+          arbeidskortingVanToepassing: $("arbeidskorting").checked,
+          alleenstaandeOudere: $("alleenstaande-oudere").checked,
+        }, taxRows, taxStaffelRows);
+      }
+    } catch (error) {
+      taxError = error.message;
+    }
+  }
+  $("tax-table-warning").textContent = taxWarning;
+  displayResult("tax-year-result", taxResult?.loonheffingJaar ?? null);
   amounts.loonheffing = $("loonheffing").value === ""
-    ? automaticTax
+    ? taxResult?.loonheffingMaand ?? null
     : readManualAmount($("loonheffing").value);
   for (const [id, amount] of Object.entries(amounts)) {
     displayResult(`result-${id}`, amount);
@@ -252,9 +295,6 @@ function update() {
     amounts["onbetaald-verlof"] ?? 0,
     amounts.pensioenpremie ?? 0,
   ];
-  const pensionUnavailable = $("cao").value
-    && !noPensionInsurance
-    && (!premiumLoaded || premiumLoadError || pension?.premiumsAvailable === false);
   const netSalary = grossSalary !== null && amounts.loonheffing !== null && !pensionUnavailable
     ? grossSalary - deductions.reduce((total, value) => total + value, 0)
     : null;
@@ -265,16 +305,26 @@ function update() {
   displayResult("result-uit-te-betalen", payout);
 
   const taxStatus = $("tax-status");
-  if (taxLoadError) {
-    taxStatus.textContent = "De loonheffingstabel kon niet worden geladen. Controleer data/loonheffing.csv.";
+  if ($("loonheffing").value !== "") {
+    taxStatus.textContent = amounts.loonheffing === null
+      ? "Ongeldige handmatige loonheffing."
+      : "Handmatig maandbedrag gebruikt voor de loonheffing.";
+  } else if (taxLoadError) {
+    taxStatus.textContent = "De loonheffingstabellen konden niet worden geladen. Controleer de bestanden in data.";
   } else if (!taxLoaded) {
     taxStatus.textContent = "Loonheffingstabel wordt geladen…";
-  } else if ($("loonheffing").value !== "") {
-    taxStatus.textContent = "Handmatig maandbedrag gebruikt voor de loonheffing.";
+  } else if (!taxYear) {
+    taxStatus.textContent = "Vul een peildatum in om het belastingjaar te bepalen.";
+  } else if (taxError) {
+    taxStatus.textContent = `Loonheffing niet beschikbaar: ${taxError}`;
   } else if (grossSalary === null) {
     taxStatus.textContent = "Vul een bruto salaris in om de loonheffing te schatten.";
+  } else if (pensionUnavailable) {
+    taxStatus.textContent = "De pensioenpremie is niet beschikbaar; de loonheffing kan niet worden berekend.";
+  } else if (invalidLeave) {
+    taxStatus.textContent = "Controleer de inhoudingen voor verlof.";
   } else {
-    taxStatus.textContent = "Geschatte loonheffing op basis van de tarieven en heffingskortingen voor 2026.";
+    taxStatus.textContent = `Geschatte loonheffing op basis van de tabellen voor ${taxYear}.`;
   }
 
   const status = $("salary-status");
@@ -358,16 +408,14 @@ fetch("./data/salarissen.csv")
     update();
   });
 
-fetch("./data/loonheffing.csv")
-  .then((response) => {
-    if (!response.ok) throw new Error("Loonheffingstabel niet beschikbaar.");
-    return response.text();
-  })
-  .then((csv) => {
-    taxRows = parseCsv(csv);
-    if (!taxRows.some((row) => row.belastingjaar === "2026")) {
-      throw new Error("Geen loonheffingstarieven voor 2026 gevonden.");
-    }
+Promise.all(["./data/loonheffing.csv", "./data/loonheffing_staffels.csv"].map(async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Loonheffingstabel niet beschikbaar: ${url}`);
+  return parseCsv(await response.text());
+}))
+  .then(([parameters, staffels]) => {
+    taxRows = parameters;
+    taxStaffelRows = staffels;
     taxLoaded = true;
     update();
   })

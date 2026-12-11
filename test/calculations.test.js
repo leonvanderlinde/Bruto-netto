@@ -14,7 +14,7 @@ import { calculateLoonheffing, readManualAmount } from "../js/loonheffing.js";
 import { readFileSync } from "node:fs";
 
 const taxRows = parseCsv(readFileSync(new URL("../data/loonheffing.csv", import.meta.url), "utf8"));
-const premiumRows = parseCsv(readFileSync(new URL("../data/CAO_en_premietabel.csv", import.meta.url), "utf8"));
+const premiumRows = parseCsv(readFileSync(new URL("../data/CAO en premietabel.csv", import.meta.url), "utf8"));
 test("parseCsv handles quoted commas, escaped quotes, and CRLF", () => {
   assert.deepEqual(parseCsv('cao,functiecategorie\r\n"CAO, voorbeeld","Groep ""A"""\r\n'), [
     { cao: "CAO, voorbeeld", functiecategorie: 'Groep "A"' },

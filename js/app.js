@@ -78,7 +78,7 @@ function renderPension(pension) {
   if (pension?.noInsurance) {
     status.textContent = "Geen pensioenverzekering geselecteerd; alle pensioenpremies zijn € 0,00.";
   } else if (premiumLoadError) {
-    status.textContent = "De cao- en premietabel kon niet worden geladen. Controleer data/CAO_en_premietabel.csv.";
+    status.textContent = "De cao- en premietabel kon niet worden geladen. Controleer data/CAO en premietabel.csv.";
   } else if (!premiumLoaded) {
     status.textContent = "Premietabel wordt geladen…";
   } else {
@@ -377,7 +377,7 @@ fetch("./data/loonheffing.csv")
     update();
   });
 
-fetch("./data/CAO_en_premietabel.csv")
+fetch("./data/CAO%20en%20premietabel.csv")
   .then((response) => {
     if (!response.ok) throw new Error("CAO- en premietabel niet beschikbaar.");
     return response.text();

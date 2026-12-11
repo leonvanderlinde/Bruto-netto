@@ -26,7 +26,7 @@ const functionGroups = {
   Kinderopvang: ["alle"],
   "Primair Onderwijs": ["Leraren", "Ondersteunend Personeel", "Directie", "Adjunct directie", "Leraar in opleiding"],
   "Voortgezet Onderwijs": ["Docenten", "Directie & OOP", "Leraar in opleiding", "ID-Baan"],
-  "Middelbaar Beroepsonderwijs": ["alle"],
+  "Middelbaar Beroepsonderwijs": ["Jeugdigen", "Ondersteunend en beheerspersoneel", "Onderwijzend Personeel", "Participatiebaan"],
   "Hoger Beroepsonderwijs": ["alle"],
 };
 let salaryRows = [];
@@ -185,8 +185,11 @@ function setOptions(id, placeholder, options) {
 function updateSalaryOptions() {
   const cao = $("cao").value;
   const groups = functionGroups[cao] ?? [];
+  const isCaoWide = groups.length === 1 && groups[0] === "alle";
   setOptions("functiecategorie", cao ? "Kies een groep" : "Kies eerst een cao",
     groups.map((group) => ({ value: group, label: group === "alle" ? "Alle" : group })));
+  $("functiecategorie-field").hidden = isCaoWide;
+  if (isCaoWide) $("functiecategorie").value = "alle";
 
   const functiecategorie = $("functiecategorie").value;
   const matchingRows = salaryRows.filter((row) =>
@@ -199,7 +202,8 @@ function updateSalaryOptions() {
 
   const schaal = $("schaal").value;
   const steps = [...new Set(matchingRows.filter((row) => row.schaal === schaal)
-    .map((row) => row.trede).filter(Boolean))].sort(sortValues);
+    .map((row) => row.trede).filter(Boolean))].sort((a, b) =>
+    a === "Aanlooptrede" ? -1 : b === "Aanlooptrede" ? 1 : sortValues(a, b));
   setOptions("trede", schaal ? "Kies een trede" : "Kies eerst een schaal",
     steps.map((trede) => {
       const salary = findSalary(matchingRows, { cao, functiecategorie, schaal, trede, peildatum: $("peildatum").value });
@@ -359,11 +363,15 @@ function update() {
   } else if ($("voltijdssalaris").dataset.edited) {
     status.textContent = "Voltijds salaris handmatig ingesteld.";
   } else if ($("functiecategorie").value && $("schaal").options.length === 1) {
-    status.textContent = "Geen salarisschalen gevonden voor deze cao en groep in de salaristabel.";
+    status.textContent = $("functiecategorie-field").hidden
+      ? "Geen salarisschalen gevonden voor deze cao in de salaristabel."
+      : "Geen salarisschalen gevonden voor deze cao en groep in de salaristabel.";
   } else if ([$("cao").value, $("functiecategorie").value, $("schaal").value, $("trede").value].every(Boolean)) {
     status.textContent = "Geen salarisbedrag beschikbaar voor deze trede op de peildatum.";
   } else {
-    status.textContent = "Kies je cao, groep, schaal en trede om het salaris op te zoeken.";
+    status.textContent = $("functiecategorie-field").hidden
+      ? "Kies je cao, schaal en trede om het salaris op te zoeken."
+      : "Kies je cao, groep, schaal en trede om het salaris op te zoeken.";
   }
 }
 

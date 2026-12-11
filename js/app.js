@@ -9,7 +9,7 @@ import {
   formatPensionCalculation,
   getDefaultPensionFund,
 } from "./pensioenpremie.js";
-import { calculateLoonheffing, getDefaultAgeGroup, getParameters, getStaffels, readManualAmount } from "./loonheffing.js";
+import { calculateLoonheffing, getDefaultAgeGroup, readManualAmount } from "./loonheffing.js";
 import { calculateReiskosten } from "./reiskosten.js";
 import { calculateOverigeToelagen } from "./overige-toelagen.js";
 
@@ -31,10 +31,6 @@ const functionGroups = {
 let salaryRows = [];
 let salaryLoaded = false;
 let salaryLoadError = false;
-let taxRows = [];
-let taxStaffelRows = [];
-let taxLoaded = false;
-let taxLoadError = false;
 let premiumRows = [];
 let premiumLoaded = false;
 let premiumLoadError = false;
@@ -76,8 +72,15 @@ function renderPension(pension) {
   const isKinderopvang = cao === "Kinderopvang";
   pensionSelect.disabled = isKinderopvang;
 
-  if (pension?.noInsurance) {
+  const manualPremium = $("pensioenpremie-handmatig").value;
+  if (manualPremium !== "") {
+    status.textContent = readManualAmount(manualPremium) === null
+      ? "Ongeldige handmatige werknemerspremie."
+      : "De handmatig ingevulde werknemerspremie wordt gebruikt voor loonheffing en netto salaris.";
+  } else if (pension?.noInsurance || pensionSelect.value === "geen") {
     status.textContent = "Geen pensioenverzekering geselecteerd; alle pensioenpremies zijn € 0,00.";
+  } else if ($("peildatum").value && !$("peildatum").value.startsWith("2027-")) {
+    status.textContent = "Automatische pensioenpremies zijn alleen beschikbaar voor 2027. Vul de werknemerspremie handmatig in.";
   } else if (premiumLoadError) {
     status.textContent = "De cao- en premietabel kon niet worden geladen. Controleer data/CAO en premietabel.csv.";
   } else if (!premiumLoaded) {
@@ -215,6 +218,7 @@ function getSalaryData() {
 
 function update() {
   const { amount: grossSalary, selectedSalary } = getSalaryData();
+  const taxYear = Number($("peildatum").value.slice(0, 4));
   displayResult("summary-bruto", grossSalary);
 
   const amounts = Object.fromEntries(
@@ -222,7 +226,8 @@ function update() {
   );
   let pension = null;
   const noPensionInsurance = $("pensioenfonds").value === "geen";
-  if ($("cao").value && ((premiumLoaded && !premiumLoadError) || noPensionInsurance)) {
+  if ($("cao").value && taxYear === 2027
+      && ((premiumLoaded && !premiumLoadError) || noPensionInsurance)) {
     pension = calculatePensioenpremie({
       rows: premiumRows,
       cao: $("cao").value,
@@ -236,11 +241,11 @@ function update() {
       pensionFund: $("pensioenfonds").value,
     });
   }
-  amounts.pensioenpremie = pension?.employeeTotal ?? null;
+  const manualPension = $("pensioenpremie-handmatig").value;
+  amounts.pensioenpremie = manualPension !== "" ? readManualAmount(manualPension)
+    : noPensionInsurance ? 0 : pension?.employeeTotal ?? null;
   renderPension(pension);
-  const pensionUnavailable = $("cao").value
-    && !noPensionInsurance
-    && (!premiumLoaded || premiumLoadError || pension?.premiumsAvailable === false || !pension);
+  const pensionUnavailable = amounts.pensioenpremie === null;
   const leaveIds = ["seniorenverlof", "ouderschapsverlof", "onbetaald-verlof"];
   const invalidLeave = leaveIds.some((id) => $(id).value !== "" && amounts[id] === null);
   const taxableWage = grossSalary !== null && !pensionUnavailable && !invalidLeave
@@ -255,38 +260,24 @@ function update() {
     `− ouderschapsverlof ${formatEuro(amounts.ouderschapsverlof ?? 0)}`,
     `− onbetaald verlof ${formatEuro(amounts["onbetaald-verlof"] ?? 0)})`,
   ].join(" ");
-  const taxYear = Number($("peildatum").value.slice(0, 4));
   let taxResult = null;
   let taxError = "";
-  let taxWarning = "";
-  if (taxLoaded && !taxLoadError && taxYear && $("leeftijdsgroep").value) {
+  if (taxYear && taxYear !== 2026) {
+    taxError = `De officiële rekenvoorschriften voor ${taxYear} zijn nog niet ingebouwd. Vul de loonheffing handmatig in.`;
+  } else if (taxYear && $("leeftijdsgroep").value && taxableWage !== null) {
     try {
-      getParameters(taxRows, taxYear);
-      const staffels = getStaffels(taxStaffelRows, taxYear);
-      const credits = staffels[`ARBEIDSKORTING/${$("leeftijdsgroep").value}`];
-      if (credits.some((current, index) => {
-        if (index === 0) return false;
-        const previous = credits[index - 1];
-        const previousEnd = Math.max(0, previous.vasteWaarde + (previous.tot - previous.van) * previous.percentage);
-        return Math.abs(previousEnd - current.vasteWaarde) > 1;
-      })) {
-        taxWarning = "Let op: de arbeidskortingstaffels sluiten niet aan op alle omslagpunten. Laat de fiscale gegevens controleren.";
-      }
-      if (taxableWage !== null) {
-        taxResult = calculateLoonheffing({
-          belastingjaar: taxYear,
-          loonVoorLoonheffing: taxableWage,
-          leeftijdsgroep: $("leeftijdsgroep").value,
-          loonheffingskorting: $("loonheffingskorting").checked,
-          arbeidskortingVanToepassing: $("arbeidskorting").checked,
-          alleenstaandeOudere: $("alleenstaande-oudere").checked,
-        }, taxRows, taxStaffelRows);
-      }
+      taxResult = calculateLoonheffing({
+        belastingjaar: taxYear,
+        loonVoorLoonheffing: taxableWage,
+        leeftijdsgroep: $("leeftijdsgroep").value,
+        loonheffingskorting: $("loonheffingskorting").checked,
+        arbeidskortingVanToepassing: $("arbeidskorting").checked,
+        alleenstaandeOudere: $("alleenstaande-oudere").checked,
+      });
     } catch (error) {
       taxError = error.message;
     }
   }
-  $("tax-table-warning").textContent = taxWarning;
   displayResult("tax-month-result", taxResult?.loonheffingMaand ?? null);
   amounts.loonheffing = $("loonheffing").value === ""
     ? taxResult?.loonheffingMaand ?? null
@@ -316,20 +307,16 @@ function update() {
     taxStatus.textContent = amounts.loonheffing === null
       ? "Ongeldige handmatige loonheffing."
       : "Handmatig maandbedrag gebruikt voor de loonheffing.";
-  } else if (taxLoadError) {
-    taxStatus.textContent = "De loonheffingstabellen konden niet worden geladen. Controleer de bestanden in data.";
-  } else if (!taxLoaded) {
-    taxStatus.textContent = "Loonheffingstabel wordt geladen…";
   } else if (!taxYear) {
     taxStatus.textContent = "Vul een peildatum in om het belastingjaar te bepalen.";
-  } else if (!$("leeftijdsgroep").value) {
-    taxStatus.textContent = "Vul een geldige geboortedatum en peildatum in of kies een leeftijdsgroep.";
   } else if (taxError) {
     taxStatus.textContent = `Loonheffing niet beschikbaar: ${taxError}`;
+  } else if (!$("leeftijdsgroep").value) {
+    taxStatus.textContent = "Vul een geldige geboortedatum en peildatum in of kies een leeftijdsgroep.";
   } else if (grossSalary === null) {
     taxStatus.textContent = "Vul een bruto salaris in om de loonheffing te schatten.";
   } else if (pensionUnavailable) {
-    taxStatus.textContent = "De pensioenpremie is niet beschikbaar; de loonheffing kan niet worden berekend.";
+    taxStatus.textContent = "De pensioenpremie is niet beschikbaar; vul de werknemerspremie handmatig in.";
   } else if (invalidLeave) {
     taxStatus.textContent = "Controleer de inhoudingen voor verlof.";
   } else {
@@ -424,23 +411,6 @@ fetch("./data/salarissen.csv")
   .catch(() => {
     salaryLoaded = true;
     salaryLoadError = true;
-    update();
-  });
-
-Promise.all(["./data/loonheffing.csv", "./data/loonheffing_staffels.csv"].map(async (url) => {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Loonheffingstabel niet beschikbaar: ${url}`);
-  return parseCsv(await response.text());
-}))
-  .then(([parameters, staffels]) => {
-    taxRows = parameters;
-    taxStaffelRows = staffels;
-    taxLoaded = true;
-    update();
-  })
-  .catch(() => {
-    taxLoaded = true;
-    taxLoadError = true;
     update();
   });
 

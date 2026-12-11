@@ -10,8 +10,14 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./">Bruto<span>netto</span></a>
-      <p>Salaris inzichtelijk, stap voor stap</p>
+      <a class="brand" href="https://www.tools4hr.nl/" aria-label="Tools4HR – naar de homepage">
+        <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Tools4HR-logo">
+          <circle cx="50" cy="50" r="49" fill="#24752d"/>
+          <path d="M26 54v22h12V43H26zm18-12v34h12V30H44zm18-12v46h12V20H62z" fill="#fff"/>
+          <path d="m22 44 20 20 38-42" fill="none" stroke="#a8d7a4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Tools4HR</span>
+      </a>
     </header>
 
     <main>
@@ -49,6 +55,14 @@
               </select>
             </label>
             <label>
+              Geboortedatum
+              <input id="geboortedatum" name="geboortedatum" type="date" value="2001-01-01" autocomplete="bday">
+            </label>
+            <label>
+              Peildatum
+              <input id="peildatum" name="peildatum" type="date">
+            </label>
+            <label>
               Salarisschaal
               <select id="schaal" name="schaal" disabled>
                 <option value="">Kies eerst een groep</option>
@@ -63,12 +77,8 @@
             </label>
             <label>
               Deeltijdfactor
-              <input id="deeltijdfactor" name="deeltijdfactor" type="number" min="0" step="0.01" value="1">
+              <input id="deeltijdfactor" name="deeltijdfactor" type="text" inputmode="decimal" value="1,0000" autocomplete="off">
               <span class="field-help">Bijvoorbeeld 0,8 voor 80%.</span>
-            </label>
-            <label>
-              Peildatum
-              <input id="peildatum" name="peildatum" type="date">
             </label>
           </div>
         </section>

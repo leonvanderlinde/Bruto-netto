@@ -178,6 +178,20 @@ $("voltijdssalaris").addEventListener("input", (event) => {
   }
   update();
 });
+$("deeltijdfactor").addEventListener("blur", (event) => {
+  const value = event.currentTarget.value.trim();
+  if (value === "") return;
+
+  const factor = Number(value.replace(",", "."));
+  if (Number.isFinite(factor) && factor >= 0) {
+    event.currentTarget.value = new Intl.NumberFormat("nl-NL", {
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4,
+      useGrouping: false,
+    }).format(factor);
+    update();
+  }
+});
 $("salary-form").addEventListener("input", (event) => {
   if (["cao", "functiecategorie", "schaal", "peildatum"].includes(event.target.id)) {
     updateSalaryOptions();

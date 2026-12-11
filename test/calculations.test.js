@@ -69,9 +69,11 @@ test("findSalary reads the supplied teacher-in-training salary", () => {
 
 test("gross salary applies the part-time factor and rounds to cents", () => {
   assert.equal(calculateGrossSalary(3123.45, 0.8), 2498.76);
+  assert.equal(calculateGrossSalary(3123.45, "0,8000"), 2498.76);
   assert.equal(calculateGrossSalary(-1, 0.8), null);
   assert.equal(calculateGrossSalary("", 0.8), null);
   assert.equal(calculateGrossSalary(5000, ""), null);
+  assert.equal(calculateGrossSalary(5000, " "), null);
 });
 
 test("manual component amounts allow explicit zero but leave empty values unset", () => {

@@ -1,132 +1,109 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { parseCsv } from "../js/csv.js";
-import { calculateLoonheffing, getDefaultAgeGroup, getParameters, getStaffels } from "../js/loonheffing.js";
+import { calculateLoonheffing, getDefaultAgeGroup } from "../js/loonheffing.js";
 
-const parameters = parseCsv(readFileSync(new URL("../data/loonheffing.csv", import.meta.url), "utf8"));
-const rows = parseCsv(readFileSync(new URL("../data/loonheffing_staffels.csv", import.meta.url), "utf8"));
-const config = getParameters(parameters, 2027);
-const staffels = getStaffels(rows, 2027);
-const groups = ["JONGER_DAN_AOW", "AOW_1946_EN_LATER", "AOW_1945_EN_EERDER"];
 const input = {
-  belastingjaar: 2027, loonVoorLoonheffing: 0, leeftijdsgroep: groups[0],
-  loonheffingskorting: true, arbeidskortingVanToepassing: true,
+  belastingjaar: 2026,
+  loonVoorLoonheffing: 0,
+  leeftijdsgroep: "JONGER_DAN_AOW",
+  loonheffingskorting: true,
+  arbeidskortingVanToepassing: true,
 };
-const calculate = (jaarloon, options = {}) => calculateLoonheffing({
-  ...input, loonVoorLoonheffing: jaarloon / 12, ...options,
-}, parameters, rows);
-const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-7, `${actual} != ${expected}`);
+const calculate = (loonVoorLoonheffing, options = {}) =>
+  calculateLoonheffing({ ...input, loonVoorLoonheffing, ...options });
 
-test("age group follows reference date and birth year", () => {
-  assert.equal(getDefaultAgeGroup("2001-01-01", "2027-01-01"), groups[0]);
-  assert.equal(getDefaultAgeGroup("1960-05-01", "2027-04-30"), groups[0]);
-  assert.equal(getDefaultAgeGroup("1960-05-01", "2027-05-01"), groups[0]);
-  assert.equal(getDefaultAgeGroup("1960-05-01", "2027-05-02"), groups[1]);
-  assert.equal(getDefaultAgeGroup("1946-01-01", "2027-01-01"), groups[1]);
-  assert.equal(getDefaultAgeGroup("1945-12-31", "2027-01-01"), groups[2]);
-  assert.equal(getDefaultAgeGroup("1960-02-29", "2027-03-01"), groups[0]);
-  assert.equal(getDefaultAgeGroup("1960-02-29", "2027-03-02"), groups[1]);
-  assert.equal(getDefaultAgeGroup("", "2027-01-01"), null);
-  assert.equal(getDefaultAgeGroup("1960-02-30", "2027-01-01"), null);
-  assert.equal(getDefaultAgeGroup("2027-01-02", "2027-01-01"), null);
+test("AOW table applies from the start of the month of the 67th birthday in 2026 and 2027", () => {
+  assert.equal(getDefaultAgeGroup("1959-05-25", "2026-04-30"), "JONGER_DAN_AOW");
+  assert.equal(getDefaultAgeGroup("1959-05-25", "2026-05-01"), "AOW_1946_EN_LATER");
+  assert.equal(getDefaultAgeGroup("1945-12-31", "2026-01-01"), "AOW_1945_EN_EERDER");
+  assert.equal(getDefaultAgeGroup("1960-05-25", "2027-05-01"), "AOW_1946_EN_LATER");
+  assert.equal(getDefaultAgeGroup("1960-05-25", "2028-05-01"), null);
+  assert.equal(getDefaultAgeGroup("1960-02-30", "2026-01-01"), null);
+  assert.equal(getDefaultAgeGroup("2027-01-01", "2026-01-01"), null);
 });
 
-for (const groep of groups) {
-  test(`belastingstaffels at every boundary: ${groep}`, () => {
-    const brackets = staffels[`BELASTING/${groep}`];
-    const incomes = new Set([0, 1, ...brackets.flatMap(({ tot }) =>
-      Number.isFinite(tot) ? [tot - 1, tot, tot + 1] : [])]);
-    for (const income of incomes) {
-      const result = calculate(income, { leeftijdsgroep: groep, loonheffingskorting: false });
-      const expected = brackets.reduce((sum, bracket) =>
-        sum + Math.max(0, Math.min(income - bracket.van, bracket.tot - bracket.van)) * bracket.percentage, 0);
-      close(result.loonbelastingJaar, expected);
-      close(result.loonheffingJaar, expected);
-      assert.equal(result.loonheffingMaand, Math.round(expected / 12));
-      assert.equal(result.algemeneHeffingskorting, 0);
-      assert.equal(result.arbeidskorting, 0);
-    }
-  });
+// https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2026/v01/pdf/wit_mnd_nl_std_20260101.pdf
+test("monthly withholding matches published white table values", () => {
+  const rows = [
+    // wage, younger without credit, younger with credit, applied employment credit
+    [1332, 476.17, 29.67, 186.92],
+    [1665, 595.17, 45.42, 290.17],
+    [1998, 714.25, 61.25, 393.42],
+    [2164.5, 773.75, 72.25, 441.92],
+    [2326.5, 831.67, 127, 445.08],
+    [2493, 891.17, 184.17, 448.33],
+    [3150, 1126.08, 448.25, null],
+  ];
+  for (const [wage, without, withCredit, employmentCredit] of rows) {
+    assert.equal(calculate(wage, { loonheffingskorting: false }).loonheffingMaand, without);
+    const result = calculate(wage);
+    assert.equal(result.loonheffingMaand, withCredit);
+    if (employmentCredit !== null) assert.equal(Math.round(result.arbeidskorting / 12 * 100) / 100, employmentCredit);
+  }
+});
 
-  test(`heffingskortingen at transition points: ${groep}`, () => {
-    const aow = groep !== groups[0];
-    const max = aow ? config.ahk_max_aow : config.ahk_max_jonger;
-    const pct = aow ? config.ahk_afbouw_pct_aow : config.ahk_afbouw_pct_jonger;
-    for (const income of [0, config.ahk_afbouw_start - 1, config.ahk_afbouw_start,
-      config.ahk_afbouw_start + 1, config.ahk_afbouw_eind - 1,
-      config.ahk_afbouw_eind, config.ahk_afbouw_eind + 1]) {
-      const result = calculate(income, { leeftijdsgroep: groep });
-      close(result.algemeneHeffingskorting, income >= config.ahk_afbouw_eind ? 0
-        : Math.max(0, max - Math.max(0, income - config.ahk_afbouw_start) * pct));
-    }
-    for (const income of [config.ouderenkorting_afbouw_start - 1, config.ouderenkorting_afbouw_start,
-      config.ouderenkorting_afbouw_start + 1, config.ouderenkorting_afbouw_eind - 1,
-      config.ouderenkorting_afbouw_eind, config.ouderenkorting_afbouw_eind + 1]) {
-      const result = calculate(income, { leeftijdsgroep: groep });
-      close(result.ouderenkorting, !aow || income >= config.ouderenkorting_afbouw_eind ? 0
-        : Math.max(0, config.ouderenkorting_max
-          - Math.max(0, income - config.ouderenkorting_afbouw_start) * config.ouderenkorting_afbouw_pct));
-    }
-    const brackets = staffels[`ARBEIDSKORTING/${groep}`];
-    for (const bracket of brackets) {
-      for (const income of [bracket.van, bracket.van + 1, ...(bracket.van ? [bracket.van - 1] : [])]) {
-        const applicable = brackets.find((item) => income >= item.van && income < item.tot);
-        const result = calculate(income, { leeftijdsgroep: groep });
-        close(result.arbeidskorting, Math.max(0, applicable.vasteWaarde
-          + (income - applicable.van) * applicable.percentage));
-        assert.equal(calculate(income, { leeftijdsgroep: groep, arbeidskortingVanToepassing: false }).arbeidskorting, 0);
+test("AOW credits are capped in the prescribed order", () => {
+  const options = { leeftijdsgroep: "AOW_1946_EN_LATER" };
+  const result = calculate(1998, options);
+  assert.equal(result.loonheffingMaand, 0);
+  assert.equal(result.loonbelastingJaar, 4279);
+  assert.equal(result.algemeneHeffingskorting, 1556);
+  assert.equal(result.ouderenkorting, 2067);
+  assert.equal(result.arbeidskorting, 656);
+  assert.equal(result.alleenstaandeOuderenkorting, 0);
+  const single = calculate(1998, { ...options, alleenstaandeOudere: true });
+  assert.equal(single.arbeidskorting, 656);
+  assert.equal(single.alleenstaandeOuderenkorting, 0);
+  assert.equal(calculate(4000.5, options).loonheffingMaand, 405.33);
+  assert.equal(calculate(4000.5, { leeftijdsgroep: "AOW_1945_EN_EERDER" }).loonheffingMaand, 368.58);
+  assert.equal(calculate(4000.5, { ...options, alleenstaandeOudere: true }).loonheffingMaand, 360.33);
+});
+
+test("employment credit and tax credits apply only when enabled", () => {
+  assert.equal(calculate(4000, { loonheffingskorting: false }).arbeidskorting, 0);
+  assert.equal(calculate(4000, { arbeidskortingVanToepassing: false }).arbeidskorting, 0);
+  assert.equal(calculate(4000, { alleenstaandeOudere: true }).alleenstaandeOuderenkorting, 0);
+  assert.ok(calculate(4000, { arbeidskortingVanToepassing: false }).loonheffingMaand > calculate(4000).loonheffingMaand);
+});
+
+test("monthly table wage steps and maximum are handled correctly", () => {
+  assert.equal(calculate(2164.5).jaarloon, 25974);
+  assert.equal(calculate(2168.99).jaarloon, 25974);
+  assert.equal(calculate(2169).jaarloon, 26028);
+  assert.equal(calculate(2168.99).loonheffingMaand, 72.25);
+  assert.equal(calculate(11092.5).loonheffingMaand, 4651.67);
+  assert.equal(calculate(11092.51).loonheffingMaand, 4651.67);
+  assert.equal(calculate(11192.51).loonheffingMaand, 4701.17);
+  assert.equal(calculate(11192.51, { leeftijdsgroep: "AOW_1945_EN_EERDER" }).loonheffingMaand, 4084.42);
+  assert.equal(calculate(11192.51, { leeftijdsgroep: "AOW_1945_EN_EERDER", alleenstaandeOudere: true }).loonheffingMaand, 4039.42);
+});
+
+test("employment credit has no unexplained jump near the 2026 transitions", () => {
+  for (const boundary of [11965, 25845, 45592, 132920]) {
+    const before = calculate(Math.floor(boundary / 54) * 4.5);
+    const after = calculate(Math.ceil(boundary / 54) * 4.5);
+    assert.ok(Math.abs(after.arbeidskorting - before.arbeidskorting) < 20);
+  }
+});
+
+test("2027 uses the 2026 calculations and reports the calculation year", () => {
+  for (const wage of [0, 1332, 3000, 4000.5, 11192.51]) {
+    for (const leeftijdsgroep of ["JONGER_DAN_AOW", "AOW_1946_EN_LATER", "AOW_1945_EN_EERDER"]) {
+      for (const loonheffingskorting of [false, true]) {
+        const options = { leeftijdsgroep, loonheffingskorting };
+        const result2026 = calculate(wage, options);
+        const result2027 = calculate(wage, { ...options, belastingjaar: 2027 });
+        assert.deepEqual(result2027, { ...result2026, belastingjaar: 2027 });
+        assert.equal(result2027.rekenjaar, 2026);
       }
     }
-  });
-}
-
-test("credits, annual result, rounding, and minimum are applied together", () => {
-  const result = calculate(60000, { leeftijdsgroep: groups[1], alleenstaandeOudere: true });
-  assert.equal(result.alleenstaandeOuderenkorting, config.alleenstaande_ouderenkorting);
-  close(result.loonheffingJaar, Math.max(0, result.loonbelastingJaar - result.algemeneHeffingskorting
-    - result.arbeidskorting - result.ouderenkorting - result.alleenstaandeOuderenkorting));
-  assert.equal(result.loonheffingMaand, Math.round(result.loonheffingJaar / 12));
-  assert.equal(calculate(1, { alleenstaandeOudere: true }).loonheffingJaar, 0);
-  assert.equal(calculate(60000).alleenstaandeOuderenkorting, 0);
-  assert.equal(calculate(60000, { loonheffingskorting: false, alleenstaandeOudere: true }).alleenstaandeOuderenkorting, 0);
+  }
 });
 
-test("invalid inputs and unavailable years fail explicitly", () => {
+test("unsupported years and invalid inputs fail explicitly", () => {
+  assert.throws(() => calculate(1000, { belastingjaar: 2028 }), /2028.*niet ingebouwd/);
   assert.throws(() => calculate(-1), /invoer/);
-  assert.throws(() => calculate(1, { belastingjaar: 2028 }), /Ontbrekende waarde/);
   assert.throws(() => calculate(1, { leeftijdsgroep: "onbekend" }), /invoer/);
   assert.throws(() => calculate(1, { loonheffingskorting: "ja" }), /invoer/);
-});
-
-test("parameters and staffels are validated", () => {
-  const changeParameter = (name, value) => parameters.map((row) =>
-    row.parameter === name ? { ...row, 2027: value } : row);
-  for (const value of ["", "abc", "-1", "1.1"]) {
-    assert.throws(() => getParameters(changeParameter("ahk_afbouw_pct_jonger", value), 2027));
-  }
-  assert.throws(() => getParameters(parameters.filter((row) => row.parameter !== "ahk_max_aow"), 2027));
-  const changeRow = (index, values) => rows.map((row, i) => i === index ? { ...row, ...values } : row);
-  assert.throws(() => getStaffels(changeRow(1, { volgorde: "1" }), 2027));
-  assert.throws(() => getStaffels(changeRow(1, { van: "1" }), 2027));
-  assert.throws(() => getStaffels(changeRow(0, { percentage: "abc" }), 2027));
-  assert.throws(() => getStaffels(changeRow(2, { tot: "100000" }), 2027));
-  assert.throws(() => getStaffels(changeRow(0, { tot: "" }), 2027));
-  assert.throws(() => getStaffels(rows, 2028));
-});
-
-test("a new year and extra tax brackets use only table data", () => {
-  const nextParams = parameters.map((row) => ({ ...row, 2028: row["2027"] }));
-  const nextRows = rows.map((row) => ({ ...row, 2028: row["2027"] }));
-  const first = nextRows.find((row) => row.regeling === "BELASTING" && row.groep === groups[0]);
-  const second = nextRows.find((row) => row.regeling === "BELASTING" && row.groep === groups[0] && row.volgorde === "2");
-  first.tot = "10000";
-  nextRows.push({ ...first, volgorde: "1.5", van: "10000", tot: second.van });
-  // Use integer ordering without changing the table's other age groups.
-  nextRows.filter((row) => row.regeling === "BELASTING" && row.groep === groups[0]).forEach((row) => {
-    row.volgorde = row.volgorde === "1.5" ? "2" : String(Number(row.volgorde) >= 2 ? Number(row.volgorde) + 1 : 1);
-  });
-  const result = calculateLoonheffing({ ...input, belastingjaar: 2028, loonVoorLoonheffing: 5000,
-    loonheffingskorting: false }, nextParams, nextRows);
-  close(result.loonbelastingJaar, 39337 * 0.3584 + (60000 - 39337) * 0.3802);
+  assert.throws(() => calculate(Number.MAX_VALUE), /te groot/);
 });

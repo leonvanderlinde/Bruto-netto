@@ -12,6 +12,7 @@ import {
 import { calculateLoonheffing, getDefaultAgeGroup, readManualAmount } from "./loonheffing.js";
 import { calculateReiskosten } from "./reiskosten.js";
 import { calculateOverigeToelagen } from "./overige-toelagen.js";
+import { getDefaultReferenceDate } from "./reference-date.js";
 
 const $ = (id) => document.getElementById(id);
 const amountInputs = {
@@ -369,7 +370,7 @@ function update() {
 function setDefaultReferenceDate() {
   const now = new Date();
   const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
-  $("peildatum").value = localToday;
+  $("peildatum").value = getDefaultReferenceDate(localToday);
 }
 
 $("voltijdssalaris").addEventListener("input", (event) => {

@@ -167,72 +167,6 @@ select:focus {
   border-radius: 4px;
 }
 
-.result-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-}
-
-.result-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 54px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.result-item:nth-child(odd) {
-  border-right: 1px solid var(--line);
-}
-
-.result-item span {
-  color: var(--muted);
-  font-size: 0.86rem;
-}
-
-.result-item strong {
-  white-space: nowrap;
-  font-size: 0.93rem;
-}
-
-.result-primary {
-  grid-column: 1 / -1;
-  padding: 14px 12px;
-  background: #f0f8f7;
-}
-
-.result-primary span,
-.result-primary strong {
-  color: var(--teal-dark);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.result-primary:nth-child(odd) {
-  border-right: 0;
-}
-
-.result-total {
-  grid-column: 1 / -1;
-  padding: 15px 12px;
-  color: #fff;
-  background: var(--teal);
-  border-radius: 0 0 7px 7px;
-}
-
-.result-total span,
-.result-total strong {
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.results-card > .field-help {
-  margin: 14px 0 0;
-}
-
 .status-message {
   margin: 12px 0 0;
   color: var(--muted);
@@ -247,7 +181,8 @@ select:focus {
   margin-bottom: 8px;
 }
 
-.breakdown-card summary {
+.breakdown-card summary,
+.breakdown-total {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -256,6 +191,9 @@ select:focus {
   color: var(--teal-dark);
   font-weight: 700;
   background: #f0f8f7;
+}
+
+.breakdown-card summary {
   cursor: pointer;
   list-style: none;
 }
@@ -274,16 +212,27 @@ select:focus {
   content: "−";
 }
 
-.breakdown-card summary span {
+.breakdown-card summary span,
+.breakdown-total span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.breakdown-card summary strong {
+.breakdown-card summary strong,
+.breakdown-total strong {
   flex-shrink: 0;
   margin-left: auto;
   white-space: nowrap;
   text-align: right;
+}
+
+.breakdown-total {
+  margin-bottom: 8px;
+}
+
+.payout-total {
+  color: #fff;
+  background: var(--teal);
 }
 
 .detail-content {
@@ -395,17 +344,7 @@ footer {
     margin-top: 32px;
   }
 
-  .form-grid,
-  .result-grid {
+  .form-grid {
     grid-template-columns: 1fr;
-  }
-
-  .result-item:nth-child(odd) {
-    border-right: 0;
-  }
-
-  .result-primary,
-  .result-total {
-    grid-column: auto;
   }
 }

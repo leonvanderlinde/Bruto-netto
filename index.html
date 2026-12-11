@@ -83,72 +83,17 @@
           </div>
         </section>
 
-        <section class="card results-card" aria-labelledby="results-title" aria-live="polite">
+        <section class="card breakdown-card" aria-labelledby="breakdown-title">
           <div class="section-heading">
             <div>
               <p class="eyebrow">Stap 2</p>
-              <h2 id="results-title">Bruto-netto overzicht</h2>
+              <h2 id="breakdown-title">Onderdelen aanpassen</h2>
             </div>
             <span class="section-number">02</span>
           </div>
           <p class="notice">De loonheffing is een indicatieve schatting voor het jaar van de peildatum. Lege velden voor verlof en vergoedingen tellen als € 0; de pensioenpremie wordt berekend op basis van je cao en pensioenkeuze.</p>
-          <div class="result-grid">
-            <div class="result-item result-primary">
-              <span>Bruto salaris per maand</span>
-              <strong id="result-bruto">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Seniorenverlof</span>
-              <strong id="result-seniorenverlof">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Ouderschapsverlof</span>
-              <strong id="result-ouderschapsverlof">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Onbetaald verlof</span>
-              <strong id="result-onbetaald-verlof">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Pensioenpremie</span>
-              <strong id="result-pensioenpremie">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Loonheffing</span>
-              <strong id="result-loonheffing">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Netto salaris per maand</span>
-              <strong id="result-netto">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Reiskosten</span>
-              <strong id="result-reiskosten">—</strong>
-            </div>
-            <div class="result-item">
-              <span>Overige toelagen</span>
-              <strong id="result-overige-toelagen">—</strong>
-            </div>
-            <div class="result-item result-total">
-              <span>Uit te betalen per maand</span>
-              <strong id="result-uit-te-betalen">—</strong>
-            </div>
-          </div>
-          <p class="field-help">De loonheffingsschatting gaat uit van 12 gelijke belastbare maandlonen en houdt geen rekening met vakantiegeld of andere persoonlijke aftrekposten.</p>
-          <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
-          <p id="tax-status" class="status-message" role="status">Loonheffingstabel wordt geladen…</p>
-        </section>
-
-        <section class="card breakdown-card" aria-labelledby="breakdown-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Stap 3</p>
-              <h2 id="breakdown-title">Onderdelen aanpassen</h2>
-            </div>
-            <span class="section-number">03</span>
-          </div>
           <details>
-            <summary><span>Werktijdfactor</span><strong id="summary-bruto">—</strong></summary>
+            <summary><span>Bruto salaris</span><strong id="summary-bruto">—</strong></summary>
             <div class="detail-content">
               <p>Het voltijdssalaris wordt opgezocht in de salaristabel. Pas het bedrag eventueel handmatig aan.</p>
               <label>Voltijds bruto maandsalaris (€)
@@ -225,6 +170,9 @@
               <label>Handmatige inhouding per maand (€) <input id="loonheffing" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch geschat"></label>
             </div>
           </details>
+          <div class="breakdown-total" aria-live="polite">
+            <span>Netto salaris per maand</span><strong id="result-netto">—</strong>
+          </div>
           <details>
             <summary><span>Reiskosten</span><strong id="summary-reiskosten">—</strong></summary>
             <div class="detail-content">
@@ -239,6 +187,12 @@
               <label>Toelage per maand (€) <input id="overige-toelagen" type="number" min="0" step="0.01" inputmode="decimal"></label>
             </div>
           </details>
+          <div class="breakdown-total payout-total" aria-live="polite">
+            <span>Uitbetalingsbedrag per maand</span><strong id="result-uit-te-betalen">—</strong>
+          </div>
+          <p class="field-help">De loonheffingsschatting gaat uit van 12 gelijke belastbare maandlonen en houdt geen rekening met vakantiegeld of andere persoonlijke aftrekposten.</p>
+          <p id="salary-status" class="status-message" role="status">Vul je cao, groep, schaal en trede in om het salaris op te zoeken.</p>
+          <p id="tax-status" class="status-message" role="status">Loonheffingstabel wordt geladen…</p>
         </section>
       </form>
     </main>

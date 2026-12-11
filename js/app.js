@@ -215,7 +215,6 @@ function getSalaryData() {
 
 function update() {
   const { amount: grossSalary, selectedSalary } = getSalaryData();
-  displayResult("result-bruto", grossSalary);
   displayResult("summary-bruto", grossSalary);
 
   const amounts = Object.fromEntries(
@@ -293,7 +292,6 @@ function update() {
     ? taxResult?.loonheffingMaand ?? null
     : readManualAmount($("loonheffing").value);
   for (const [id, amount] of Object.entries(amounts)) {
-    displayResult(`result-${id}`, amount);
     displayResult(`summary-${id}`, amount);
   }
 

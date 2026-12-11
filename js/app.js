@@ -288,7 +288,7 @@ function update() {
     }
   }
   $("tax-table-warning").textContent = taxWarning;
-  displayResult("tax-year-result", taxResult?.loonheffingJaar ?? null);
+  displayResult("tax-month-result", taxResult?.loonheffingMaand ?? null);
   amounts.loonheffing = $("loonheffing").value === ""
     ? taxResult?.loonheffingMaand ?? null
     : readManualAmount($("loonheffing").value);
@@ -385,7 +385,7 @@ $("deeltijdfactor").addEventListener("blur", (event) => {
     update();
   }
 });
-$("salary-form").addEventListener("input", (event) => {
+function handleFormInput(event) {
   if (event.target.id === "pensioenfonds") {
     event.target.dataset.edited = "true";
   }
@@ -401,6 +401,10 @@ $("salary-form").addEventListener("input", (event) => {
     updateSalaryOptions();
   }
   update();
+}
+$("salary-form").addEventListener("input", handleFormInput);
+$("salary-form").addEventListener("change", (event) => {
+  if (["geboortedatum", "peildatum"].includes(event.target.id)) handleFormInput(event);
 });
 setDefaultReferenceDate();
 $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);

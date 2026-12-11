@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseCsv } from "../js/csv.js";
-import { calculateLoonheffing, getParameters, getStaffels } from "../js/loonheffing.js";
+import { calculateLoonheffing, getDefaultAgeGroup, getParameters, getStaffels } from "../js/loonheffing.js";
 
 const parameters = parseCsv(readFileSync(new URL("../data/loonheffing.csv", import.meta.url), "utf8"));
 const rows = parseCsv(readFileSync(new URL("../data/loonheffing_staffels.csv", import.meta.url), "utf8"));
@@ -17,6 +17,19 @@ const calculate = (jaarloon, options = {}) => calculateLoonheffing({
   ...input, loonVoorLoonheffing: jaarloon / 12, ...options,
 }, parameters, rows);
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-7, `${actual} != ${expected}`);
+
+test("age group follows reference date and birth year", () => {
+  assert.equal(getDefaultAgeGroup("1960-05-01", "2027-04-30"), groups[0]);
+  assert.equal(getDefaultAgeGroup("1960-05-01", "2027-05-01"), groups[0]);
+  assert.equal(getDefaultAgeGroup("1960-05-01", "2027-05-02"), groups[1]);
+  assert.equal(getDefaultAgeGroup("1946-01-01", "2027-01-01"), groups[1]);
+  assert.equal(getDefaultAgeGroup("1945-12-31", "2027-01-01"), groups[2]);
+  assert.equal(getDefaultAgeGroup("1960-02-29", "2027-03-01"), groups[0]);
+  assert.equal(getDefaultAgeGroup("1960-02-29", "2027-03-02"), groups[1]);
+  assert.equal(getDefaultAgeGroup("", "2027-01-01"), null);
+  assert.equal(getDefaultAgeGroup("1960-02-30", "2027-01-01"), null);
+  assert.equal(getDefaultAgeGroup("2027-01-02", "2027-01-01"), null);
+});
 
 for (const groep of groups) {
   test(`belastingstaffels at every boundary: ${groep}`, () => {

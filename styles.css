@@ -243,41 +243,53 @@ select:focus {
   padding-bottom: 12px;
 }
 
-details {
-  border-top: 1px solid var(--line);
+.breakdown-card details {
+  margin-bottom: 8px;
 }
 
-summary {
-  position: relative;
-  padding: 17px 30px 17px 0;
-  color: var(--ink);
-  font-weight: 600;
+.breakdown-card summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 14px 12px;
+  color: var(--teal-dark);
+  font-weight: 700;
+  background: #f0f8f7;
   cursor: pointer;
   list-style: none;
 }
 
-summary::-webkit-details-marker {
+.breakdown-card summary::-webkit-details-marker {
   display: none;
 }
 
-summary::after {
-  position: absolute;
-  top: 17px;
-  right: 3px;
-  color: var(--teal);
+.breakdown-card summary::before {
   content: "+";
   font-size: 1.2rem;
   line-height: 1;
 }
 
-details[open] summary::after {
+.breakdown-card details[open] summary::before {
   content: "−";
+}
+
+.breakdown-card summary span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.breakdown-card summary strong {
+  flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .detail-content {
   display: grid;
   gap: 12px;
-  padding: 0 0 20px;
+  padding: 16px 0 20px;
 }
 
 .detail-content p {

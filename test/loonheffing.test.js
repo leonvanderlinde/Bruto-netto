@@ -19,6 +19,7 @@ const calculate = (jaarloon, options = {}) => calculateLoonheffing({
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-7, `${actual} != ${expected}`);
 
 test("age group follows reference date and birth year", () => {
+  assert.equal(getDefaultAgeGroup("2001-01-01", "2027-01-01"), groups[0]);
   assert.equal(getDefaultAgeGroup("1960-05-01", "2027-04-30"), groups[0]);
   assert.equal(getDefaultAgeGroup("1960-05-01", "2027-05-01"), groups[0]);
   assert.equal(getDefaultAgeGroup("1960-05-01", "2027-05-02"), groups[1]);

@@ -262,7 +262,10 @@ function update() {
   ].join(" ");
   let taxResult = null;
   let taxError = "";
-  if (taxYear && taxYear !== 2026) {
+  $("tax-year-warning").textContent = taxYear === 2027
+    ? "Let op: de loonheffing voor 2027 is een voorlopige schatting met de cijfers en rekenvoorschriften van 2026."
+    : "";
+  if (taxYear && taxYear !== 2026 && taxYear !== 2027) {
     taxError = `De officiële rekenvoorschriften voor ${taxYear} zijn nog niet ingebouwd. Vul de loonheffing handmatig in.`;
   } else if (taxYear && $("leeftijdsgroep").value && taxableWage !== null) {
     try {
@@ -319,6 +322,8 @@ function update() {
     taxStatus.textContent = "De pensioenpremie is niet beschikbaar; vul de werknemerspremie handmatig in.";
   } else if (invalidLeave) {
     taxStatus.textContent = "Controleer de inhoudingen voor verlof.";
+  } else if (taxYear === 2027) {
+    taxStatus.textContent = "Voorlopige loonheffing voor 2027, berekend met de cijfers en rekenvoorschriften van 2026.";
   } else {
     taxStatus.textContent = `Geschatte loonheffing op basis van de tabellen voor ${taxYear}.`;
   }

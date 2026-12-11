@@ -73,7 +73,7 @@ export function calculateLoonheffing(input) {
       || typeof arbeidskortingVanToepassing !== "boolean" || typeof alleenstaandeOudere !== "boolean") {
     throw new Error("Ongeldige invoer voor loonheffing.");
   }
-  if (belastingjaar !== 2026) {
+  if (belastingjaar !== 2026 && belastingjaar !== 2027) {
     throw new Error(`De officiële rekenvoorschriften voor ${belastingjaar} zijn nog niet ingebouwd.`);
   }
 
@@ -106,7 +106,7 @@ export function calculateLoonheffing(input) {
     loonbelastingJaar = round((round(tableTax / 12, 2) + excess) * 12, 5);
   }
   return {
-    belastingjaar, loonVoorLoonheffing: monthWage, jaarloon: yearWage, loonbelastingJaar,
+    belastingjaar, rekenjaar: 2026, loonVoorLoonheffing: monthWage, jaarloon: yearWage, loonbelastingJaar,
     algemeneHeffingskorting, arbeidskorting, ouderenkorting, alleenstaandeOuderenkorting,
     loonheffingJaar: yearWage <= maxTableWage ? remaining : round(loonheffingMaand * 12, 5),
     loonheffingMaand,

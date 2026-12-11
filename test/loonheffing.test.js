@@ -86,8 +86,22 @@ test("employment credit has no unexplained jump near the 2026 transitions", () =
   }
 });
 
+test("2027 uses the 2026 calculations and reports the calculation year", () => {
+  for (const wage of [0, 1332, 3000, 4000.5, 11192.51]) {
+    for (const leeftijdsgroep of ["JONGER_DAN_AOW", "AOW_1946_EN_LATER", "AOW_1945_EN_EERDER"]) {
+      for (const loonheffingskorting of [false, true]) {
+        const options = { leeftijdsgroep, loonheffingskorting };
+        const result2026 = calculate(wage, options);
+        const result2027 = calculate(wage, { ...options, belastingjaar: 2027 });
+        assert.deepEqual(result2027, { ...result2026, belastingjaar: 2027 });
+        assert.equal(result2027.rekenjaar, 2026);
+      }
+    }
+  }
+});
+
 test("unsupported years and invalid inputs fail explicitly", () => {
-  assert.throws(() => calculate(1000, { belastingjaar: 2027 }), /2027.*niet ingebouwd/);
+  assert.throws(() => calculate(1000, { belastingjaar: 2028 }), /2028.*niet ingebouwd/);
   assert.throws(() => calculate(-1), /invoer/);
   assert.throws(() => calculate(1, { leeftijdsgroep: "onbekend" }), /invoer/);
   assert.throws(() => calculate(1, { loonheffingskorting: "ja" }), /invoer/);

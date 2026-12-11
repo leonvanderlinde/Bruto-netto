@@ -11,6 +11,7 @@ import {
   getOctoberPaymentType,
 } from "../js/pensioenpremie.js";
 import { readManualAmount } from "../js/loonheffing.js";
+import { getDefaultReferenceDate } from "../js/reference-date.js";
 import { readFileSync } from "node:fs";
 
 const premiumRows = parseCsv(readFileSync(new URL("../data/CAO en premietabel.csv", import.meta.url), "utf8"));
@@ -86,6 +87,12 @@ test("gross salary applies the part-time factor and rounds to cents", () => {
   assert.equal(parseMonthFactor("1/0"), null);
   assert.equal(parseMonthFactor("31/21"), null);
   assert.equal(parseMonthFactor("ongeldig"), null);
+});
+
+test("default reference date is the first available date before 2027", () => {
+  assert.equal(getDefaultReferenceDate("2026-12-11"), "2027-01-01");
+  assert.equal(getDefaultReferenceDate("2027-01-01"), "2027-01-01");
+  assert.equal(getDefaultReferenceDate("2028-04-15"), "2028-04-15");
 });
 
 test("manual component amounts allow explicit zero but leave empty values unset", () => {

@@ -314,21 +314,69 @@ test("all four published CAOs have calculable employee and employer premiums", (
   }
 });
 
-test("Kinderopvang displays pensionable income but does not estimate unknown 2027 premiums", () => {
+const pfzwInput = {
+  rows: premiumRows,
+  cao: "Kinderopvang",
+  functiecategorie: "alle",
+  schaal: "1",
+  trede: "1",
+  salaryRows: [],
+  grossSalary: 2250,
+  fullTimeSalary: 3000,
+  workFactor: 0.75,
+  pensionFund: "PFZW",
+};
+
+test("PFZW uses the provided example and includes allowances for automatic income", () => {
+  const example = calculatePensioenpremie({ ...pfzwInput, manualPensionableIncome: 2250 });
+  assert.equal(example.employeeTotal, 150.91);
+  assert.equal(example.employerTotal, 152.08);
+  assert.equal(example.employer[1].amount, 0);
+
+  const automatic = calculatePensioenpremie(pfzwInput);
+  assert.equal(automatic.vacationAllowance, 180);
+  assert.equal(automatic.yearEndBonus, 180);
+  assert.equal(automatic.pensionableIncome, 2610);
+  assert.equal(automatic.employee[0].base, 1529.81);
+  assert.equal(automatic.employeeTotal, 197.35);
+});
+
+test("PFZW caps OP/NP before applying part-time and leaves WIA income uncapped", () => {
   const result = calculatePensioenpremie({
-    rows: premiumRows,
-    cao: "Kinderopvang",
-    functiecategorie: "alle",
-    schaal: "1",
-    trede: "1",
-    salaryRows: [],
-    grossSalary: 3000,
-    workFactor: 0.8,
-    pensionFund: "ABP",
+    ...pfzwInput, grossSalary: 20000, fullTimeSalary: 40000, workFactor: 0.5,
   });
-  assert.equal(result.pensionableIncome, 3480);
-  assert.equal(result.premiumsAvailable, false);
-  assert.equal(result.employeeTotal, null);
+  assert.equal(result.pensionableIncome, 5741.67);
+  assert.equal(result.capped, true);
+  assert.equal(result.employee[0].base, 5021.54);
+  assert.equal(result.employer[1].pensionableIncome, 23200);
+  assert.equal(result.employer[1].base, 19891.29);
+  assert.equal(result.employer[1].amount, 630.55);
+  assert.equal(result.employee[1].amount, 0);
+
+  const partial = calculatePensioenpremie({
+    ...pfzwInput, grossSalary: 10000, workFactor: 0.5, monthFactor: 0.5,
+  });
+  assert.equal(partial.pensionableIncome, 2870.83);
+  assert.equal(partial.employer[1].pensionableIncome, 11600);
+  assert.equal(partial.employer[1].franchise, 1654.35);
+});
+
+test("PFZW respects zero bases, manual income, fund selection and rounded work factor", () => {
+  const low = calculatePensioenpremie({ ...pfzwInput, manualPensionableIncome: 100 });
+  assert.equal(low.employeeTotal, 0);
+  assert.equal(low.employerTotal, 0);
+  const manual = calculatePensioenpremie({ ...pfzwInput, manualPensionableIncome: 20000 });
+  assert.equal(manual.pensionableIncome, 20000);
+  assert.equal(manual.employee[0].pensionableIncome, 20000);
+  assert.equal(manual.employer[1].pensionableIncome, 20000);
+  assert.equal(calculatePensioenpremie({ ...pfzwInput, pensionFund: "geen" }).employeeTotal, 0);
+  assert.equal(calculatePensioenpremie({ ...pfzwInput, pensionFund: "ABP" }).premiumsAvailable, false);
+  assert.deepEqual(
+    calculatePensioenpremie({ ...pfzwInput, workFactor: 0.75001 }),
+    calculatePensioenpremie(pfzwInput),
+  );
+  const withoutSalary = calculatePensioenpremie({ ...pfzwInput, grossSalary: null, manualPensionableIncome: 2250 });
+  assert.equal(withoutSalary.employeeTotal, 150.91);
 });
 
 test("pension table prefers a function-group rate and falls back to the CAO-wide rate", () => {
@@ -374,6 +422,8 @@ test("October payment uses scale and final-step rules", () => {
 test("default pension fund changes at the stated age thresholds", () => {
   assert.equal(getDefaultPensionFund("1960-05-01", "2027-04-30"), "ABP");
   assert.equal(getDefaultPensionFund("1960-05-01", "2027-05-01"), "geen");
+  assert.equal(getDefaultPensionFund("1960-05-01", "2027-04-30", "Kinderopvang"), "PFZW");
+  assert.equal(getDefaultPensionFund("1960-05-01", "2027-05-01", "Kinderopvang"), "geen");
   assert.equal(getDefaultPensionFund("1961-01-01", "2028-03-31"), "ABP");
   assert.equal(getDefaultPensionFund("1961-01-01", "2028-04-01"), "geen");
 });

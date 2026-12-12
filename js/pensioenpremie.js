@@ -1,3 +1,5 @@
+import { roundWorkFactor } from "./werktijdfactor.js";
+
 const PENSION_COMPONENTS = [
   {
     key: "savings",
@@ -25,6 +27,23 @@ const PENSION_COMPONENTS = [
     employeeRate: "Risicopremie arbeidsongeschiktheidspensioen werknemersdeel",
     employerRate: "Risicopremie arbeidsongeschiktheidspensioen werkgeversdeel",
     franchise: "Franchise arbeidsongeschiktheidsverzekering per maand",
+  },
+];
+
+const PFZW_COMPONENTS = [
+  {
+    key: "opnp",
+    label: "Ouderdoms- en nabestaandenpensioen",
+    employeeRate: "OP/NP werknemersdeel",
+    employerRate: "OP/NP werkgeversdeel",
+    franchise: "Franchise OP/NP per jaar",
+  },
+  {
+    key: "wia",
+    label: "WIA-excedent",
+    employeeRate: "WIA-excedent werknemersdeel",
+    employerRate: "WIA-excedent werkgeversdeel",
+    franchise: "Franchise WIA-excedent per jaar",
   },
 ];
 
@@ -109,7 +128,7 @@ export function getOctoberPaymentType(salaryRows, selection) {
   return "Basis";
 }
 
-export function getDefaultPensionFund(birthDate, referenceDate) {
+export function getDefaultPensionFund(birthDate, referenceDate, cao) {
   if (!birthDate || !referenceDate) return "geen";
   const birth = new Date(`${birthDate}T00:00:00`);
   const reference = new Date(`${referenceDate}T00:00:00`);
@@ -120,7 +139,7 @@ export function getDefaultPensionFund(birthDate, referenceDate) {
   const cutoff = new Date(birth);
   cutoff.setFullYear(cutoff.getFullYear() + 67);
   if (!before2028) cutoff.setMonth(cutoff.getMonth() + 3);
-  return reference < cutoff ? "ABP" : "geen";
+  return reference < cutoff ? (cao === "Kinderopvang" ? "PFZW" : "ABP") : "geen";
 }
 
 function createPremiumLines(rows, cao, functiecategorie, pensionableIncome, franchise, disabilityFranchise) {
@@ -157,8 +176,26 @@ function createPremiumLines(rows, cao, functiecategorie, pensionableIncome, fran
   return { employee, employer };
 }
 
-function getZeroPremiums() {
-  return PENSION_COMPONENTS.map((component) => ({
+function createPfzwPremiumLines(rows, cao, functiecategorie, pensionableIncome, uncappedIncome, factor) {
+  const employee = [];
+  const employer = [];
+  for (const component of PFZW_COMPONENTS) {
+    const income = component.key === "wia" ? uncappedIncome : pensionableIncome;
+    const franchise = roundCurrency(readTableAmount(
+      getTableValue(rows, cao, "Pensioenpremie", component.franchise, functiecategorie),
+    ) / 12 * factor);
+    const base = roundCurrency(Math.max(0, income - franchise));
+    for (const [lines, rateName] of [[employee, component.employeeRate], [employer, component.employerRate]]) {
+      const rate = getPercentage(rows, cao, rateName, functiecategorie);
+      lines.push({ key: component.key, label: component.label, rate, base,
+        pensionableIncome: income, franchise, amount: roundCurrency(base * rate) });
+    }
+  }
+  return { employee, employer };
+}
+
+function getZeroPremiums(cao) {
+  return (cao === "Kinderopvang" ? PFZW_COMPONENTS : PENSION_COMPONENTS).map((component) => ({
     key: component.key,
     label: component.label,
     rate: 0,
@@ -183,12 +220,13 @@ export function calculatePensioenpremie({
   pensionFund,
   manualPensionableIncome = null,
 }) {
+  if (cao === "Kinderopvang") workFactor = roundWorkFactor(workFactor);
   if (manualPensionableIncome !== null
       && (!Number.isFinite(manualPensionableIncome) || manualPensionableIncome < 0)) {
     throw new RangeError("Ongeldig afwijkend pensioengevend maandinkomen.");
   }
-  if (pensionFund !== "ABP" && !rows?.length) {
-    const zeroPremiums = getZeroPremiums();
+  if (pensionFund === "geen" && !rows?.length) {
+    const zeroPremiums = getZeroPremiums(cao);
     return {
       pensionableIncome: null,
       employee: zeroPremiums,
@@ -204,8 +242,8 @@ export function calculatePensioenpremie({
     && Number.isFinite(monthFactor) && monthFactor >= 0 && monthFactor <= 1;
   const hasSalary = grossSalary !== null && Number.isFinite(grossSalary) && validFactors;
   const validIncome = validFactors && (hasSalary || manualPensionableIncome !== null);
-  if (!validIncome && pensionFund !== "ABP") {
-    const zeroPremiums = getZeroPremiums();
+  if (!validIncome && pensionFund === "geen") {
+    const zeroPremiums = getZeroPremiums(cao);
     return {
       pensionableIncome: null,
       employee: zeroPremiums,
@@ -218,9 +256,11 @@ export function calculatePensioenpremie({
   }
   if (!validIncome) return null;
 
-  const maximum = readTableAmount(
-    getTableValue(rows, cao, "Pensioenpremie", "Aftoppinsgrens per maand", functiecategorie),
-  );
+  const isKinderopvang = cao === "Kinderopvang";
+  const maximum = isKinderopvang
+    ? readTableAmount(getTableValue(rows, cao, "Pensioenpremie", "Aftoppingsgrens OP/NP per jaar", functiecategorie))
+      / 12 * workFactor * monthFactor
+    : readTableAmount(getTableValue(rows, cao, "Pensioenpremie", "Aftoppinsgrens per maand", functiecategorie));
   let incomeDetails = {};
   if (hasSalary) {
     const allowancePercent = readTableAmount(
@@ -253,7 +293,7 @@ export function calculatePensioenpremie({
       calculatedPensionableIncome: roundCurrency(Math.min(uncappedIncome, maximum)),
       uncappedIncome: roundCurrency(uncappedIncome),
       capped: uncappedIncome > maximum,
-      maximum,
+      maximum: roundCurrency(maximum),
       fullTimeSalary: Number.isFinite(fullTimeSalary) ? fullTimeSalary : grossSalary,
       grossSalary: roundCurrency(grossSalary),
       vacationAllowance: roundCurrency(vacationAllowance),
@@ -280,8 +320,8 @@ export function calculatePensioenpremie({
     manualIncomeUsed: manualPensionableIncome !== null,
   };
 
-  if (pensionFund !== "ABP") {
-    const zeroPremiums = getZeroPremiums();
+  if (pensionFund === "geen") {
+    const zeroPremiums = getZeroPremiums(cao);
     return {
       ...incomeDetails,
       employee: zeroPremiums,
@@ -293,7 +333,8 @@ export function calculatePensioenpremie({
     };
   }
 
-  if (!PREMIUM_CAOS.has(cao)) {
+  if ((isKinderopvang && pensionFund !== "PFZW")
+      || (!isKinderopvang && (pensionFund !== "ABP" || !PREMIUM_CAOS.has(cao)))) {
     return {
       ...incomeDetails,
       employee: [],
@@ -302,6 +343,22 @@ export function calculatePensioenpremie({
       employerTotal: null,
       noInsurance: false,
       premiumsAvailable: false,
+    };
+  }
+
+  if (isKinderopvang) {
+    const uncappedIncome = manualPensionableIncome === null ? incomeDetails.uncappedIncome : pensionableIncome;
+    const { employee, employer } = createPfzwPremiumLines(
+      rows, cao, functiecategorie, pensionableIncome, uncappedIncome, workFactor * monthFactor,
+    );
+    return {
+      ...incomeDetails,
+      employee,
+      employer,
+      employeeTotal: roundCurrency(employee.reduce((sum, item) => sum + item.amount, 0)),
+      employerTotal: roundCurrency(employer.reduce((sum, item) => sum + item.amount, 0)),
+      noInsurance: false,
+      premiumsAvailable: true,
     };
   }
 

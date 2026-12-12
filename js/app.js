@@ -1,6 +1,6 @@
 import { parseCsv } from "./csv.js";
 import { findSalary } from "./salaris.js";
-import { calculateGrossSalary, parseMonthFactor } from "./werktijdfactor.js";
+import { calculateGrossSalary, parseMonthFactor, roundWorkFactor } from "./werktijdfactor.js";
 import { calculateSeniorenverlof } from "./seniorenverlof.js";
 import { calculateOuderschapsverlof } from "./ouderschapsverlof.js";
 import { calculateOnbetaaldVerlof } from "./onbetaald-verlof.js";
@@ -74,7 +74,6 @@ function renderPension(pension, invalidPensionableIncome) {
   const pensionSelect = $("pensioenfonds");
   const cao = $("cao").value;
   const isKinderopvang = cao === "Kinderopvang";
-  pensionSelect.disabled = isKinderopvang;
 
   const manualPremium = $("pensioenpremie-handmatig").value;
   if (invalidPensionableIncome) {
@@ -93,17 +92,16 @@ function renderPension(pension, invalidPensionableIncome) {
     status.textContent = "Premietabel wordt geladen…";
   } else {
     const messages = [];
-    if (isKinderopvang) {
-      messages.push("De premieberekening voor Kinderopvang is voor 2027 nog niet bekend.");
-    } else if (pension && !pension.premiumsAvailable) {
+    if (pension && !pension.premiumsAvailable) {
       messages.push("De pensioenpremies voor deze cao zijn niet beschikbaar.");
     } else if (pension) {
       messages.push("Premies berekend met de cao- en premietabel voor 2027.");
+      if (isKinderopvang) messages.push("De PFZW-franchises en premieverdeling kunnen voorlopige waarden bevatten; controleer de premietabel.");
     } else {
       messages.push("Vul je cao, schaal en trede in om de pensioenpremie te berekenen.");
     }
     if (pension?.capped) {
-      messages.push(`Het automatisch berekende maandinkomen is gemaximeerd op ${formatEuro(pension.maximum)}.`);
+      messages.push(`Het automatisch berekende maandinkomen${isKinderopvang ? " voor OP/NP" : ""} is gemaximeerd op ${formatEuro(pension.maximum)}.`);
     }
     status.textContent = messages.join(" ");
   }
@@ -145,7 +143,7 @@ function renderPension(pension, invalidPensionableIncome) {
         );
       }
       if (pension.capped) {
-        addPensionRow(income, `Totaal vóór maximering (${formatEuro(pension.maximum)} maximum)`, formatEuro(pension.uncappedIncome));
+        addPensionRow(income, `Totaal vóór maximering (${formatEuro(pension.maximum)} maximum${isKinderopvang ? " voor OP/NP" : ""})`, formatEuro(pension.uncappedIncome));
       }
       if (pension.manualIncomeUsed) {
         addPensionRow(income, "Automatisch berekend maandinkomen", formatEuro(pension.calculatedPensionableIncome));
@@ -244,7 +242,7 @@ function getSalaryData() {
 
   const amount = salaryInput.value === "" ? null : calculateGrossSalary(
     salaryInput.value,
-    $("deeltijdfactor").value,
+    $("cao").value === "Kinderopvang" ? roundWorkFactor($("deeltijdfactor").value) : $("deeltijdfactor").value,
     $("maandfactor").value,
   );
   return { amount, selectedSalary };
@@ -440,9 +438,15 @@ function handleFormInput(event) {
   if (event.target.id === "pensioenfonds") {
     event.target.dataset.edited = "true";
   }
-  if (["geboortedatum", "peildatum"].includes(event.target.id)
+  if (["geboortedatum", "peildatum", "cao"].includes(event.target.id)
     && !$("pensioenfonds").dataset.edited) {
-    $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
+    $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value, $("cao").value);
+  } else if (event.target.id === "cao" && $("pensioenfonds").value !== "geen") {
+    $("pensioenfonds").value = $("cao").value === "Kinderopvang" ? "PFZW" : "ABP";
+  }
+  if (event.target.id === "cao") {
+    $("pensioenfonds").querySelector('[value="ABP"]').disabled = $("cao").value === "Kinderopvang";
+    $("pensioenfonds").querySelector('[value="PFZW"]').disabled = $("cao").value !== "Kinderopvang";
   }
   if (["geboortedatum", "peildatum"].includes(event.target.id)) {
     delete $("leeftijdsgroep").dataset.edited;
@@ -457,10 +461,11 @@ function handleFormInput(event) {
 }
 $("salary-form").addEventListener("input", handleFormInput);
 $("salary-form").addEventListener("change", (event) => {
-  if (["geboortedatum", "peildatum"].includes(event.target.id)) handleFormInput(event);
+  if (["geboortedatum", "peildatum", "cao"].includes(event.target.id)) handleFormInput(event);
 });
 setDefaultReferenceDate();
-$("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
+$("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value, $("cao").value);
+$("pensioenfonds").querySelector('[value="PFZW"]').disabled = true;
 $("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value, taxRows)
   ?? "";
 update();

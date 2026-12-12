@@ -9,6 +9,12 @@ export function parseMonthFactor(value) {
   return Number.isFinite(factor) && factor >= 0 && factor <= 1 ? factor : null;
 }
 
+export function roundWorkFactor(value) {
+  const factor = Number(String(value).replace(",", "."));
+  return String(value).trim() !== "" && Number.isFinite(factor) && factor >= 0
+    ? Math.round((factor + Number.EPSILON) * 10000) / 10000 : NaN;
+}
+
 export function calculateGrossSalary(fullTimeSalary, workFactor, monthFactor = 1) {
   if (fullTimeSalary === "" || String(workFactor).trim() === "") return null;
   const salary = Number(fullTimeSalary);

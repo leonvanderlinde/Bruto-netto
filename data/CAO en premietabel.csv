@@ -18,57 +18,53 @@ Primair Onderwijs;alle;Oktoberuikering;Basis; € 25,21
 Voortgezet Onderwijs;alle;Oktoberuikering;Basis; € 25,21
 Primair Onderwijs;alle;Oktoberuikering;Hoog; € 136,67
 Voortgezet Onderwijs;alle;Oktoberuikering;Hoog; € 136,67
-Kinderopvang;alle;Pensioenpremie;Franchise per maand;
+Kinderopvang;alle;Pensioenpremie;Franchise OP/NP per jaar; € 17.283
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Franchise per maand; € 1.654,17
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Franchise per maand; € 1.654,17
 Primair Onderwijs;alle;Pensioenpremie;Franchise per maand; € 1.654,17
 Voortgezet Onderwijs;alle;Pensioenpremie;Franchise per maand; € 1.654,17
-Kinderopvang;alle;Pensioenpremie;Franchise arbeidsongeschiktheidsverzekering per maand;
+Kinderopvang;alle;Pensioenpremie;Franchise WIA-excedent per jaar; € 79.409
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Franchise arbeidsongeschiktheidsverzekering per maand; € 2.570,83
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Franchise arbeidsongeschiktheidsverzekering per maand; € 2.570,83
 Primair Onderwijs;alle;Pensioenpremie;Franchise arbeidsongeschiktheidsverzekering per maand; € 2.570,83
 Voortgezet Onderwijs;alle;Pensioenpremie;Franchise arbeidsongeschiktheidsverzekering per maand; € 2.570,83
-Kinderopvang;alle;Pensioenpremie;Aftoppinsgrens per maand; € 11.483,33
+Kinderopvang;alle;Pensioenpremie;Aftoppingsgrens OP/NP per jaar; € 137.800
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Aftoppinsgrens per maand; € 11.483,33
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Aftoppinsgrens per maand; € 11.483,33
 Primair Onderwijs;alle;Pensioenpremie;Aftoppinsgrens per maand; € 11.483,33
 Voortgezet Onderwijs;alle;Pensioenpremie;Aftoppinsgrens per maand; € 11.483,33
-Kinderopvang;alle;Pensioenpremie;;
+Kinderopvang;alle;Pensioenpremie;OP/NP werknemersdeel;12,9%
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Spaarpremie werknemersdeel;7,32%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Spaarpremie werknemersdeel;7,32%
 Primair Onderwijs;alle;Pensioenpremie;Spaarpremie werknemersdeel;7,32%
 Voortgezet Onderwijs;alle;Pensioenpremie;Spaarpremie werknemersdeel;7,32%
-Kinderopvang;alle;Pensioenpremie;;
+Kinderopvang;alle;Pensioenpremie;OP/NP werkgeversdeel;13,0%
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Spaarpremie werkgeversdeel;17,08%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Spaarpremie werkgeversdeel;17,08%
 Primair Onderwijs;alle;Pensioenpremie;Spaarpremie werkgeversdeel;17,08%
 Voortgezet Onderwijs;alle;Pensioenpremie;Spaarpremie werkgeversdeel;17,08%
-Kinderopvang;alle;Pensioenpremie;;
+Kinderopvang;alle;Pensioenpremie;WIA-excedent werknemersdeel;0%
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werknemersdeel;0,38%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werknemersdeel;0,38%
 Primair Onderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werknemersdeel;0,38%
 Voortgezet Onderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werknemersdeel;0,38%
-Kinderopvang;alle;Pensioenpremie;;
+Kinderopvang;alle;Pensioenpremie;WIA-excedent werkgeversdeel;3,17%
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werkgeversdeel;0,89%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werkgeversdeel;0,89%
 Primair Onderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werkgeversdeel;0,89%
 Voortgezet Onderwijs;alle;Pensioenpremie;Risicopremie overlijdensuitkering werkgeversdeel;0,89%
-Kinderopvang;alle;Pensioenpremie;;
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werknemersdeel;0,25%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werknemersdeel;0,25%
 Primair Onderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werknemersdeel;0,25%
 Voortgezet Onderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werknemersdeel;0,25%
-Kinderopvang;alle;Pensioenpremie;;
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werkgeversdeel;0,58%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werkgeversdeel;0,58%
 Primair Onderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werkgeversdeel;0,58%
 Voortgezet Onderwijs;alle;Pensioenpremie;Risicopremie nabestaandenpensioen werkgeversdeel;0,58%
-Kinderopvang;alle;Pensioenpremie;;
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werknemersdeel;0,42%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werknemersdeel;0,33%
 Primair Onderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werknemersdeel;0,48%
 Voortgezet Onderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werknemersdeel;0,42%
-Kinderopvang;alle;Pensioenpremie;;
 Middelbaar Beroepsonderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werkgeversdeel;0,98%
 Hoger Beroepsonderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werkgeversdeel;0,77%
 Primair Onderwijs;alle;Pensioenpremie;Risicopremie arbeidsongeschiktheidspensioen werkgeversdeel;1,12%

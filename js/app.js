@@ -69,7 +69,7 @@ function addPensionRow(container, label, amount) {
   container.append(row);
 }
 
-function renderPension(pension) {
+function renderPension(pension, invalidPensionableIncome) {
   const status = $("pension-status");
   const pensionSelect = $("pensioenfonds");
   const cao = $("cao").value;
@@ -77,7 +77,9 @@ function renderPension(pension) {
   pensionSelect.disabled = isKinderopvang;
 
   const manualPremium = $("pensioenpremie-handmatig").value;
-  if (manualPremium !== "") {
+  if (invalidPensionableIncome) {
+    status.textContent = "Vul een geldig afwijkend maandinkomen in van minimaal € 0,00 en maximaal twee decimalen.";
+  } else if (manualPremium !== "") {
     status.textContent = readManualAmount(manualPremium) === null
       ? "Ongeldige handmatige werknemerspremie."
       : "De handmatig ingevulde werknemerspremie wordt gebruikt voor loonheffing en netto salaris.";
@@ -101,7 +103,7 @@ function renderPension(pension) {
       messages.push("Vul je cao, schaal en trede in om de pensioenpremie te berekenen.");
     }
     if (pension?.capped) {
-      messages.push(`Het pensioengevend maandinkomen is gemaximeerd op ${formatEuro(pension.maximum)}.`);
+      messages.push(`Het automatisch berekende maandinkomen is gemaximeerd op ${formatEuro(pension.maximum)}.`);
     }
     status.textContent = messages.join(" ");
   }
@@ -122,27 +124,35 @@ function renderPension(pension) {
   if (pension.pensionableIncome === null) {
     $("pensionable-income-total").textContent = "—";
   } else {
-    addPensionRow(
-      income,
-      `Brutosalaris (voltijd ${formatEuro(pension.fullTimeSalary)} × deeltijdfactor ${formatFactor(pension.workFactor)} × maandfactor ${formatFactor(pension.monthFactor)})`,
-      formatEuro(pension.grossSalary),
-    );
-    const holidayLabel = `Vakantie-uitkering (max. ${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.vacationRate)}; minimum naar rato ${formatEuro(pension.vacationMinimum)})`;
-    addPensionRow(income, holidayLabel, formatEuro(pension.vacationAllowance));
-    addPensionRow(
-      income,
-      `Eindejaarsuitkering (${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.yearEndRate)})`,
-      formatEuro(pension.yearEndBonus),
-    );
-    if (pension.octoberType) {
+    if (pension.grossSalary !== undefined) {
       addPensionRow(
         income,
-        `Oktoberuitkering (${formatEuro(pension.octoberBase)} ${pension.octoberType} × ${formatFactor(pension.workFactor)} × ${formatFactor(pension.monthFactor)})`,
-        formatEuro(pension.octoberPayment),
+        `Brutosalaris (voltijd ${formatEuro(pension.fullTimeSalary)} × deeltijdfactor ${formatFactor(pension.workFactor)} × maandfactor ${formatFactor(pension.monthFactor)})`,
+        formatEuro(pension.grossSalary),
       );
+      const holidayLabel = `Vakantie-uitkering (max. ${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.vacationRate)}; minimum naar rato ${formatEuro(pension.vacationMinimum)})`;
+      addPensionRow(income, holidayLabel, formatEuro(pension.vacationAllowance));
+      addPensionRow(
+        income,
+        `Eindejaarsuitkering (${formatEuro(pension.grossSalary)} × ${new Intl.NumberFormat("nl-NL", { style: "percent" }).format(pension.yearEndRate)})`,
+        formatEuro(pension.yearEndBonus),
+      );
+      if (pension.octoberType) {
+        addPensionRow(
+          income,
+          `Oktoberuitkering (${formatEuro(pension.octoberBase)} ${pension.octoberType} × ${formatFactor(pension.workFactor)}${pension.monthFactor === 1 ? "" : ` × ${formatFactor(pension.monthFactor)}`})`,
+          formatEuro(pension.octoberPayment),
+        );
+      }
+      if (pension.capped) {
+        addPensionRow(income, `Totaal vóór maximering (${formatEuro(pension.maximum)} maximum)`, formatEuro(pension.uncappedIncome));
+      }
+      if (pension.manualIncomeUsed) {
+        addPensionRow(income, "Automatisch berekend maandinkomen", formatEuro(pension.calculatedPensionableIncome));
+      }
     }
-    if (pension.capped) {
-      addPensionRow(income, `Totaal vóór maximering (${formatEuro(pension.maximum)} maximum)`, formatEuro(pension.uncappedIncome));
+    if (pension.manualIncomeUsed) {
+      addPensionRow(income, "Afwijkend maandinkomen voor de premieberekening", formatEuro(pension.pensionableIncome));
     }
     $("pensionable-income-total").textContent = formatEuro(pension.pensionableIncome);
   }
@@ -158,8 +168,8 @@ function renderPension(pension) {
       addPensionRow(container, item.label, calculation);
     }
   }
-  $("employee-premium-total").textContent = formatEuro(pension.employeeTotal);
-  $("employer-premium-total").textContent = formatEuro(pension.employerTotal);
+  displayResult("employee-premium-total", pension.employeeTotal);
+  displayResult("employer-premium-total", pension.employerTotal);
 }
 
 function renderReserves(pension) {
@@ -171,7 +181,7 @@ function renderReserves(pension) {
     : formatEuro(pension.yearEndBonus);
   $("reserve-oktober").textContent = pension?.octoberType
     ? formatEuro(pension.octoberPayment)
-    : pension ? formatEuro(0) : "—";
+    : pension?.grossSalary !== undefined ? formatEuro(0) : "—";
 }
 
 function setOptions(id, placeholder, options) {
@@ -250,7 +260,12 @@ function update() {
   );
   let pension = null;
   const noPensionInsurance = $("pensioenfonds").value === "geen";
-  if ($("cao").value && taxYear === 2027
+  const manualIncomeInput = $("pensioeninkomen-handmatig");
+  const manualPensionableIncome = manualIncomeInput.value === ""
+    ? null : readManualAmount(manualIncomeInput.value);
+  const invalidPensionableIncome = !manualIncomeInput.validity.valid
+    || (manualIncomeInput.value !== "" && manualPensionableIncome === null);
+  if (!invalidPensionableIncome && $("cao").value && taxYear === 2027
       && ((premiumLoaded && !premiumLoadError) || noPensionInsurance)) {
     pension = calculatePensioenpremie({
       rows: premiumRows,
@@ -261,15 +276,17 @@ function update() {
       salaryRows,
       grossSalary,
       fullTimeSalary: Number($("voltijdssalaris").value),
-      workFactor: Number($("deeltijdfactor").value.replace(",", ".")),
+      workFactor: $("deeltijdfactor").value.trim() === ""
+        ? NaN : Number($("deeltijdfactor").value.replace(",", ".")),
       monthFactor: parseMonthFactor($("maandfactor").value),
       pensionFund: $("pensioenfonds").value,
+      manualPensionableIncome,
     });
   }
   const manualPension = $("pensioenpremie-handmatig").value;
   amounts.pensioenpremie = manualPension !== "" ? readManualAmount(manualPension)
     : noPensionInsurance ? 0 : pension?.employeeTotal ?? null;
-  renderPension(pension);
+  renderPension(pension, invalidPensionableIncome);
   renderReserves(pension);
   const pensionUnavailable = amounts.pensioenpremie === null;
   const leaveIds = ["seniorenverlof", "ouderschapsverlof", "onbetaald-verlof"];

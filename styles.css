@@ -329,6 +329,18 @@ select:focus {
   font-size: 1rem;
 }
 
+.pension-income-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pension-income-heading label {
+  flex: 0 1 240px;
+}
+
 .pension-content > section > strong {
   color: var(--teal-dark);
   font-size: 1.15rem;
@@ -396,5 +408,15 @@ footer {
 
   .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pension-row {
+    display: grid;
+    gap: 4px;
+  }
+
+  .pension-row strong {
+    overflow-wrap: anywhere;
+    text-align: left;
   }
 }

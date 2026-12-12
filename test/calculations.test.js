@@ -138,14 +138,14 @@ test("pension calculation prorates salary, allowance minimum, and franchises onc
   });
 
   assert.equal(pension.vacationAllowance, 102.38);
-  assert.equal(pension.yearEndBonus, 80);
+  assert.equal(pension.yearEndBonus, 83.3);
   assert.equal(pension.octoberType, "Hoog");
   assert.equal(pension.octoberPayment, 68.34);
-  assert.equal(pension.pensionableIncome, 1250.72);
+  assert.equal(pension.pensionableIncome, 1254.02);
   assert.equal(pension.employee[0].franchise, 827.09);
-  assert.equal(pension.employee[0].amount, 31.01);
+  assert.equal(pension.employee[0].amount, 31.25);
   assert.equal(pension.employee[3].amount, 0);
-  assert.equal(pension.employeeTotal, 35.75);
+  assert.equal(pension.employeeTotal, 36.01);
 });
 
 test("pension calculation applies the partial-month factor to allowances and franchises", () => {
@@ -163,10 +163,39 @@ test("pension calculation applies the partial-month factor to allowances and fra
   });
 
   assert.equal(pension.vacationAllowance, 51.19);
-  assert.equal(pension.yearEndBonus, 40);
+  assert.equal(pension.yearEndBonus, 41.65);
   assert.equal(pension.octoberPayment, 34.17);
-  assert.equal(pension.pensionableIncome, 625.36);
+  assert.equal(pension.pensionableIncome, 627.01);
   assert.equal(pension.employee[0].franchise, 413.54);
+});
+
+test("education CAOs calculate the year-end bonus at 8.33 percent", () => {
+  for (const cao of [
+    "Middelbaar Beroepsonderwijs",
+    "Hoger Beroepsonderwijs",
+    "Primair Onderwijs",
+    "Voortgezet Onderwijs",
+  ]) {
+    const pension = calculatePensioenpremie({
+      rows: premiumRows,
+      cao,
+      functiecategorie: "alle",
+      schaal: "5",
+      trede: "1",
+      salaryRows: [],
+      grossSalary: 1000,
+      workFactor: 1,
+      pensionFund: "geen",
+    });
+
+    assert.equal(pension.yearEndRate, 0.0833, cao);
+    assert.equal(pension.yearEndBonus, 83.3, cao);
+  }
+  assert.equal(
+    premiumRows.find((row) => row.cao === "Kinderopvang"
+      && row.Onderdeel === "Eindejaarsuitkering")["1-1-2027"],
+    "8%",
+  );
 });
 
 test("pension calculation caps pensionable income and makes all premiums zero without insurance", () => {

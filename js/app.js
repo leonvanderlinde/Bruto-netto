@@ -54,8 +54,8 @@ function formatFactor(factor) {
   }).format(factor);
 }
 
-function displayResult(id, amount) {
-  $(id).textContent = amount === null ? "—" : formatEuro(amount);
+function displayResult(id, amount, deduction = false) {
+  $(id).textContent = amount === null ? "—" : `${deduction && amount > 0 ? "− " : ""}${formatEuro(amount)}`;
 }
 
 function addPensionRow(container, label, amount) {
@@ -320,8 +320,9 @@ function update() {
   amounts.loonheffing = $("loonheffing").value === ""
     ? taxResult?.loonheffingMaand ?? null
     : readManualAmount($("loonheffing").value);
+  const deductionIds = [...leaveIds, "pensioenpremie", "loonheffing"];
   for (const [id, amount] of Object.entries(amounts)) {
-    displayResult(`summary-${id}`, amount);
+    displayResult(`summary-${id}`, amount, deductionIds.includes(id));
   }
 
   const deductions = [

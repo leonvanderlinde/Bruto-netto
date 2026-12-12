@@ -60,7 +60,7 @@
               Peildatum
               <input id="peildatum" name="peildatum" type="date">
             </label>
-            <label>
+            <label class="salary-scale-field">
               Salarisschaal
               <select id="schaal" name="schaal" disabled>
                 <option value="">Kies eerst een groep</option>
@@ -101,28 +101,28 @@
             </div>
           </details>
           <details>
-            <summary><span>Seniorenverlof</span><strong id="summary-seniorenverlof">—</strong></summary>
+            <summary><span>Seniorenverlof</span><strong id="summary-seniorenverlof" class="deduction">—</strong></summary>
             <div class="detail-content">
               <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
               <label>Inhouding per maand (€) <input id="seniorenverlof" type="number" min="0" step="0.01" inputmode="decimal"></label>
             </div>
           </details>
           <details>
-            <summary><span>Ouderschapsverlof</span><strong id="summary-ouderschapsverlof">—</strong></summary>
+            <summary><span>Ouderschapsverlof</span><strong id="summary-ouderschapsverlof" class="deduction">—</strong></summary>
             <div class="detail-content">
               <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
               <label>Inhouding per maand (€) <input id="ouderschapsverlof" type="number" min="0" step="0.01" inputmode="decimal"></label>
             </div>
           </details>
           <details>
-            <summary><span>Onbetaald verlof</span><strong id="summary-onbetaald-verlof">—</strong></summary>
+            <summary><span>Onbetaald verlof</span><strong id="summary-onbetaald-verlof" class="deduction">—</strong></summary>
             <div class="detail-content">
               <p>Rekenregels volgen. Je kunt voorlopig zelf een maandelijkse inhouding invullen.</p>
               <label>Inhouding per maand (€) <input id="onbetaald-verlof" type="number" min="0" step="0.01" inputmode="decimal"></label>
             </div>
           </details>
           <details>
-            <summary><span>Pensioenpremie</span><strong id="summary-pensioenpremie">—</strong></summary>
+            <summary><span>Pensioenpremie</span><strong id="summary-pensioenpremie" class="deduction">—</strong></summary>
             <div class="detail-content pension-content">
               <label for="pensioenfonds">Pensioenfonds</label>
               <select id="pensioenfonds" name="pensioenfonds">
@@ -150,7 +150,7 @@
             </div>
           </details>
           <details>
-            <summary><span>Loonheffing</span><strong id="summary-loonheffing">—</strong></summary>
+            <summary><span>Loonheffing</span><strong id="summary-loonheffing" class="deduction">—</strong></summary>
             <div class="detail-content">
               <p>Het belastbaar maandloon is het bruto maandloon min de werknemerspensioenpremie en verlofinhoudingen. De leeftijdsgroep wordt voor 2026 en 2027 automatisch gekozen per maand van het bereiken van de AOW-leeftijd; pas deze zo nodig zelf aan.</p>
               <p>De automatische berekening geldt voor regulier maandloon van inwoners van Nederland met volledige belasting- en premieplicht. Bijzondere beloningen en andere bijzondere situaties zijn niet inbegrepen.</p>

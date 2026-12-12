@@ -116,6 +116,10 @@ h2 {
   gap: 18px 20px;
 }
 
+.salary-scale-field {
+  grid-column-start: 1;
+}
+
 label {
   display: grid;
   gap: 7px;
@@ -225,9 +229,14 @@ select:focus {
 .breakdown-card summary strong,
 .breakdown-total strong {
   flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
   margin-left: auto;
   white-space: nowrap;
   text-align: right;
+}
+
+.breakdown-card summary strong.deduction {
+  color: #a32d2d;
 }
 
 .breakdown-total {

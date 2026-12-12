@@ -28,6 +28,8 @@ De berekening is een indicatie voor regulier maandloon, niet voor bijzondere bel
 
 `data/CAO en premietabel.csv` bevat de cao-toeslagen en ABP-premies vanaf 1 januari 2027. Voor PO en VO wordt de hoge oktoberuitkering gebruikt voor schalen 1 t/m 8 en voor schalen 9 t/m 18 of L/A/D-schalen op de laatste trede; anders geldt de basisuitkering. Het pensioengevend maandinkomen bestaat uit het deeltijdssalaris, vakantie- en eindejaarsuitkering en waar van toepassing de oktoberuitkering. Vakantie-uitkering is minimaal het cao-minimumbedrag naar rato van de deeltijdfactor. De franchise wordt eveneens naar rato toegepast; het maandinkomen wordt gemaximeerd op de cao-grens. Kinderopvang heeft nog geen premietarieven voor 2027, dus daarvoor wordt alleen het pensioengevend inkomen getoond.
 
+Een afwijkend pensioengevend maandinkomen vervangt het automatisch berekende maandinkomen voor de werknemers- en werkgeverspremie. Dit is het definitieve maandbedrag: het wordt niet nogmaals naar rato berekend of gemaximeerd. De franchise blijft wel naar rato gelden. Een handmatig ingevulde werknemerspremie blijft voorrang houden bij de berekening van loonheffing en netto salaris.
+
 De huidige salaristabel bevat alleen bedragen vanaf 1 januari 2027. Voor een eerdere peildatum is geen tabelbedrag beschikbaar; vul dan zelf een voltijds maandsalaris in of voeg oudere gegevens toe. De schatting gaat uit van 12 gelijke belastbare maandlonen en houdt geen rekening met vakantiegeld, bonussen of persoonlijke aftrekposten. Lege bedragen voor verlof en vergoedingen tellen als € 0. Dit is een indicatie en geen officiële salarisberekening.
 
 ## Tests

@@ -181,7 +181,12 @@ export function calculatePensioenpremie({
   workFactor,
   monthFactor = 1,
   pensionFund,
+  manualPensionableIncome = null,
 }) {
+  if (manualPensionableIncome !== null
+      && (!Number.isFinite(manualPensionableIncome) || manualPensionableIncome < 0)) {
+    throw new RangeError("Ongeldig afwijkend pensioengevend maandinkomen.");
+  }
   if (pensionFund !== "ABP" && !rows?.length) {
     const zeroPremiums = getZeroPremiums();
     return {
@@ -195,8 +200,10 @@ export function calculatePensioenpremie({
     };
   }
 
-  const validIncome = grossSalary !== null && Number.isFinite(grossSalary) && Number.isFinite(workFactor)
-    && Number.isFinite(monthFactor);
+  const validFactors = Number.isFinite(workFactor) && workFactor >= 0
+    && Number.isFinite(monthFactor) && monthFactor >= 0 && monthFactor <= 1;
+  const hasSalary = grossSalary !== null && Number.isFinite(grossSalary) && validFactors;
+  const validIncome = validFactors && (hasSalary || manualPensionableIncome !== null);
   if (!validIncome && pensionFund !== "ABP") {
     const zeroPremiums = getZeroPremiums();
     return {
@@ -211,56 +218,66 @@ export function calculatePensioenpremie({
   }
   if (!validIncome) return null;
 
-  const allowancePercent = readTableAmount(
-    getTableValue(rows, cao, "Vakantieuitkering", "Percentage", functiecategorie),
-    { percentage: true },
-  );
-  const allowanceMinimum = readTableAmount(
-    getTableValue(rows, cao, "Vakantieuitkering", "Minimumbedrag", functiecategorie),
-  ) * workFactor * monthFactor;
-  const roundedAllowanceMinimum = roundCurrency(allowanceMinimum);
-  const vacationAllowance = roundCurrency(Math.max(grossSalary * allowancePercent, roundedAllowanceMinimum));
-  const yearEndBonus = roundCurrency(grossSalary * readTableAmount(
-    getTableValue(rows, cao, "Eindejaarsuitkering", "Percentage", functiecategorie),
-    { percentage: true },
-  ));
-
-  let octoberPayment = 0;
-  let octoberBase = 0;
-  let octoberType = null;
-  if (cao === "Primair Onderwijs" || cao === "Voortgezet Onderwijs") {
-    octoberType = getOctoberPaymentType(salaryRows, { cao, functiecategorie, schaal, trede });
-    octoberBase = readTableAmount(
-      getTableValue(rows, cao, "Oktoberuikering", octoberType, functiecategorie),
-    );
-    octoberPayment = roundCurrency(octoberBase * workFactor * monthFactor);
-  }
-
-  const uncappedIncome = grossSalary + vacationAllowance + yearEndBonus + octoberPayment;
   const maximum = readTableAmount(
     getTableValue(rows, cao, "Pensioenpremie", "Aftoppinsgrens per maand", functiecategorie),
   );
-  const pensionableIncome = roundCurrency(Math.min(uncappedIncome, maximum));
-  const incomeDetails = {
-    pensionableIncome,
-    uncappedIncome: roundCurrency(uncappedIncome),
-    capped: uncappedIncome > maximum,
-    maximum,
-    fullTimeSalary: Number.isFinite(fullTimeSalary) ? fullTimeSalary : grossSalary,
-    grossSalary: roundCurrency(grossSalary),
-    vacationAllowance: roundCurrency(vacationAllowance),
-    vacationRate: allowancePercent,
-    vacationMinimum: roundedAllowanceMinimum,
-    yearEndBonus: roundCurrency(yearEndBonus),
-    yearEndRate: readTableAmount(
+  let incomeDetails = {};
+  if (hasSalary) {
+    const allowancePercent = readTableAmount(
+      getTableValue(rows, cao, "Vakantieuitkering", "Percentage", functiecategorie),
+      { percentage: true },
+    );
+    const allowanceMinimum = readTableAmount(
+      getTableValue(rows, cao, "Vakantieuitkering", "Minimumbedrag", functiecategorie),
+    ) * workFactor * monthFactor;
+    const roundedAllowanceMinimum = roundCurrency(allowanceMinimum);
+    const vacationAllowance = roundCurrency(Math.max(grossSalary * allowancePercent, roundedAllowanceMinimum));
+    const yearEndBonus = roundCurrency(grossSalary * readTableAmount(
       getTableValue(rows, cao, "Eindejaarsuitkering", "Percentage", functiecategorie),
       { percentage: true },
-    ),
-    octoberPayment: roundCurrency(octoberPayment),
-    octoberBase,
-    octoberType,
-    workFactor,
-    monthFactor,
+    ));
+
+    let octoberPayment = 0;
+    let octoberBase = 0;
+    let octoberType = null;
+    if (cao === "Primair Onderwijs" || cao === "Voortgezet Onderwijs") {
+      octoberType = getOctoberPaymentType(salaryRows, { cao, functiecategorie, schaal, trede });
+      octoberBase = readTableAmount(
+        getTableValue(rows, cao, "Oktoberuikering", octoberType, functiecategorie),
+      );
+      octoberPayment = roundCurrency(octoberBase * workFactor * monthFactor);
+    }
+
+    const uncappedIncome = grossSalary + vacationAllowance + yearEndBonus + octoberPayment;
+    incomeDetails = {
+      calculatedPensionableIncome: roundCurrency(Math.min(uncappedIncome, maximum)),
+      uncappedIncome: roundCurrency(uncappedIncome),
+      capped: uncappedIncome > maximum,
+      maximum,
+      fullTimeSalary: Number.isFinite(fullTimeSalary) ? fullTimeSalary : grossSalary,
+      grossSalary: roundCurrency(grossSalary),
+      vacationAllowance: roundCurrency(vacationAllowance),
+      vacationRate: allowancePercent,
+      vacationMinimum: roundedAllowanceMinimum,
+      yearEndBonus: roundCurrency(yearEndBonus),
+      yearEndRate: readTableAmount(
+        getTableValue(rows, cao, "Eindejaarsuitkering", "Percentage", functiecategorie),
+        { percentage: true },
+      ),
+      octoberPayment: roundCurrency(octoberPayment),
+      octoberBase,
+      octoberType,
+      workFactor,
+      monthFactor,
+    };
+  }
+  const pensionableIncome = manualPensionableIncome === null
+    ? incomeDetails.calculatedPensionableIncome
+    : roundCurrency(manualPensionableIncome);
+  incomeDetails = {
+    ...incomeDetails,
+    pensionableIncome,
+    manualIncomeUsed: manualPensionableIncome !== null,
   };
 
   if (pensionFund !== "ABP") {
@@ -316,7 +333,9 @@ export function calculatePensioenpremie({
 
 export function formatPensionCalculation(item) {
   const baseDescription = item.franchise > 0
-    ? `max(${formatCurrency(item.pensionableIncome)} − ${formatCurrency(item.franchise)}, € 0,00)`
+    ? item.pensionableIncome < item.franchise
+      ? `${formatCurrency(item.base)} (minimum; inkomen lager dan franchise)`
+      : `(${formatCurrency(item.pensionableIncome)} − ${formatCurrency(item.franchise)})`
     : formatCurrency(item.base);
   return `${baseDescription} × ${formatPercentage(item.rate)} = ${formatCurrency(item.amount)}`;
 }

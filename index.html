@@ -133,7 +133,13 @@
               <label>Handmatige werknemerspremie per maand (€) <input id="pensioenpremie-handmatig" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch berekend"></label>
               <p id="pension-status" class="status-message" role="status">Premietabel wordt geladen…</p>
               <section aria-labelledby="pensionable-income-title">
-                <h3 id="pensionable-income-title">Pensioengevend maandinkomen</h3>
+                <div class="pension-income-heading">
+                  <h3 id="pensionable-income-title">Pensioengevend maandinkomen</h3>
+                  <label>Afwijkend maandinkomen (€)
+                    <input id="pensioeninkomen-handmatig" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatisch berekend" aria-describedby="pension-income-help">
+                  </label>
+                </div>
+                <p id="pension-income-help" class="field-help">Een afwijkend bedrag wordt volledig gebruikt voor de premie, zonder automatische maximering. Laat leeg voor de automatische berekening.</p>
                 <strong id="pensionable-income-total">—</strong>
                 <div id="pensionable-income-breakdown" class="pension-breakdown"></div>
               </section>

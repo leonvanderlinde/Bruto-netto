@@ -7,6 +7,7 @@ import { calculateGrossSalary, parseMonthFactor } from "../js/werktijdfactor.js"
 import { calculateSeniorenverlof } from "../js/seniorenverlof.js";
 import {
   calculatePensioenpremie,
+  formatPensionCalculation,
   getDefaultPensionFund,
   getOctoberPaymentType,
 } from "../js/pensioenpremie.js";
@@ -167,6 +168,60 @@ test("pension calculation applies the partial-month factor to allowances and fra
   assert.equal(pension.octoberPayment, 34.17);
   assert.equal(pension.pensionableIncome, 627.01);
   assert.equal(pension.employee[0].franchise, 413.54);
+});
+
+test("manual pensionable income determines both premiums without changing the salary allowances", () => {
+  const input = {
+    rows: premiumRows,
+    cao: "Primair Onderwijs",
+    functiecategorie: "Leraren",
+    schaal: "5",
+    trede: "1",
+    salaryRows: [],
+    grossSalary: 1000,
+    workFactor: 0.5,
+    monthFactor: 0.5,
+    pensionFund: "ABP",
+  };
+  const automatic = calculatePensioenpremie(input);
+  const manual = calculatePensioenpremie({ ...input, manualPensionableIncome: 3000 });
+  assert.equal(manual.pensionableIncome, 3000);
+  assert.equal(manual.calculatedPensionableIncome, automatic.pensionableIncome);
+  assert.equal(manual.octoberPayment, automatic.octoberPayment);
+  assert.equal(manual.employee[0].franchise, 413.54);
+  assert.equal(manual.employee[0].base, 2586.46);
+  assert.equal(manual.employer[0].base, 2586.46);
+  assert.notEqual(manual.employeeTotal, automatic.employeeTotal);
+  assert.notEqual(manual.employerTotal, automatic.employerTotal);
+  assert.equal(calculatePensioenpremie({ ...input, manualPensionableIncome: 20000 }).pensionableIncome, 20000);
+  assert.equal(calculatePensioenpremie({ ...input, pensionFund: "geen", manualPensionableIncome: 3000 }).employeeTotal, 0);
+
+  const withoutSalary = calculatePensioenpremie({ ...input, grossSalary: null, manualPensionableIncome: 3000 });
+  assert.equal(withoutSalary.pensionableIncome, 3000);
+  assert.equal(withoutSalary.employeeTotal, manual.employeeTotal);
+  assert.equal(withoutSalary.vacationAllowance, undefined);
+  assert.equal(calculatePensioenpremie({ ...input, manualPensionableIncome: 3000, monthFactor: null }), null);
+  assert.throws(() => calculatePensioenpremie({ ...input, manualPensionableIncome: -1 }), /Ongeldig afwijkend/);
+  assert.throws(() => calculatePensioenpremie({ ...input, manualPensionableIncome: NaN }), /Ongeldig afwijkend/);
+});
+
+test("premium calculation displays the zero minimum only when it applies", () => {
+  const input = {
+    rows: premiumRows,
+    cao: "Primair Onderwijs",
+    functiecategorie: "Leraren",
+    schaal: "5",
+    trede: "1",
+    salaryRows: [],
+    grossSalary: 1000,
+    workFactor: 0.5,
+    pensionFund: "ABP",
+  };
+  const zero = calculatePensioenpremie({ ...input, manualPensionableIncome: 0 });
+  assert.equal(zero.employeeTotal, 0);
+  assert.match(formatPensionCalculation(zero.employee[0]), /minimum; inkomen lager dan franchise/);
+  const positive = calculatePensioenpremie({ ...input, manualPensionableIncome: 3000 });
+  assert.doesNotMatch(formatPensionCalculation(positive.employee[0]), /max\(|minimum/);
 });
 
 test("education CAOs calculate the year-end bonus at 8.33 percent", () => {

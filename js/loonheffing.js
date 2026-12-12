@@ -1,20 +1,63 @@
 const AGE_GROUPS = ["JONGER_DAN_AOW", "AOW_1946_EN_LATER", "AOW_1945_EN_EERDER"];
 
-// Rekenvoorschriften loonadministratie 2026, versie 2, tabellen 1a en 2 t/m 6.
-const TAX_2026 = {
-  maxTableWage: 133110,
-  wageStep: 54,
-  tax: {
-    JONGER_DAN_AOW: [[0, 0.3575, 0], [38883, 0.3756, 13900], [78426, 0.495, 28752]],
-    AOW_1946_EN_LATER: [[0, 0.1785, 0], [38883, 0.3756, 6940], [78426, 0.495, 21792]],
-    AOW_1945_EN_EERDER: [[0, 0.1785, 0], [41123, 0.3756, 7340], [78426, 0.495, 21351]],
-  },
-  credits: {
-    JONGER_DAN_AOW: { ahk: 3115, ahkRate: 0.06398, rates: [0.08324, 0.31009, 0.01950, 0.06510], caps: [996, 5300, 5685] },
-    AOW_1946_EN_LATER: { ahk: 1556, ahkRate: 0.03195, rates: [0.04156, 0.15483, 0.00974, 0.03250], caps: [498, 2647, 2840] },
-    AOW_1945_EN_EERDER: { ahk: 1556, ahkRate: 0.03195, rates: [0.04156, 0.15483, 0.00974, 0.03250], caps: [498, 2647, 2840] },
-  },
-};
+const TAX_GROUPS = { JONGER_DAN_AOW: "jonger", AOW_1946_EN_LATER: "aow_later", AOW_1945_EN_EERDER: "aow_eerder" };
+const PARAMETERS = [
+  "aow_leeftijd", "aow_geboortejaar_grens", "tabelloon_max", "tabelloon_stap", "tarief_boven_tabelloon",
+  ...Object.values(TAX_GROUPS).flatMap((group) =>
+    [1, 2, 3].flatMap((n) => ["grens", "tarief", "vast"].map((kind) => `belasting_${group}_${kind}_${n}`))),
+  "ahk_afbouw_start", "ahk_afbouw_eind", "ahk_max_jonger", "ahk_tarief_jonger", "ahk_max_aow", "ahk_tarief_aow",
+  "ouderenkorting_max", "ouderenkorting_afbouw_start", "ouderenkorting_afbouw_eind",
+  "ouderenkorting_afbouw_tarief", "alleenstaande_ouderenkorting",
+  "arbeidskorting_grens_2", "arbeidskorting_grens_3", "arbeidskorting_afbouw_start", "arbeidskorting_afbouw_eind",
+  ...["jonger", "aow"].flatMap((group) => [
+    ...[1, 2, 3].map((n) => `arbeidskorting_${group}_tarief_${n}`),
+    `arbeidskorting_${group}_afbouw_tarief`,
+    ...[1, 2, 3].map((n) => `arbeidskorting_${group}_max_${n}`),
+  ]),
+];
+
+export function getLoonheffingParameters(rows, year) {
+  if (year !== 2026 && year !== 2027) {
+    throw new Error(`De officiële rekenvoorschriften voor ${year} zijn nog niet ingebouwd.`);
+  }
+  if (!Array.isArray(rows) || !rows.length || rows.some((row) => !(String(year) in row))) {
+    throw new Error("De loonheffingstabel of jaarkolom ontbreekt.");
+  }
+  const byName = new Map();
+  for (const row of rows) {
+    if (byName.has(row.parameter)) throw new Error(`Dubbele parameter in loonheffing.csv: ${row.parameter}.`);
+    byName.set(row.parameter, row);
+  }
+  const rekenjaar = year === 2027 && rows.every((row) => row["2027"] === "") ? 2026 : year;
+  const values = {};
+  for (const name of PARAMETERS) {
+    const raw = byName.get(name)?.[rekenjaar];
+    if (typeof raw !== "string" || !/^\d+(?:\.\d+)?$/.test(raw) || !Number.isFinite(Number(raw))) {
+      throw new Error(`Ongeldige of ontbrekende parameter ${name} voor ${rekenjaar} in loonheffing.csv.`);
+    }
+    values[name] = Number(raw);
+  }
+  if (!Number.isInteger(values.aow_leeftijd) || values.aow_leeftijd <= 0
+      || !Number.isInteger(values.aow_geboortejaar_grens) || values.tabelloon_stap <= 0
+      || values.tabelloon_max <= 0) {
+    throw new Error(`Ongeldige grenzen voor ${rekenjaar} in loonheffing.csv.`);
+  }
+  for (const group of Object.values(TAX_GROUPS)) {
+    if (values[`belasting_${group}_grens_1`] !== 0
+        || values[`belasting_${group}_grens_2`] <= values[`belasting_${group}_grens_1`]
+        || values[`belasting_${group}_grens_3`] <= values[`belasting_${group}_grens_2`]) {
+      throw new Error(`Ongeldige belastingschijven voor ${rekenjaar} in loonheffing.csv.`);
+    }
+  }
+  if (values.ahk_afbouw_eind <= values.ahk_afbouw_start
+      || values.ouderenkorting_afbouw_eind <= values.ouderenkorting_afbouw_start
+      || values.arbeidskorting_grens_3 <= values.arbeidskorting_grens_2
+      || values.arbeidskorting_afbouw_start <= values.arbeidskorting_grens_3
+      || values.arbeidskorting_afbouw_eind <= values.arbeidskorting_afbouw_start) {
+    throw new Error(`Ongeldige kortingsgrenzen voor ${rekenjaar} in loonheffing.csv.`);
+  }
+  return { values, rekenjaar };
+}
 
 const round = (value, decimals) => {
   const factor = 10 ** decimals;
@@ -25,7 +68,7 @@ const floor = (value, decimals = 0) => {
   return Math.floor((value + Number.EPSILON * Math.abs(value)) * factor) / factor;
 };
 
-export function getDefaultAgeGroup(birthDate, referenceDate) {
+export function getDefaultAgeGroup(birthDate, referenceDate, rows) {
   const parseDate = (value) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
     const date = new Date(`${value}T00:00:00Z`);
@@ -35,10 +78,15 @@ export function getDefaultAgeGroup(birthDate, referenceDate) {
   const reference = parseDate(referenceDate);
   if (!birth || !reference || birth > reference) return null;
   const referenceYear = reference.getUTCFullYear();
-  if (referenceYear !== 2026 && referenceYear !== 2027) return null;
-  const aowMonth = (birth.getUTCFullYear() + 67) * 12 + birth.getUTCMonth();
+  let values;
+  try {
+    ({ values } = getLoonheffingParameters(rows, referenceYear));
+  } catch {
+    return null;
+  }
+  const aowMonth = (birth.getUTCFullYear() + values.aow_leeftijd) * 12 + birth.getUTCMonth();
   if (referenceYear * 12 + reference.getUTCMonth() < aowMonth) return "JONGER_DAN_AOW";
-  return birth.getUTCFullYear() <= 1945 ? "AOW_1945_EN_EERDER" : "AOW_1946_EN_LATER";
+  return birth.getUTCFullYear() <= values.aow_geboortejaar_grens ? "AOW_1945_EN_EERDER" : "AOW_1946_EN_LATER";
 }
 
 function calculateTax(yearWage, brackets) {
@@ -46,49 +94,54 @@ function calculateTax(yearWage, brackets) {
   return floor((yearWage - start) * rate + cumulative);
 }
 
-function calculateCredits(yearWage, group, applyEmploymentCredit, singleElderly) {
-  const config = TAX_2026.credits[group];
-  const ahk = yearWage >= 78426 ? 0
-    : Math.ceil(round(Math.max(0, config.ahk - Math.max(0, yearWage - 29736) * config.ahkRate), 5));
+function calculateCredits(yearWage, group, applyEmploymentCredit, singleElderly, values) {
   const elderly = group !== "JONGER_DAN_AOW";
-  const ouk = !elderly || yearWage >= 59782 ? 0
-    : Math.ceil(round(Math.max(0, 2067 - Math.max(0, yearWage - 46002) * 0.15), 5));
+  const category = elderly ? "aow" : "jonger";
+  const ahk = yearWage >= values.ahk_afbouw_eind ? 0
+    : Math.ceil(round(Math.max(0, values[`ahk_max_${category}`]
+      - Math.max(0, yearWage - values.ahk_afbouw_start) * values[`ahk_tarief_${category}`]), 5));
+  const ouk = !elderly || yearWage >= values.ouderenkorting_afbouw_eind ? 0
+    : Math.ceil(round(Math.max(0, values.ouderenkorting_max
+      - Math.max(0, yearWage - values.ouderenkorting_afbouw_start) * values.ouderenkorting_afbouw_tarief), 5));
   let ark = 0;
-  if (applyEmploymentCredit && yearWage < 132920) {
-    const [r1, r2, r3, reduction] = config.rates;
-    const [max1, max2, max3] = config.caps;
+  if (applyEmploymentCredit && yearWage < values.arbeidskorting_afbouw_eind) {
+    const [r1, r2, r3] = [1, 2, 3].map((n) => values[`arbeidskorting_${category}_tarief_${n}`]);
+    const [max1, max2, max3] = [1, 2, 3].map((n) => values[`arbeidskorting_${category}_max_${n}`]);
+    const reduction = values[`arbeidskorting_${category}_afbouw_tarief`];
     const first = Math.min(max1, round(r1 * yearWage, 5));
-    const second = Math.min(max2, first + round(r2 * Math.max(0, yearWage - 11965), 5));
-    const third = Math.min(max3, second + round(r3 * Math.max(0, yearWage - 25845), 5));
-    ark = Math.ceil(round(Math.max(0, third - round(reduction * Math.max(0, yearWage - 45592), 5)), 5));
+    const second = Math.min(max2, first + round(r2 * Math.max(0, yearWage - values.arbeidskorting_grens_2), 5));
+    const third = Math.min(max3, second + round(r3 * Math.max(0, yearWage - values.arbeidskorting_grens_3), 5));
+    ark = Math.ceil(round(Math.max(0, third - round(reduction * Math.max(0, yearWage - values.arbeidskorting_afbouw_start), 5)), 5));
   }
-  return [ahk, ouk, ark, elderly && singleElderly ? 540 : 0];
+  return [ahk, ouk, ark, elderly && singleElderly ? values.alleenstaande_ouderenkorting : 0];
 }
 
 export function calculateLoonheffing(input) {
   const { belastingjaar, loonVoorLoonheffing, leeftijdsgroep, loonheffingskorting,
-    arbeidskortingVanToepassing, alleenstaandeOudere = false } = input;
+    arbeidskortingVanToepassing, alleenstaandeOudere = false, rows } = input;
   if (!Number.isInteger(belastingjaar) || !Number.isFinite(loonVoorLoonheffing) || loonVoorLoonheffing < 0
       || !AGE_GROUPS.includes(leeftijdsgroep) || typeof loonheffingskorting !== "boolean"
       || typeof arbeidskortingVanToepassing !== "boolean" || typeof alleenstaandeOudere !== "boolean") {
     throw new Error("Ongeldige invoer voor loonheffing.");
   }
-  if (belastingjaar !== 2026 && belastingjaar !== 2027) {
-    throw new Error(`De officiële rekenvoorschriften voor ${belastingjaar} zijn nog niet ingebouwd.`);
-  }
+  const { values, rekenjaar } = getLoonheffingParameters(rows, belastingjaar);
 
   const monthWage = round(loonVoorLoonheffing, 2);
   const unroundedYearWage = round(monthWage * 12, 5);
   if (!Number.isSafeInteger(Math.round(monthWage * 100)) || !Number.isFinite(unroundedYearWage)) {
     throw new Error("Loon voor loonheffing is te groot.");
   }
-  const { maxTableWage, wageStep, tax } = TAX_2026;
+  const maxTableWage = values.tabelloon_max;
+  const wageStep = values.tabelloon_stap;
   const yearWage = unroundedYearWage <= maxTableWage
     ? Math.floor(unroundedYearWage / wageStep) * wageStep : unroundedYearWage;
   const tableYearWage = Math.min(yearWage, maxTableWage);
-  const tableTax = calculateTax(tableYearWage, tax[leeftijdsgroep]);
+  const group = TAX_GROUPS[leeftijdsgroep];
+  const brackets = [1, 2, 3].map((n) =>
+    ["grens", "tarief", "vast"].map((kind) => values[`belasting_${group}_${kind}_${n}`]));
+  const tableTax = calculateTax(tableYearWage, brackets);
   const theoreticalCredits = loonheffingskorting
-    ? calculateCredits(tableYearWage, leeftijdsgroep, arbeidskortingVanToepassing, alleenstaandeOudere)
+    ? calculateCredits(tableYearWage, leeftijdsgroep, arbeidskortingVanToepassing, alleenstaandeOudere, values)
     : [0, 0, 0, 0];
   let remaining = tableTax;
   const [algemeneHeffingskorting, ouderenkorting, arbeidskorting, alleenstaandeOuderenkorting] =
@@ -101,12 +154,12 @@ export function calculateLoonheffing(input) {
   let loonheffingMaand = round(remaining / 12, 2);
   let loonbelastingJaar = tableTax;
   if (yearWage > maxTableWage) {
-    const excess = floor(round((yearWage - maxTableWage) / 12, 5) * 0.495, 2);
+    const excess = floor(round((yearWage - maxTableWage) / 12, 5) * values.tarief_boven_tabelloon, 2);
     loonheffingMaand = round(loonheffingMaand + excess, 2);
     loonbelastingJaar = round((round(tableTax / 12, 2) + excess) * 12, 5);
   }
   return {
-    belastingjaar, rekenjaar: 2026, loonVoorLoonheffing: monthWage, jaarloon: yearWage, loonbelastingJaar,
+    belastingjaar, rekenjaar, loonVoorLoonheffing: monthWage, jaarloon: yearWage, loonbelastingJaar,
     algemeneHeffingskorting, arbeidskorting, ouderenkorting, alleenstaandeOuderenkorting,
     loonheffingJaar: yearWage <= maxTableWage ? remaining : round(loonheffingMaand * 12, 5),
     loonheffingMaand,

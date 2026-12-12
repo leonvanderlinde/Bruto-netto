@@ -1,8 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateLoonheffing, getDefaultAgeGroup } from "../js/loonheffing.js";
+import { readFileSync } from "node:fs";
+import { parseCsv } from "../js/csv.js";
+import { calculateLoonheffing, getDefaultAgeGroup, getLoonheffingParameters } from "../js/loonheffing.js";
+
+const rows = parseCsv(readFileSync(new URL("../data/loonheffing.csv", import.meta.url), "utf8"));
+const ageGroup = (birth, reference, data = rows) => getDefaultAgeGroup(birth, reference, data);
 
 const input = {
+  rows,
   belastingjaar: 2026,
   loonVoorLoonheffing: 0,
   leeftijdsgroep: "JONGER_DAN_AOW",
@@ -13,13 +19,13 @@ const calculate = (loonVoorLoonheffing, options = {}) =>
   calculateLoonheffing({ ...input, loonVoorLoonheffing, ...options });
 
 test("AOW table applies from the start of the month of the 67th birthday in 2026 and 2027", () => {
-  assert.equal(getDefaultAgeGroup("1959-05-25", "2026-04-30"), "JONGER_DAN_AOW");
-  assert.equal(getDefaultAgeGroup("1959-05-25", "2026-05-01"), "AOW_1946_EN_LATER");
-  assert.equal(getDefaultAgeGroup("1945-12-31", "2026-01-01"), "AOW_1945_EN_EERDER");
-  assert.equal(getDefaultAgeGroup("1960-05-25", "2027-05-01"), "AOW_1946_EN_LATER");
-  assert.equal(getDefaultAgeGroup("1960-05-25", "2028-05-01"), null);
-  assert.equal(getDefaultAgeGroup("1960-02-30", "2026-01-01"), null);
-  assert.equal(getDefaultAgeGroup("2027-01-01", "2026-01-01"), null);
+  assert.equal(ageGroup("1959-05-25", "2026-04-30"), "JONGER_DAN_AOW");
+  assert.equal(ageGroup("1959-05-25", "2026-05-01"), "AOW_1946_EN_LATER");
+  assert.equal(ageGroup("1945-12-31", "2026-01-01"), "AOW_1945_EN_EERDER");
+  assert.equal(ageGroup("1960-05-25", "2027-05-01"), "AOW_1946_EN_LATER");
+  assert.equal(ageGroup("1960-05-25", "2028-05-01"), null);
+  assert.equal(ageGroup("1960-02-30", "2026-01-01"), null);
+  assert.equal(ageGroup("2027-01-01", "2026-01-01"), null);
 });
 
 // https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2026/v01/pdf/wit_mnd_nl_std_20260101.pdf
@@ -98,6 +104,36 @@ test("2027 uses the 2026 calculations and reports the calculation year", () => {
       }
     }
   }
+});
+
+test("a complete 2027 column drives the calculation, including age and excess wages", () => {
+  const updated = rows.map((row) => ({ ...row, 2027: row[2026] }));
+  const set = (name, value) => { updated.find((row) => row.parameter === name)[2027] = value; };
+  set("aow_leeftijd", "68");
+  set("belasting_jonger_tarief_1", "0.4");
+  set("ahk_max_jonger", "3000");
+  set("tarief_boven_tabelloon", "0.6");
+  assert.equal(ageGroup("1960-05-25", "2027-05-01", updated), "JONGER_DAN_AOW");
+  const result = calculate(1332, { belastingjaar: 2027, rows: updated });
+  assert.equal(result.rekenjaar, 2027);
+  assert.equal(result.loonbelastingJaar, Math.floor(result.jaarloon * 0.4));
+  assert.equal(result.algemeneHeffingskorting, 3000);
+  const high = calculate(11192.51, { belastingjaar: 2027, rows: updated });
+  assert.equal(high.loonheffingMaand, 4711.67);
+});
+
+test("incomplete, invalid, missing and duplicate tax parameters do not silently fall back", () => {
+  const partial = rows.map((row) => ({ ...row }));
+  partial[0][2027] = "67";
+  assert.throws(() => getLoonheffingParameters(partial, 2027), /ontbrekende parameter.*2027/);
+  const invalid = rows.map((row) => ({ ...row, 2027: row[2026] }));
+  invalid.find((row) => row.parameter === "tabelloon_stap")[2027] = "0";
+  assert.throws(() => getLoonheffingParameters(invalid, 2027), /Ongeldige grenzen/);
+  invalid.find((row) => row.parameter === "tabelloon_stap")[2027] = "abc";
+  assert.throws(() => getLoonheffingParameters(invalid, 2027), /tabelloon_stap/);
+  assert.throws(() => getLoonheffingParameters(rows.slice(1), 2026), /aow_leeftijd/);
+  assert.throws(() => getLoonheffingParameters([...rows, rows[0]], 2026), /Dubbele parameter/);
+  assert.throws(() => getLoonheffingParameters([], 2026), /ontbreekt/);
 });
 
 test("unsupported years and invalid inputs fail explicitly", () => {

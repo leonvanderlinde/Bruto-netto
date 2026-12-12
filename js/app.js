@@ -9,7 +9,7 @@ import {
   formatPensionCalculation,
   getDefaultPensionFund,
 } from "./pensioenpremie.js";
-import { calculateLoonheffing, getDefaultAgeGroup, readManualAmount } from "./loonheffing.js";
+import { calculateLoonheffing, getDefaultAgeGroup, getLoonheffingParameters, readManualAmount } from "./loonheffing.js";
 import { calculateReiskosten } from "./reiskosten.js";
 import { calculateOverigeToelagen } from "./overige-toelagen.js";
 import { getDefaultReferenceDate } from "./reference-date.js";
@@ -35,6 +35,9 @@ let salaryLoadError = false;
 let premiumRows = [];
 let premiumLoaded = false;
 let premiumLoadError = false;
+let taxRows = [];
+let taxLoaded = false;
+let taxLoadError = false;
 
 function formatEuro(amount) {
   return new Intl.NumberFormat("nl-NL", {
@@ -285,14 +288,23 @@ function update() {
   ].join(" ");
   let taxResult = null;
   let taxError = "";
-  $("tax-year-warning").textContent = taxYear === 2027
-    ? "Let op: de loonheffing voor 2027 is een voorlopige schatting met de cijfers en rekenvoorschriften van 2026."
+  let taxParameters = null;
+  if (taxLoadError) {
+    taxError = "De loonheffingstabel kon niet worden geladen. Controleer data/loonheffing.csv.";
+  } else if (taxLoaded && taxYear) {
+    try {
+      taxParameters = getLoonheffingParameters(taxRows, taxYear);
+    } catch (error) {
+      taxError = error.message;
+    }
+  }
+  $("tax-year-warning").textContent = taxParameters && taxParameters.rekenjaar !== taxYear
+    ? `Let op: de loonheffing voor ${taxYear} is een voorlopige schatting met de cijfers en rekenvoorschriften van ${taxParameters.rekenjaar}.`
     : "";
-  if (taxYear && taxYear !== 2026 && taxYear !== 2027) {
-    taxError = `De officiële rekenvoorschriften voor ${taxYear} zijn nog niet ingebouwd. Vul de loonheffing handmatig in.`;
-  } else if (taxYear && $("leeftijdsgroep").value && taxableWage !== null) {
+  if (taxParameters && $("leeftijdsgroep").value && taxableWage !== null) {
     try {
       taxResult = calculateLoonheffing({
+        rows: taxRows,
         belastingjaar: taxYear,
         loonVoorLoonheffing: taxableWage,
         leeftijdsgroep: $("leeftijdsgroep").value,
@@ -335,6 +347,8 @@ function update() {
       : "Handmatig maandbedrag gebruikt voor de loonheffing.";
   } else if (!taxYear) {
     taxStatus.textContent = "Vul een peildatum in om het belastingjaar te bepalen.";
+  } else if (!taxLoaded && !taxLoadError) {
+    taxStatus.textContent = "Loonheffingstabel wordt geladen…";
   } else if (taxError) {
     taxStatus.textContent = `Loonheffing niet beschikbaar: ${taxError}`;
   } else if (!$("leeftijdsgroep").value) {
@@ -345,8 +359,8 @@ function update() {
     taxStatus.textContent = "De pensioenpremie is niet beschikbaar; vul de werknemerspremie handmatig in.";
   } else if (invalidLeave) {
     taxStatus.textContent = "Controleer de inhoudingen voor verlof.";
-  } else if (taxYear === 2027) {
-    taxStatus.textContent = "Voorlopige loonheffing voor 2027, berekend met de cijfers en rekenvoorschriften van 2026.";
+  } else if (taxParameters.rekenjaar !== taxYear) {
+    taxStatus.textContent = `Voorlopige loonheffing voor ${taxYear}, berekend met de cijfers en rekenvoorschriften van ${taxParameters.rekenjaar}.`;
   } else {
     taxStatus.textContent = `Geschatte loonheffing op basis van de tabellen voor ${taxYear}.`;
   }
@@ -413,9 +427,11 @@ function handleFormInput(event) {
     $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
   }
   if (["geboortedatum", "peildatum"].includes(event.target.id)) {
-    $("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value)
+    delete $("leeftijdsgroep").dataset.edited;
+    $("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value, taxRows)
       ?? "";
   }
+  if (event.target.id === "leeftijdsgroep") $("leeftijdsgroep").dataset.edited = "true";
   if (["cao", "functiecategorie", "schaal", "peildatum"].includes(event.target.id)) {
     updateSalaryOptions();
   }
@@ -427,9 +443,28 @@ $("salary-form").addEventListener("change", (event) => {
 });
 setDefaultReferenceDate();
 $("pensioenfonds").value = getDefaultPensionFund($("geboortedatum").value, $("peildatum").value);
-$("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value)
+$("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value, taxRows)
   ?? "";
 update();
+
+fetch("./data/loonheffing.csv")
+  .then((response) => {
+    if (!response.ok) throw new Error("Loonheffingstabel niet beschikbaar.");
+    return response.text();
+  })
+  .then((csv) => {
+    taxRows = parseCsv(csv);
+    taxLoaded = true;
+    if (!$("leeftijdsgroep").dataset.edited) {
+      $("leeftijdsgroep").value = getDefaultAgeGroup($("geboortedatum").value, $("peildatum").value, taxRows) ?? "";
+    }
+    update();
+  })
+  .catch(() => {
+    taxLoaded = true;
+    taxLoadError = true;
+    update();
+  });
 
 fetch("./data/salarissen.csv")
   .then((response) => {

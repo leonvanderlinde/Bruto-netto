@@ -170,7 +170,7 @@ function renderReserves(pension) {
     ? "—"
     : formatEuro(pension.yearEndBonus);
   $("reserve-oktober").textContent = pension?.octoberType
-    ? formatEuro(Math.round((pension.octoberPayment / 12 + Number.EPSILON) * 100) / 100)
+    ? formatEuro(pension.octoberPayment)
     : pension ? formatEuro(0) : "—";
 }
 
